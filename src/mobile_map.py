@@ -8,8 +8,6 @@ def extend(s):
     def E(a,b,layer,label,body,refs,e='standard',**opts):
         s['edges'].append([name(a),name(b),layer,e,label,body,refs,opts])
     def C(a,b,t,d,r,**opts):E(a,b,'control',t,d,r,both=True,**opts)
-    def trip(t,path,note,phases,via=None):
-        s['routes'].append([t,' '.join(name(k)for k in path.split()),note,dict(via=via or {},phases=phases)])
     for tag,title,src,desc in [
         ('security','TS 33.501 §6 · 5G authentication and roaming security','133500_133599/133501/18.08.00_60/ts_133501v180800p.pdf','Primary authentication, home and serving network responsibilities and SEPP protection across the PLMN boundary.'),
         ('rrc','TS 38.331 §5.3 · NR RRC procedures','138300_138399/138331/18.06.00_60/ts_138331v180600p.pdf','Connection establishment, RRCSetupComplete with NAS information, reconfiguration and release.'),
@@ -35,18 +33,6 @@ def extend(s):
         if v[0]=='mob_test':v[6]='fact'
         if v[0]in ['mob_vsepp','mob_hsepp']:v[8]+=['mob_security']
         if v[0]=='mob_homeupf':v[4]='H-UPF  ·  N9 in  /  N6 out'
-    # Existing paths retain their data interfaces when a signalling exchange is added.
-    for route in s['routes']:
-        ids=route[1].split()
-        if ids[-1]=='mob_homeupf':
-            route[1]+=' mob_homedn'
-        hints={}
-        for i,(a,b)in enumerate(zip(ids,ids[1:])):
-            if (a,b)==('mob_lte','mob_enb'):hints[i]='LTE-Uu'
-            if (a,b)==('mob_endc','mob_enb'):hints[i]='LTE leg'
-            if (a,b)==('mob_nr','mob_du'):hints[i]='NR-Uu'
-            if {a,b}=={'mob_enb','mob_engnb'}:hints[i]='X2-U'
-        route.append(hints)
     C('enb','engnb','X2-C','The master eNB requests secondary-node addition and coordinates bearer resources with the en-gNB. X2AP control uses SCTP over IP. X2-U is the separate user-plane leg for the split cases.',['mob_mr',132],id='endc.x2c')
     C('lte','mme','EPS NAS','Logical UE–MME NAS exchange. The actual Attach Request is carried by LTE RRC to the eNB, then inside the S1AP Initial UE Message to the MME. NAS and access-stratum security have separate endpoints.',[132,133])
     C('nr','cuc','RRC','Logical NR RRC termination at the CU-CP. The actual lower-layer air transmission uses the DU and the initial UL RRC message crosses F1-C. A Registration Request is carried as NAS data.',[126,127,'mob_rrc'])
@@ -102,82 +88,3 @@ def extend(s):
     C('epdg','pgwc','S2b-C','GTP-based S2b control establishes the EPC PDN connection. User packets follow the S2b-U bearer.',['mob_wifi','mob_cups'])
     E('pcf','policy','admin','SM policy','The PCF provides policy control decisions for PDU sessions.',[128,129])
     E('smf','release','admin','Release','Deletion of a session requires the SMF to coordinate control-plane and user-plane resources.',[129,130])
-    procedures(trip)
-
-def procedures(trip):
-    trip('Orange site to an LTE role','vogla panel rru bbu enb',
-         'Trace an LTE signal from a passive antenna at Vogla 62. In this example a radio unit converts the signal and passes digital samples to a baseband unit. Together they perform the LTE base station functions.',
-         [[0,'Sector antenna','Huawei ATR4518R13v06 panels at Orange station 14313 cover three sectors.'],
-          [1,'Radio chain','A passive panel uses a jumper to a separate radio. The radio-to-baseband link can use fibre.'],
-          [3,'LTE base station','The eNodeB schedules radio transmissions, sends signalling to the MME and forwards subscriber data to the serving gateway.']])
-    trip('LTE attach and default bearer','lte enb mme hss mme sgwc pgwc pcrf pgwc pgw pgwc sgwc sgw sgwc mme enb lte enb mme sgwc sgw',
-         'An LTE handset requests access. The MME authenticates it and works with the gateway controllers to set up a default bearer. Follow the replies to see when the gateways learn where to send downlink traffic.',
-         [[0,'Attach','The UE sends its Attach Request and PDN Connectivity Request through RRC. The eNB relays NAS on S1-MME.'],
-          [2,'Identity and location','The MME obtains authentication data, runs NAS security with the UE and updates location. The S6a exchange stands for multiple steps.'],
-          [4,'Create session','After gateway selection, Create Session passes through S11 and S5-C. The gateway controller consults policy on Gx.'],
-          [8,'Install bearer state','In a CUPS deployment the controllers program the user-plane functions over Sxb and Sxa. The gateway session response reaches the MME.'],
-          [14,'Activate radio resources','Initial Context Setup delivers the default bearer information with Attach Accept. The UE returns Attach Complete through the eNB.'],
-          [18,'Complete downlink','The MME sends the eNB endpoint in a Modify Bearer procedure. The serving gateway controller updates the forwarding rule.']],
-         {0:'eps.rrc',15:'eps.rrc',16:'eps.rrc'})
-    trip('EN-DC · secondary-node addition','endc enb engnb enb endc',
-         'The LTE master adds an NR radio leg for a dual-connected handset. The same control exchange can lead to different data paths in Options 3, 3a and 3x.',
-         [[0,'Measurements','The master receives the UE report and decides to request secondary resources.'],
-          [1,'X2-C','The eNB requests addition of the secondary NR node. The reply supplies radio configuration.'],
-          [3,'RRC reconfiguration','The master sends the secondary configuration on the MCG signalling bearer. The UE completes access and the bearer can then carry traffic.']],
-         {0:'endc.rrc',1:'endc.x2c',2:'endc.x2c',3:'endc.rrc'})
-    trip('Wi-Fi Calling · access and AAA','wifi epdg aaa hss aaa epdg pgwc pgw',
-         'The phone opens an IPsec tunnel to the ePDG. The ePDG checks the subscription through the AAA server and HSS before it sets up a bearer to the packet gateway.',
-         [[0,'Tunnel establishment','The UE contacts the ePDG using IKEv2. Authentication participates in setting up IPsec.'],
-          [1,'Subscription','The ePDG involves 3GPP AAA. The server consults the HSS for the selected subscription and returns access results.'],
-          [5,'Packet data network','In this GTP-based alternative S2b-C reaches the P-GW controller. Sxb installs the bearer in the P-GW user plane.']])
-    trip('5G SA · registration and authentication','nr du cuc amf ausf udm ausf amf nr amf udm amf nssf amf cuc du nr',
-         'The handset registers through a gNB. The serving AMF and the home network authenticate it using 5G-AKA and determine which slices it may use. RRC and NGAP carry the NAS messages. This example condenses authentication and shows one possible order for slice selection.',
-         [[0,'Radio access','Random access, RRC setup and initial registration NAS reach the DU. The CU-CP terminates RRC through F1-C.'],
-          [2,'Initial UE Message','The CU-CP forwards the NAS payload in NGAP to a serving AMF.'],
-          [3,'Home authentication','The AMF invokes the AUSF. The AUSF consults the home UDM and receives authentication information.'],
-          [7,'NAS challenge and response','The AMF relays the challenge to the UE. The response is checked with the AUSF. The diagram compresses the confirmation and subsequent NAS security procedure.'],
-          [9,'Registration data','The AMF registers with the UDM and obtains subscription data. NSSF involvement depends on the network and requested slices.'],
-          [13,'Accept','A Registration Accept with the allowed NSSAI goes back via NGAP and RRC. A Registration Complete is sent when required. An IP PDU session is a separate procedure.']],
-         {0:'sa.setup',15:'sa.setup'})
-    trip('5G SA · establish an IP session','nr amf smf udm smf pcf smf psa smf amf cuc cuu cuc du cuc amf smf psa',
-         'After registration, the handset requests an IP session. The SMF chooses a UPF, sets up forwarding rules and coordinates radio resources with the gNB through the AMF. Once each side knows the other’s tunnel endpoint, user traffic can flow.',
-         [[0,'Request','The UE requests a PDU session for a DNN and slice. The AMF selects an SMF and passes the N1 session container.'],
-          [2,'Entitlement and policy','The SMF checks session subscription and obtains policy as required. Selection includes the UPF, address allocation method and QoS.'],
-          [6,'Initial N4 state','PFCP establishes rules and obtains core-side tunnel information.'],
-          [8,'N1 and N2 transfer','Session acceptance and resource setup information reach the AMF, then the gNB control plane.'],
-          [10,'Radio bearer setup','The CU-CP controls CU-UP bearer contexts over E1 and DU resources on F1-C. RRC reconfiguration and UE confirmation are condensed here.'],
-          [14,'Downlink endpoint','The RAN returns access-side tunnel information. The AMF relays it to the SMF, which updates the UPF on N4. N3 now carries user packets.']])
-    trip('5G SA · QoS and radio mapping','pcf smf qfi sdap cuu',
-         'The PCF supplies policy to the SMF. Each authorised flow gets a QFI. The SDAP function in the gNB uses that identifier to map packets to a radio bearer.',
-         [[0,'Policy','PCF rules influence authorised quality of service.'],
-          [1,'QoS flow','The session manager derives the requested flow and RAN parameters.'],
-          [2,'SDAP','The RAN maps the flow to a radio bearer. The CU-UP implements the user-plane convergence functions.']])
-    trip('5G SA · usage and charging','smf rules usage smf chf',
-         'The SMF installs rules that tell the UPF which traffic to count and when to report it. The SMF uses these reports to update the charging service.',
-         [[0,'Rule installation','The SMF supplies packet classification, forwarding and accounting rules.'],
-          [2,'Report','A reporting trigger causes PFCP usage information to return to the SMF.'],
-          [3,'Charging','The SMF invokes a charging service as applicable. A PFCP counter is distinct from a retail bill.']])
-    trip('5G SA · handover and path switch','cuc target cuc nr target amf smf psa smf amf target cuc',
-         'A handset moves between base stations while keeping the same anchor UPF. The two gNBs coordinate over Xn and the target gNB requests a path switch. The UPF then sends downlink packets through the new tunnel.',
-         [[0,'Preparation','The source prepares the target over Xn-C. The target responds with the configuration.'],
-          [2,'Radio execution','The source sends an RRC handover command. The UE accesses the target.'],
-          [4,'Path switch','The target sends the new downlink tunnel information on N2. The AMF requests a session update.'],
-          [6,'Retained anchor','The SMF modifies N4 rules. The same anchor sends subsequent downlink packets on the target N3 path.'],
-          [9,'Release source context','The AMF acknowledges the switch. The target can release the source context through Xn.']])
-    trip('5G SA · release the session','nr amf smf psa smf amf cuc amf smf release',
-         'The handset requests release of one PDU session. The SMF removes forwarding state and releases radio resources for that session. The handset may remain registered for others.',
-         [[0,'Request','A UE session release request is delivered via the AMF.'],
-          [2,'Remove forwarding','N4 session deletion removes user-plane state and can return final usage.'],
-          [4,'Release access resources','The SMF coordinates the N1 release command and release of radio resources through the AMF and NG-RAN.'],
-          [7,'Complete','Reconcile NAS completion, any remaining charging or policy associations and the allocated address.']])
-    trip('Roaming · two session managers','vamf vsmf iupf vsmf hsmf homeupf',
-         'The visited and home SMFs exchange tunnel endpoints over N16. Each programs its own UPF over N4. Security edge proxies protect the signalling as it crosses between operators.',
-         [[0,'Visited PLMN','The visited AMF reaches the V-SMF, which controls the visited UPF.'],
-          [3,'Inter-PLMN coordination','The SMFs coordinate the home session and N9 endpoints over N16.'],
-          [4,'Home PLMN','The H-SMF controls its anchor on N4. The data path continues from N9 to N6.']])
-    trip('Roaming · N32 protection','vsmf vsepp hsepp hsmf',
-         'The visited SMF sends a session request towards the home SMF. A security proxy at each network boundary protects the exchange over N32. Subscriber traffic takes a separate route between UPFs.',
-         [[0,'Serving network','The service message reaches the visited security boundary.'],[1,'N32','The two SEPPs protect the cross-network exchange.'],[2,'Home network','The authorised request is delivered to the home service.']])
-    trip('Roaming · local breakout','nr du cuu lbo vdn',
-         'When roaming policy allows local breakout, the visited base station tunnels traffic over N3 to a local anchor UPF. That UPF sends the packet directly to a visited data network over N6.',
-         [[0,'Visited RAN','The radio and F1-U pass the user-plane data to the CU-UP.'],[2,'N3 to local UPF','Visited session policy selects the visited anchor.'],[3,'Local N6','The visited network provides egress.']],{0:'NR-Uu'})

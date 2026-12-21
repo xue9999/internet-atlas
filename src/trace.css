@@ -1,13 +1,10 @@
-/* The story library shares search with the map journeys. */
+/* Searchable packet story gallery. */
 #panel.storyShelf{position:absolute;inset:0;height:100%;max-height:100%;width:100%;border:0;border-radius:0;background:#f8fafd;z-index:4}
 #panel.storyShelf #top{display:grid;grid-template-columns:1fr minmax(290px,32%) minmax(180px,23%);gap:10px 24px;align-items:center;padding:16px max(24px,calc(50% - 605px))}
 #panel.storyShelf #top>.row{grid-column:1/-1}
 #panel.storyShelf #top :is(h2,.query,select){margin:0}
 #panel.storyShelf #inside{padding:18px max(24px,calc(50% - 605px)) 64px;overflow:auto}
-.ptShelfTitle{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.ptShelfTitle h3{margin:0;font-size:17px}
-.ptShelfTitle h3 span{color:#657388;font-size:14px;margin-left:4px}
-.ptShelfTitle button{color:var(--brand);font-weight:600}
+.ptMatch:not(:empty){font-size:14px;color:var(--muted);margin-bottom:14px}
 .ptShelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;padding-bottom:24px}
 .ptTile{border:1px solid #dfe5ed;border-radius:9px;background:white;padding:16px;align-items:flex-start;text-align:left;gap:15px;justify-content:start;min-width:0}
 .ptTile:hover{background:#f2f8ff;border-color:#94bde5}
@@ -18,10 +15,6 @@
 .ptGlyph{width:53px;height:53px;border-radius:8px;display:grid;place-items:center;background:#f1f6fc;flex:none}
 .ptGlyph svg{width:44px}
 .ptTile>.ico{align-self:center;color:#667789;width:17px}
-.ptJourneys{border-top:1px solid #dfe4ec;padding-top:22px}
-.ptJourneys .item{background:white!important}
-.ptJourneys .item:hover{background:#ebf3fc!important}
-.ptJourneys .intro{margin-bottom:12px}
 
 /* Packet player */
 #packetPlayer{padding:0;border:none;color:#162e46;max-width:none;max-height:none;width:100vw;height:100dvh;background:#f6f9fd;overflow:hidden}
@@ -240,4 +233,57 @@
  .ptFoot{padding:1px 9px;min-height:32px}
  .ptHop{padding:6px 10px}
  .ptTimeline{top:40px}
+}
+
+/* A stable row above the drawing keeps AS changes visible at every zoom. */
+.ptStage:has(.ptNetworks:not([hidden])){grid-template-rows:auto auto minmax(0,1fr) auto}
+.ptNetworks{display:flex;align-items:center;justify-content:center;min-width:0;height:56px;gap:clamp(7px,1vw,18px);background:#fff;border-bottom:1px solid #e3eaf1;padding:5px 10px}
+.ptNetworkTitle{min-width:82px;font-size:13px;font-weight:600;line-height:16px;color:#304e68}
+.ptNetworkTitle small{display:block;color:#546b7e;font-size:11px}
+.ptNetworks button{border:1px solid #d5dfe9;background:white;border-radius:7px;line-height:17px;gap:8px;min-height:36px;padding:4px 12px;color:var(--network);white-space:nowrap;position:relative}
+.ptNetworks button:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--network)}
+.ptNetworks button span{font:12px var(--mono)}
+.ptNetworks button[aria-pressed=true]{color:white;background:var(--network);border-color:var(--network)}
+.ptNetworks button[aria-pressed=true]:before{background:white}
+.ptNetworks button:hover{border-color:var(--network)}
+.ptAccess{color:#52657b;font-size:12px;line-height:16px}
+.ptTransfer{color:#70869b;font-size:20px;line-height:24px;text-align:center}
+.ptTransfer.ptHandoff{background:#ffead6;color:#ae3a00;border-radius:5px;box-shadow:0 0 0 4px #ffead6;font-weight:700}
+.ptNetworks.crossing .ptNetworkTitle,.ptBoundary{color:#ab4009}
+.ptBoundary{font-weight:600}
+.ptDomains{pointer-events:none}
+.ptDomains g{opacity:.13}
+.ptInferred .ptLine{stroke-dasharray:6 6}
+.ptActor[data-asn]:not([data-state=now]) .ptLabel rect{stroke:var(--network);stroke-width:1}
+.ptActor[data-asn]:not([data-state=now]) .ptLabel text{fill:var(--network)}
+.ptAbout p{white-space:pre-line}
+@media(max-width:1180px){
+ .ptNetworks{gap:9px;height:52px;padding:3px 6px}
+ .ptNetworks button{flex-direction:column;gap:0;min-height:40px;padding:2px 8px;min-width:88px;font-size:13px}
+ .ptNetworks button span{font-size:11px}
+ .ptNetworks button:before{display:none}
+}
+@media(max-width:970px){
+ .ptNetworks button{min-width:74px;padding:2px 6px;font-size:12px}
+ .ptNetworks{gap:7px}
+ .ptNetworkTitle{font-size:12px;min-width:70px}
+}
+@media(max-width:480px){
+ .ptNetworks{gap:5px}
+ .ptNetworks button{min-width:0;padding:2px 5px;flex:0 1 77px}
+ .ptNetworks button span{font-size:10px}
+ .ptNetworkTitle{min-width:0;font-size:11px;line-height:13px;max-width:48px}
+ .ptTransfer{font-size:15px}
+ .ptTransfer.ptHandoff{box-shadow:0 0 0 2px #ffead6}
+ .ptAccess{max-width:52%}
+}
+@media(max-width:360px){
+ .ptNetworks{gap:3px}
+ .ptNetworks button{font-size:11px;padding:1px 3px}
+}
+@media(max-height:620px){
+ .ptNetworks{height:36px;padding-block:2px}
+ .ptNetworks button{min-height:30px;font-size:11px;line-height:13px}
+ .ptNetworks button span{font-size:10px}
+ .ptNetworkTitle,.ptNetworkTitle small{line-height:13px}
 }

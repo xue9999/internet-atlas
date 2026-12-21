@@ -25,22 +25,27 @@ async page=>{
   return {count:ids.size,gaps,duplicates,overlap,outside}
  });
  for(const key of ['gaps','duplicates','overlap','outside'])ensure(!results.labels[key].length,'labels '+key);
- await click('header [data-act="library"]');
- await page.locator('#choose').selectOption('review');
- results.unconfirmed=await page.locator('#inside a.link').count();
- ensure(results.unconfirmed===await page.evaluate(()=>L.filter(v=>!v.check.ok).length),'unconfirmed count');
- await page.locator('#filter').fill('404');
- ensure(await page.locator('#inside .httpCheck.uncertain').first().textContent().then(s=>s.includes('404')),'missing Orange source');
- await screen('sources-review');
- await page.locator('#filter').fill('');
- await page.locator('#choose').selectOption('ok');
- results.ok=await page.locator('#inside a.link').count();
- ensure(results.ok+results.unconfirmed===await page.evaluate(()=>L.length),'receipt count');
+ // Exercise the citation markup used in inspectors without a separate library.
+ results.references=await page.evaluate(()=>{
+  const holder=document.createElement('div'),wrong=[];
+  holder.innerHTML=refs(L.map((_,i)=>i));
+  const links=holder.querySelectorAll('a.link');
+  for(const [i,ref] of L.entries()){
+   const link=links[i],status=link?.querySelector('.httpCheck');
+   if(link?.getAttribute('href')!==ref.url||!status||
+      status.classList.contains('uncertain')===ref.check.ok||
+      ref.check.status&&!status.textContent.includes('HTTP '+ref.check.status))wrong.push(i)
+  }
+  return {total:links.length,unconfirmed:holder.querySelectorAll('.httpCheck.uncertain').length,wrong}
+ });
+ ensure(results.references.total===await page.evaluate(()=>L.length)&&!results.references.wrong.length,'reference URLs and HTTP receipts');
  await page.evaluate(()=>showNode('o_waw'));
- ensure(!(await page.locator('#inside [data-section="0"]').textContent()).includes('Platform specification'),'scope in overview');
+ ensure(await page.locator('#top [data-pane]').count()===2,'Only Overview and Connections tabs');
+ ensure(await page.locator('#inside details.references:not([open])').count()===1,'References collapsed in overview');
  ensure((await page.locator('#inside .equipment').textContent()).includes('PTX10001-36MR'),'equipment on click');
- await click('[data-pane="2"]');
- ensure((await page.locator('#inside [data-section="2"]').innerText()).includes('Platform specification'),'scoped equipment');
+ await click('details.references > summary');
+ ensure((await page.locator('details.references > summary').innerText()).includes('References'),'contextual references');
+ ensure((await page.locator('details.references').innerText()).includes('Platform specification'),'scoped equipment');
  await page.evaluate(()=>showEdge(E.findIndex(e=>e.id==='hq.vpn')));
  ensure((await page.locator('#inside .handoff').textContent()).includes('210'),'VRF details');
  await screen('link-proof');
@@ -57,19 +62,12 @@ async page=>{
   return {total,wrong}
  });
  ensure(!results.handoffs.wrong.length,'reversed handoff');
- await page.evaluate(()=>{normal('orange');failure();$('#top [data-result="out"]').click()});
- const projection=page.locator('#inside details').filter({hasText:'Proposed load'}).first();
- ensure((await projection.textContent()).includes('Gb/s peak'),'load projection');
- await projection.locator('summary').click();
- const save=async key=>{
-  const event=page.waitForEvent('download',{timeout:5000});
-  await click('#inside [data-kitdownload="'+key+'"]');
-  const dl=await event;await dl.saveAs('output/playwright/'+dl.suggestedFilename())
- };
- await save('operations/projected-load.csv');
- await click('#inside [data-mfile="operations/acceptance.md"]');
- ensure((await page.locator('#inside pre').textContent()).includes('Physical plant'),'acceptance plan');
- await save('operations/acceptance.md');
+ await page.evaluate(()=>showNode('net_meta'));
+ await click('details.references > summary');
+ const references=await page.locator('details.references a.link:visible').evaluateAll(els=>els.map(el=>el.href));
+ ensure(references.some(url=>url.includes('peeringdb.com/asn/32934')),'Meta identity citation');
+ ensure(references.some(url=>url.includes('stat.ripe.net/data/bgp-state/')),'RIPE route citation');
+ await screen('meta-references');
  await page.evaluate(()=>normal('orange'));
  if(errors.length)throw Error(JSON.stringify({errors,results}));
  return results

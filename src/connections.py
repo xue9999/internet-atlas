@@ -1,5 +1,4 @@
 """Stable identifiers and direction checks shared by the atlas and its tests."""
-import collections
 import re
 import unicodedata
 
@@ -12,9 +11,8 @@ def slug(value):
 
 def build(items,nodes,refs):
     table=[]
-    lookup=collections.defaultdict(list)
     keys=set()
-    for i,raw in enumerate(items):
+    for raw in items:
         a,b,kind,evidence,label,text,cites,*extra=raw
         attr=extra[0] if extra else {}
         if len(extra)>1 or not isinstance(attr,dict):raise ValueError(raw)
@@ -28,31 +26,4 @@ def build(items,nodes,refs):
         for tag in ('headers','scope','basis','capture'):
             if tag in attr:entry[tag]=attr[tag]
         table.append(entry)
-        lookup[a,b].append(i)
-        if both:lookup[b,a].append(i)
-    return table,lookup
-
-def walk(section,title,stops,explanation,options,links,lookup):
-    """Unambiguous consecutive pairs need no hint. Never pick the first parallel wire."""
-    if len(stops)<2:raise ValueError((title,'too short'))
-    phases=options.get('phases',[])
-    if phases:
-        numbers=[p[0]for p in phases]
-        if (numbers[0]!=0 or numbers!=sorted(set(numbers))or numbers[-1]>=len(stops)-1 or
-            any(len(p)!=3 or not p[1]or not p[2] for p in phases)):
-            raise ValueError((title,'invalid phases',numbers))
-    chosen=[]
-    legs=options.get('via',{}) if any(isinstance(k,str)for k in options)else options
-    invalid=set(legs)-set(range(len(stops)-1))
-    if invalid:raise ValueError((title,'unused link choice',invalid))
-    for j,key in enumerate(zip(stops,stops[1:])):
-        matched=lookup.get(key,[])
-        if j in legs:
-            matched=[i for i in matched if legs[j]in (links[i]['id'],links[i]['t'])]
-        if len(matched)!=1:
-            raise ValueError((title,j,key,legs.get(j),'legal choices',[links[i]['id'] for i in lookup.get(key,[])]))
-        chosen.extend(matched)
-    out=dict(g=section,t=title,p=stops,d=explanation,links=chosen,linkIds=[links[i]['id']for i in chosen])
-    for name in ('phases','scope','walkthrough'):
-        if name in options:out[name]=options[name]
-    return out
+    return table

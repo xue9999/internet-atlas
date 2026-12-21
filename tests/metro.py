@@ -5,16 +5,19 @@ No packets are sent. The outage checks establish graph reachability only.
 """
 
 from collections import Counter, defaultdict
+import csv
 from ipaddress import IPv6Interface, IPv6Network
 from itertools import product
 import json
-from pathlib import Path
 import re
 import runpy
 import unittest
 
 
-SRC = Path(__file__).resolve().parents[1] / "src"
+from atlas_data import ROOT, runtime_data
+
+
+SRC = ROOT / "src"
 ROUTERS = "ABCDXY"
 HOSTS = "ABCD"
 ASN = dict(zip(ROUTERS, [64499, 64499, 64502, 64502, 64500, 64501]))
@@ -43,7 +46,9 @@ class Metro(unittest.TestCase):
         cls.boxes = [b for b in build["boxes"] if b[5] == "as"]
         cls.nodes = {n[0]: n for n in build["nodes"] if n[0].startswith("metro_")}
         cls.edges = [e for e in build["edges"] if e[2] == "physical"]
-        cls.routes = [r[1].split() for r in build["routes"] if r[1].startswith("metro_")]
+        cls.data = runtime_data()
+        cls.guest = json.loads((SRC / "measurements/guest.json").read_text(encoding="utf-8"))
+        cls.states = {s["name"]: s["pairs"] for s in cls.guest["states"]}
 
     def test_patch_schedule_and_parts(self):
         plan = self.text["build_paths"]
@@ -142,6 +147,50 @@ class Metro(unittest.TestCase):
             self.assertCountEqual(drawn, ports[site], site)
             self.assertEqual(len(drawn), 4)
 
+    def test_published_mtu_story(self):
+        story = next(s for s in self.data["stories"] if s["id"] == "ipv6-path-mtu")
+        attempt, report, retry = story["packets"][:3]
+        sample = self.guest["pmtu"]
+        self.assertIn(f"total {sample['attempted']} B", attempt["hops"][0][3])
+        self.assertIn(f"MTU {sample['reported']}", report["hops"][0][4])
+        self.assertIn(f"total {sample['retry']} B", retry["hops"][0][3])
+        self.assertEqual(report["links"], attempt["links"][::-1])
+        self.assertEqual(retry["links"][:-1], attempt["links"])
+        links = [self.data["edges"][i] for i in retry["links"]]
+        self.assertEqual([w["t"] for w in links], ["DAC A3", "A2–X2", "C2–X3", "DAC C3"])
+        self.assertTrue(all(w["k"] == "physical" and w["e"] == "example" for w in links))
+
+    def test_projected_load(self):
+        # The guest captures paths. The 15 Gb/s per pair per direction is a design input.
+        expected = {}
+        self.assertEqual(len(self.states), 25)
+        for state, pairs in self.states.items():
+            self.assertEqual(set(pairs), {"ac", "ad", "bc", "bd"})
+            for label, left, right, _ in self.wires:
+                key = label.lower().replace(" ", "-")
+                a = left[0].lower()
+                b = "h" + a if key.startswith("host-") else right[0].lower()
+                expected[state, key, a, b] = expected[state, key, b, a] = 0
+            for pair, flow in pairs.items():
+                for direction, ends in (("out", pair), ("back", pair[::-1])):
+                    leg = flow[direction]
+                    hops = ["h" + ends[0], *leg["sites"], "h" + ends[1]]
+                    self.assertEqual(len(leg["wires"]), len(hops) - 1)
+                    for key, a, b in zip(leg["wires"], hops, hops[1:]):
+                        expected[state, key, a, b] += 15
+        with (SRC / "measurements/projected-load.csv").open(newline="", encoding="utf-8") as file:
+            rows = list(csv.DictReader(file))
+        self.assertEqual(len(rows), 700)
+        for row in rows:
+            key = tuple(row[k] for k in ("Captured state", "Wire", "From", "To"))
+            self.assertEqual(int(row["Model Gb/s"]), expected.pop(key), key)
+        self.assertFalse(expected)
+        peak = max(int(row["Model Gb/s"]) for row in rows)
+        self.assertEqual(peak, 60)
+        model = self.data["nodes"]["build_load"]
+        self.assertEqual(model["e"], "example")
+        self.assertIn(f"{peak} Gb/s", model["d"])
+
     def test_single_fault_matrix(self):
         # Keep distinct parallel fibres as distinct failure targets. Only paths
         # access -> carrier(s) -> hosting may deliver the simulated traffic.
@@ -150,8 +199,9 @@ class Metro(unittest.TestCase):
         spans = [e[4] for e in self.edges if not e[4].startswith("DAC")]
         nominal = [host("A"), node("A"), node("X"), node("C"), host("C")]
         backup = [host("A"), *map(node, "ABYDC"), host("C")]
-        self.assertIn(nominal, self.routes)
-        self.assertIn(backup, self.routes)
+        for state, path in (("normal", nominal), ("down-x", backup)):
+            sites = self.states[state]["ac"]["out"]["sites"]
+            self.assertEqual([node(site) for site in sites], path[1:-1], state)
         checks = 0
         for outage in [None, *spans, node("X"), node("Y")]:
             graph = defaultdict(set)

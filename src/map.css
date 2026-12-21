@@ -28,9 +28,6 @@
 .overview .node .base{stroke-width:2.4}
 .far .regionTag,.far .asTag,.far .kicker{display:none}
 .far .heading{font-size:71px}
-.stops text{font-size:19px;font-weight:600;fill:white}
-.stops{pointer-events:none}
-.stops circle,.stops rect{stroke:white;stroke-width:3}
 .node .icon{pointer-events:none}
 @media screen{.filtered:not(.active):not(.pick){display:none}}
 @media print{.wire-label,.node .n-sub,.section-sub,.marker,.signal{display:inline!important}}
@@ -50,3 +47,6 @@
 .compact .n-title{transform:translateY(7px)}
 .node .hit{cursor:pointer;pointer-events:all}
 .wire.active .ink,.wire.pick .ink,.wire:hover .ink{stroke-width:6!important}
+
+rect.featuredAS{cursor:pointer}
+rect.featuredAS:hover{stroke:#162e46;stroke-width:3}

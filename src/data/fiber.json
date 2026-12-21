@@ -95,12 +95,5 @@
 [0, 0, 5, 2, "Orange Polska · IP links, DWDM and data centres", "group"],
 [5, 0, 3, 2, "Coherent optical circuit · design example", "group"],
 [0, 2, 8, 2, "Atlantic cables · landing stations and inland connections", "group"]
-],
-"routes":[
-["Orange Polska · optical corridors", "fiber_warsaw fiber_krakow fiber_katowice fiber_warsaw", "Follow the C+L links through Kraków, then compare them with the 800 Gb/s Warsaw–Katowice wavelength. The triangle shows optical endpoints. Shared ducts could still interrupt multiple sides at once."],
-["Coherent lightpath · two spans", "fiber_tx fiber_roadm fiber_span fiber_ila fiber_drop fiber_rx", "Follow an Ethernet signal through a Waveserver transmitter, a wavelength switch, two spans with an amplifier between them and the receiving Waveserver. Compare the power budget with the signal quality needed to recover the data."],
-["Dunant · Paris to Virginia Beach", "fiber_paris fiber_trial_tx fiber_hilaire fiber_dunant fiber_vb", "In the 2023 field trial Nokia PSE-6s optics carried 700 Gb/s per wavelength from Paris to Virginia Beach and 800 Gb/s between the landing stations. The Paris extension added nine terrestrial spans and cascaded ROADMs."],
-["AMITIE · Bordeaux to New York", "fiber_bx1 fiber_porge fiber_amitie fiber_lynn fiber_ny", "Follow Orange’s service from Equinix BX1 to the French landing at Le Porge, across AMITIE to Lynn and over land to New York. Bude serves the separate UK leg."],
-["MAREA · Virginia to Spain", "fiber_vb fiber_marea fiber_sopelana", "Telxius connects Virginia Beach to Sopelana with backhaul to Derio. Compare the shared Virginia landing with Dunant and the distinct US landing of AMITIE."]
 ]
 }

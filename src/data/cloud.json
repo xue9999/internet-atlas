@@ -1389,27 +1389,5 @@
    "Google  ·  cross-region replication example",
    "group"
   ]
- ],
- "routes": [
-  [
-   "Cloud Router learns a private route",
-   "cloud_bgp cloud_router cloud_ctrl cloud_vpc",
-   "The enterprise peer advertises a branch prefix to Cloud Router. Google’s regional controller installs an eligible return route in the VPC. Andromeda then forwards replies through the VLAN attachment."
-  ],
-  [
-   "Helios · a scheduled GPU job",
-   "cloud_helios cloud_slurm cloud_gh cloud_sling cloud_lustre",
-   "A researcher submits a job from a Helios login host. Slurm assigns a Grace Hopper node, where the job reads and writes Lustre files over Slingshot."
-  ],
-  [
-   "Frontier · from login to Orion",
-   "cloud_frontier cloud_mi cloud_frnet cloud_orion",
-   "From a Frontier login host, a researcher submits work to Slurm. The allocated MI250X node accesses Orion files over Slingshot while the login session stays on the access network."
-  ],
-  [
-   "Managed PostgreSQL failover",
-   "cloud_api cloud_sql cloud_standby",
-   "An orders pod connects through its Cloud SQL Auth Proxy. Storage writes reach both zones synchronously. After failover the app reconnects and uses the order ID to check whether it needs to retry."
-  ]
  ]
 }

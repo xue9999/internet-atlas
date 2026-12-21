@@ -6,6 +6,9 @@ async page=>{
  const check=(v,msg)=>{if(!v)throw Error(msg)};
  const report={};
  await take('Atlas-home');
+ report.navigation=await page.locator('#rail button').evaluateAll(els=>els.map(el=>el.dataset.act));
+ check(report.navigation.join(' ')==='home jump networks stories terms','Unexpected tools in the rail');
+ check(await page.locator('#rail').getByRole('button',{name:/^Packet stories$/i}).count()===1,'Packet Stories label');
  await click('[data-act="find"]');
  await page.locator('#filter').fill('Vogla');
  await click('#inside [data-go="mob_vogla"]');
@@ -13,8 +16,9 @@ async page=>{
  await click('.adjacent button[data-edge]');
  await click('#top [data-act="previous"]');
  check(await page.locator('[data-section="1"]').isVisible(),'Back failed on connections');
- await click('[data-pane="2"]');
- check(await page.locator('[data-section="2"] a.link:visible').count()===4,'Sources hidden');
+ await click('[data-pane="0"]');
+ await click('details.references > summary');
+ check(await page.locator('details.references a.link:visible').count()===4,'References hidden');
  await take('Atlas-evidence');
  await click('#top [data-act="previous"]');
  check((await page.locator('#filter').inputValue())==='Vogla','Lost search');
@@ -43,10 +47,13 @@ async page=>{
  await click('[data-act="resetLayers"]');
  await press('Escape');
  await click('[data-act="home"]');
- await click('header [data-act="paths"]');
- await page.locator('#filter').fill('Cold DNS');
- await click('#inside [data-path]');await click('[data-step="3"]');await take('Atlas-path');
- await click('#tracker [data-act="end"]');
+ await click('header [data-act="stories"]');
+ await page.locator('#filter').fill('AS32934');
+ check(await page.locator('#inside [data-story="0"]').count()===1,'Story search by AS number');
+ await page.locator('#filter').press('Enter');
+ check(await page.locator('#packetPlayer[open] #storyTitle').innerText().then(s=>s.includes('WhatsApp')),'Open filtered story');
+ await click('[data-pt="close"]');
+ check(await page.locator('#panel').isHidden()&&await page.locator('#packetPlayer').isHidden(),'Close story to map');
  await click('header [data-act="home"]');
  await click('#expand');
  await click('#expand');
@@ -61,7 +68,7 @@ async page=>{
    const overlaps=$$('.node').filter(el=>N[el.dataset.node].g==='orange').filter(el=>{
     const c=rect(el);return [a,b].some(p=>Math.max(c.left,p.left,v.left)<Math.min(c.right,p.right,v.right)&&Math.max(c.top,p.top,v.top)<Math.min(c.bottom,p.bottom,v.bottom))
    }).map(el=>el.dataset.node);
-   return {w:innerWidth,overlaps,clipped:['.suite','#bar','footer'].filter(q=>$(q).scrollWidth>$(q).clientWidth+1),text:$$('[data-limit]').filter(a=>a.getComputedTextLength()>+a.dataset.limit+2).map(a=>a.textContent).slice(0,5)}
+   return {w:innerWidth,overlaps,clipped:['.suite','#bar','#rail','footer'].filter(q=>$(q).scrollWidth>$(q).clientWidth+1),text:$$('[data-limit]').filter(a=>a.getComputedTextLength()>+a.dataset.limit+2).map(a=>a.textContent).slice(0,5)}
   });
   report.layout.push(m);
   check(!(m.overlaps.length||m.clipped.length||m.text.length),JSON.stringify(m));

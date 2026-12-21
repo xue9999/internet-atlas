@@ -257,7 +257,7 @@
    "Rynek Główny · station 1875",
    "ran",
    "fact",
-   "Orange station 1875 in Kraków has permits for LTE at 1800 MHz and NR at 3600 MHz. Both apply at Rynek Główny 15.\n\nTo distinguish the ways a phone can use them, follow the journeys below. In dual connectivity, LTE anchors the connection and NR adds a second radio leg. In standalone 5G, the NR base station connects to a 5G core.",
+   "Orange station 1875 in Kraków has permits for LTE at 1800 MHz and NR at 3600 MHz. Both apply at Rynek Główny 15.\n\nIn dual connectivity, LTE anchors the connection and NR adds a second radio leg. In standalone 5G, the NR base station connects to a 5G core.",
    [
     "mob_lteperm",
     "mob_nrperm",
@@ -1932,63 +1932,6 @@
    1,
    "Inter-PLMN signalling",
    "group"
-  ]
- ],
- "routes": [
-  [
-   "4G LTE · ordinary IP service",
-   "mob_lte mob_enb mob_sgw mob_pgw mob_eps_ip",
-   "An LTE data radio bearer reaches the eNB. Separate S1-U and S5-U tunnels carry the packet through the EPC, then SGi hands it to the Internet PDN. MME and PCRF are off the payload path."
-  ],
-  [
-   "EN-DC 3 · NR via LTE master",
-   "mob_endc mob_engnb mob_enb mob_sgw mob_pgw mob_eps_ip",
-   "NR uplink leg of a master-terminated split bearer. X2-U carries data to the LTE master and S1-U continues to the S-GW. The UE retains its LTE link throughout."
-  ],
-  [
-   "EN-DC 3a · direct NR bearer",
-   "mob_endc mob_engnb mob_sgw mob_pgw mob_eps_ip",
-   "One SCG bearer terminates at the en-gNB with its own S1-U tunnel. An LTE MCG bearer can exist in parallel. X2-C coordinates the nodes without X2-U splitting this bearer."
-  ],
-  [
-   "EN-DC 3x · LTE leg via NR",
-   "mob_endc mob_enb mob_engnb mob_sgw mob_pgw mob_eps_ip",
-   "LTE uplink leg of a secondary-terminated split bearer. X2-U forwards this leg to the NR node, which reaches the EPC via S1-U. The other radio leg can terminate directly at the NR node."
-  ],
-  [
-   "Enterprise mobile data",
-   "mob_lte mob_enb mob_sgw mob_pgw mob_apn mob_dn",
-   "A dedicated APN selects a tenant service. The example shows SGi traffic delivered to private applications. Its public Internet access, if any, depends on tenant policy."
-  ],
-  [
-   "5G SA · single UPF",
-   "mob_nr mob_du mob_cuu mob_psa mob_sa_ip",
-   "Option 2 with split gNB. F1-U carries the data towards CU-UP, then N3 goes directly to the anchor. N6 reaches the external data network. There is no LTE master."
-  ],
-  [
-   "5G SA · laboratory IP test",
-   "mob_nr mob_du mob_cuu mob_psa mob_test",
-   "In this lab, srsUE and the srsRAN Project base station exchange virtual radio samples. An Open5GS UPF forwards packets from the UE to iPerf3. The DU and CU can run in one gNB process."
-  ],
-  [
-   "5G SA · home-routed roaming",
-   "mob_nr mob_du mob_cuu mob_iupf mob_homeupf",
-   "The visited gNB sends the packet to the visited UPF over N3. An N9 tunnel carries it into the home network, where the home UPF sends it over N6 to the selected data network. The SEPPs carry inter-operator signalling over N32."
-  ],
-  [
-   "VoLTE · reaching the SIP proxy",
-   "mob_lte mob_enb mob_sgw mob_pgw mob_ims",
-   "IMS SIP packets use the LTE packet path and an IMS PDN to reach the P-CSCF. A separate policy interaction supports the voice bearer. The highlighted control server does not relay the call audio."
-  ],
-  [
-   "Wi-Fi Calling · reaching IMS",
-   "mob_wifi mob_epdg mob_pgw mob_ims",
-   "The phone reaches the ePDG through its encrypted SWu tunnel. The ePDG sends IMS packets through a GTP-based S2b bearer to the P-GW, which routes them to the SIP proxy."
-  ],
-  [
-   "Fixed wireless · standalone NR",
-   "mob_fwa mob_du mob_cuu mob_psa mob_sa_ip",
-   "A fixed Nokia receiver replaces the handset in this possible access design. The gNB and anchor UPF carry subscriber traffic before the N6 handoff. This example assumes a compatible n78 cell and a provisioned subscription."
   ]
  ]
 }

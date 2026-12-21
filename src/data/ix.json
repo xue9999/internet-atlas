@@ -1216,27 +1216,5 @@
       "AS16276  ·  OVH",
       "as"
     ]
-  ],
-  "routes": [
-    [
-      "TPIX · an announcement via RS1",
-      "ix_allegro ix_rs1 ix_nflx",
-      "In this example, Allegro advertises a prefix to RS1. RS1 applies the export rules and passes the route to Netflix, keeping Allegro as the next hop and omitting the route server’s ASN. Netflix decides whether to use the route."
-    ],
-    [
-      "TPIX · packets bypass RS1",
-      "ix_nflx ix_lan ix_allegro",
-      "If Netflix selects the route from the previous example, its router sends packets directly to Allegro’s router across the shared Ethernet LAN. RS1 and RS2 handle route updates only."
-    ],
-    [
-      "TPIX · local video from Warsaw",
-      "ix_port ix_lan ix_cpop ix_oca",
-      "An ISP can carry a viewer’s request across the exchange to a Netflix appliance in the Warsaw Content PoP. A local cache hit lets the appliance serve the video without fetching it again from a distant site."
-    ],
-    [
-      "TPIX · two AS29535 roles",
-      "ix_mix ix_lan ix_aws",
-      "When Internet.optimum selects a route from a bilateral Amazon session, its AS29535 router forwards the packets to Amazon. The TPIX route servers also use AS29535 but carry only routing messages."
-    ]
   ]
 }

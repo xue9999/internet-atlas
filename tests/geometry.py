@@ -46,7 +46,7 @@ class Geometry(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         raw,locations,_ = design.grid()
-        edges,_ = connections.build(design.edges(raw),locations,list)
+        edges = connections.build(design.edges(raw),locations,list)
         cls.sections, cls.nodes, cls.masks = design.grid(compact=True)
         cls.edges = [[a,b] for a,b,*_ in consolidation.wire_groups(edges) if a!=b]
         original = wiring._Grid.wire

@@ -1100,42 +1100,5 @@
         "hosting_ixinfo"
       ]
     ]
-  ],
-  "routes": [
-    [
-      "HTTP · fresh edge hit",
-      "hosting_cf hosting_cdn hosting_cf",
-      "A fresh, reusable response in the edge cache goes straight back to the visitor. The edge can skip both the upper tier and the origin."
-    ],
-    [
-      "HTTP · upper-tier hit",
-      "hosting_cf hosting_cdn hosting_tier hosting_cdn hosting_cf",
-      "The lower tier misses. The upper tier can return a cached copy, enabling the lower tier to fill without an origin call."
-    ],
-    [
-      "HTTP · both tiers miss",
-      "hosting_cf hosting_cdn hosting_tier hosting_pni hosting_fra hosting_nginx hosting_app hosting_sql hosting_app hosting_nginx hosting_fra hosting_pni hosting_tier hosting_cdn hosting_cf",
-      "Both Cloudflare caches miss. NGINX forwards the request to Gunicorn, which queries PostgreSQL on the same host. The response can fill both caches as it returns to the visitor. The return IP route can differ from the outbound route."
-    ],
-    [
-      "Gmail to Fastmail",
-      "hosting_submit hosting_mta hosting_mx hosting_store hosting_imap hosting_reader",
-      "Gmail queues the submission, looks up the recipient’s MX and sends the message to Fastmail over SMTP. After delivery to Cyrus, Thunderbird opens its own IMAP connection to fetch the message."
-    ],
-    [
-      "Netflix · selecting a source",
-      "hosting_subscriber hosting_bird hosting_steering hosting_tv",
-      "BIRD learns customer routes from the ISP. Netflix combines those routes with file availability and appliance capacity to send the player a list of candidate streaming sources."
-    ],
-    [
-      "Netflix · local playback",
-      "hosting_tv hosting_subscriber hosting_oca hosting_subscriber hosting_tv",
-      "The TV requests media from an eligible OCA. Media returns over the ISP’s access network without crossing the playback control system."
-    ],
-    [
-      "Netflix · fill window",
-      "hosting_fill hosting_oca",
-      "Before playback, the appliance downloads files from another local cache or a remote source. Staging content off peak reduces demand on upstream links during viewing hours."
-    ]
   ]
 }

@@ -1,17 +1,15 @@
-# Preserve byte-for-byte exports and archived test fixtures across checkouts.
+# Preserve byte-for-byte exports across checkouts.
 * text=auto eol=lf
-*.csv -text
+*.csv -text whitespace=cr-at-eol
 *.png binary
 *.pdf binary
-*.zip binary
 
 # Fold generated files in code reviews. Their inputs are in src/.
 /Internet-Atlas.html linguist-generated=true
 /Internet-Atlas.svg linguist-generated=true
 /Internet-Atlas-A0.pdf linguist-generated=true
-/Internet-Atlas-Metro.zip linguist-generated=true
 /SHA256SUMS linguist-generated=true
-/output/verification-*/exports/** linguist-generated=true
+/output/verification/exports/** linguist-generated=true
 /src/observations.json linguist-generated=true
 /src/source-audit.json linguist-generated=true
 /src/fonts.css linguist-vendored=true

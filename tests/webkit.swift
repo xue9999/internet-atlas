@@ -15,10 +15,11 @@ final class Check: NSObject, WKNavigationDelegate {
       const data=JSON.parse(document.getElementById('data').textContent);
       const n=document.querySelector('[data-node="o_waw"]');
       const home=document.getElementById('map').getAttribute('viewBox');
-      document.querySelector('header [data-act="paths"]').click();
-      const names=document.getElementById('inside').textContent;
-      const journey=names.includes('FTTH') && names.includes('sign-in');
+      const tools=Array.from(document.querySelectorAll('#rail button'),b=>b.dataset.act);
+      document.querySelector('header [data-act="stories"]').click();
       const cards=Array.from(document.querySelectorAll('#inside [data-story]'));
+      const gallery=cards.length===data.stories.length&&cards.every((card,i)=>card.textContent.includes(data.stories[i].title))&&
+        !document.querySelector('#tracker,[data-path],.ptJourneys,[data-pt="journeys"]');
       const player=document.getElementById('packetPlayer'),q=s=>player.querySelector(s);
       const all=s=>Array.from(player.querySelectorAll(s));
       const point=(element,p=new DOMPoint())=>p.matrixTransform(element.getScreenCTM());
@@ -74,9 +75,10 @@ final class Check: NSObject, WKNavigationDelegate {
         flowStories++;
         q('[data-pt="menu"]').click()
       }
-      document.querySelector('header [data-act="library"]').click();
-      const sources=document.querySelectorAll('#inside .link').length;
-      return JSON.stringify({counts,home,journey,completed,atlasHops,flowStories,sources,pass:!!n&&!!home&&journey&&completed===data.stories.length&&completed>=20&&flowStories===completed&&sources===data.lib.length&&counts[0]===Object.keys(data.nodes).length&&counts[1]===data.edges.length&&counts[2]===counts[1]});
+      return JSON.stringify({counts,home,tools,gallery,completed,atlasHops,flowStories,
+        pass:!!n&&!!home&&tools.join(' ')==='home jump networks stories terms'&&gallery&&
+          completed===data.stories.length&&completed>=20&&flowStories===completed&&
+          counts[0]===Object.keys(data.nodes).length&&counts[1]===data.edges.length&&counts[2]===counts[1]});
     })()
     """) { value,error in
       if let error=error { print(error); exit(2) }

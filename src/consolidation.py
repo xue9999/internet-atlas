@@ -41,7 +41,7 @@ GROUPS = {
         'Orange rBSA · three service VLANs · 10GbE or 100GbE port at the point of interconnection (PSS)'),
     'hosting_oca o_ocache': (
         'Embedded video cache', 'Netflix · playback and cache fill',
-        'The appliance fills its storage ahead of demand. It serves eligible viewers from inside the access provider’s network, saving upstream capacity during playback. The Orange journeys illustrate this placement.',
+        'The appliance fills its storage ahead of demand. It serves eligible viewers from inside the access provider’s network, saving upstream capacity during playback. The LG TV streaming story shows an example of this placement.',
         'Netflix Storage OCA · FreeBSD, NGINX and BIRD · 2U · up to 120 TB raw flash · up to 2 × 100 Gb/s'),
     'ops_soc o_sec': (
         'Security operations', 'Event analysis and response',
@@ -108,7 +108,6 @@ BUNDLES = {
     'transit_arl_bgp transit_lon': ('BGP feeds','Arelion advertises the TPNET prefix in London and over a multihop session in Amsterdam.'),
     'o_rrb o_pe': ('iBGP','The edge router receives updates from both route reflectors.'),
     'o_mgmt records_identities': ('Monitoring','Orange CERT monitors six separate autonomous systems.'),
-    'ix_mx ix_ms': ('Members','Microsoft uses bilateral peering and OVHcloud offers open peering. Meta also connects here.'),
     'ix_policy ix_rs1': ('Exports','Both route servers apply export policy before distributing routes.'),
     'ix_access ix_kaz': ('Site links','Members can connect to TPIX in Warsaw or Katowice.'),
     'ix_cpop ix_oca': ('Video','The content platform gives viewers access to Netflix, Google and television services.'),
@@ -125,8 +124,16 @@ BUNDLES = {
 }
 BUNDLES = {frozenset(pair.split()):fields for pair,fields in BUNDLES.items()}
 
+# Most bundles use the first case's ID. Keep the published representative
+# endpoints for these exceptions, independent of evidence counts in labels.
+PRIMARY_CASES = {
+    ('transit_ntt_lon','transit_lon'), ('o_rrb','o_pe'), ('sub_neo','sub_bras'),
+    ('records_tp6','records_oti'), ('records_mix6','records_he'),
+    ('cloud_slurm','cloud_gh'), ('cloud_gh','cloud_sling'),
+}
+
 def wire_groups(edges):
-    """Keep ordered endpoints and the exact protocol of each route choice."""
+    """Keep ordered endpoints and the exact protocol of each link."""
     batches = defaultdict(list)
     for edge in edges:
         a,b = owner(edge['a']),owner(edge['b'])
@@ -149,8 +156,8 @@ def wire_groups(edges):
 def citations(items):
     return list(dict.fromkeys(i for item in items for i in item['r']))
 
-def publish(nodes,edges,paths):
-    """Project after binding references, packet details and exact journey legs."""
+def publish(nodes,edges):
+    """Group roles and links after binding references and packet details."""
     grouped = {}
     assert owners.keys() <= nodes.keys() and LABELS.keys() <= nodes.keys()
     for key,n in nodes.items():
@@ -171,18 +178,16 @@ def publish(nodes,edges,paths):
         grouped[key]=n
 
     visible = []
-    used = {key for p in paths for key in p['linkIds']}
     for a,b,batch,title,desc in wire_groups(edges):
-        active = [v for v in batch if v['id'] in used]
         if a==b:
-            assert not active
             node = grouped[a]
             node.setdefault('internal',[]).extend(batch)
             node['r'] = citations([node,*batch])
             continue
         if len(batch)>1:
-            assert len(active)<=1 and title, (a,b,active)
-            v = (active or batch)[0]
+            preferred = [v for v in batch if (v['a'],v['b']) in PRIMARY_CASES]
+            assert len(preferred)<=1 and title, (a,b,preferred)
+            v = (preferred or batch)[0]
             assert owner(v['a'])==a and owner(v['b'])==b
             wire = {k:v[k] for k in ('id','k','e','both')}
             wire.update(t=title,d=desc,r=citations(batch),cases=batch)
@@ -194,14 +199,6 @@ def publish(nodes,edges,paths):
         wire.update(a=a,b=b)
         visible.append(wire)
 
-    index = {v['id']:i for i,v in enumerate(visible)}
-    for p in paths:
-        raw = p['p']
-        p['p'] = list(map(owner,raw))
-        if any(k in families for k in p['p']):
-            assert len(set(raw))==len(set(p['p'])),p['t']
-            p['steps']=raw
-        p['links'] = [index[k] for k in p['linkIds']]
     return grouped,visible
 
 # Positions are local grid coordinates. Retire empty enclosures along with
@@ -210,10 +207,10 @@ MOVE = {
     'dns_kirdan':(2,3),'dns_iana':(5,1),'dns_ripe':(6,0),'dns_eu':(5,2),
     'transit_dt':(2,0),'transit_eu':(4,0),'transit_lon':(5,1),
     'transit_ntt_lon':(3,1),'transit_ntt_us':(3,2),'transit_sv':(5,2),
-    'transit_sp_fra':(3,3),'transit_arl':(0,2),
+    'transit_sp_fra':(1,3),'transit_arl':(0,2),
     'o_rrb':(2,0),'o_mgmt':(5,5),'o_bng2':(0,4),
     'ix_rs1':(4,0),'ix_oca':(1,3),'ix_kaz':(4,2),'ix_access':(4,3),
-    'ix_hardware':(3,4),'ix_ms':(4,5),
+    'ix_hardware':(3,4),
     'o_lookup':(0,0),'o_ris':(2,0),'records_identities':(4,0),'records_rov':(6,0),
     'records_cent':(0,1),'records_tp':(1,2),'records_cdn':(3,1),
     'records_mix':(5,2),'records_hetz':(7,1),
@@ -229,16 +226,17 @@ def arrange(name,s):
         s['boxes']=[boxes[0],[0,2,2,1,'AS1299 · Arelion','as'],boxes[2],
                     [4,0,1,1,'AS13237 · euNetworks','as'],
                     [2,1,3,2,'AS2914 · NTT Global IP Network','as'],
-                    [2,3,3,1,'AS6762 · Sparkle','as']]
+                    [0,3,2,1,'AS6762 · Sparkle','as'],
+                    [2,3,3,1,'AS32934 · Meta  /  WhatsApp','as'],
+                    [5,3,1,1,'AS714 · Apple','as']]
     elif name=='records':
         s['boxes']=[[0,0,4,1,'Path selection and forwarding','group'],
                     [4,0,4,1,'Routing domains and origin validation','group'],
                     [0,1,8,3,'BGP announcements   /   Follow the arrows from each origin to neighbouring networks','group']]
     elif name=='ix':
-        s['boxes']=boxes[:9]+[[2,4,4,1,'Router hardware and software','group']]+boxes[10:12]+[
-            [3,5,3,1,'Other peering policies','group']]
+        s['boxes']=boxes[:9]+[[2,4,4,1,'Router hardware and software','group']]+boxes[10:]
     elif name=='orange':
-        s['boxes']=[*boxes[:5],[4,3,2,1,'Local content and wholesale access','group'],
+        s['boxes']=[[*boxes[0][:4],'AS5617 · Orange Polska  /  TPNET','as'],*boxes[1:5],[4,3,2,1,'Local content and wholesale access','group'],
                     boxes[6],[4,4,2,2,'Network security','group']]
     elif name=='cloud':
         s['boxes']=[[0,0,2,1,'Warsaw  ·  dedicated interconnection','group'],*boxes[1:]]

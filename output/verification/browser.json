@@ -1,0 +1,376 @@
+{
+  "player": {
+    "count": 20,
+    "geometry": {
+      "mapped": 763,
+      "examples": 166,
+      "reversed": 357,
+      "updates": 1233,
+      "roles": 175,
+      "spans": 169
+    },
+    "playback": [
+      [
+        "whatsapp-5g",
+        10,
+        78
+      ],
+      [
+        "office-vpn",
+        10,
+        66
+      ],
+      [
+        "lte-smart-plug",
+        14,
+        68
+      ],
+      [
+        "lg-iptv",
+        8,
+        54
+      ],
+      [
+        "fibre-https",
+        27,
+        85
+      ],
+      [
+        "office-dhcp",
+        14,
+        24
+      ],
+      [
+        "send-email",
+        50,
+        50
+      ],
+      [
+        "udp-traceroute",
+        8,
+        20
+      ],
+      [
+        "5g-registration",
+        52,
+        80
+      ],
+      [
+        "branch-mpls",
+        2,
+        26
+      ],
+      [
+        "wifi-printer",
+        16,
+        48
+      ],
+      [
+        "lg-hls",
+        24,
+        112
+      ],
+      [
+        "quic-cache",
+        13,
+        13
+      ],
+      [
+        "fibre-prefix",
+        17,
+        18
+      ],
+      [
+        "private-upload",
+        9,
+        36
+      ],
+      [
+        "peering-failover",
+        13,
+        54
+      ],
+      [
+        "dns-referrals",
+        10,
+        10
+      ],
+      [
+        "ds-lite-game",
+        8,
+        16
+      ],
+      [
+        "webrtc-audio",
+        25,
+        45
+      ],
+      [
+        "ipv6-path-mtu",
+        7,
+        26
+      ]
+    ],
+    "frames": [
+      {
+        "w": 1440,
+        "h": 910,
+        "frames": 40,
+        "steps": 929
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "frames": 40,
+        "steps": 0
+      },
+      {
+        "w": 1080,
+        "h": 768,
+        "frames": 40,
+        "steps": 0
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "frames": 40,
+        "steps": 0
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "frames": 40,
+        "steps": 0
+      },
+      {
+        "w": 320,
+        "h": 640,
+        "frames": 40,
+        "steps": 0
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "frames": 40,
+        "steps": 0
+      }
+    ],
+    "errors": []
+  },
+  "roles": {
+    "regions": 18,
+    "details": 282,
+    "grouped": {
+      "groups": 53,
+      "members": 124,
+      "cases": 66
+    },
+    "modelSearch": [
+      "MX2020",
+      "MX2010",
+      "MX10003",
+      "MX960"
+    ]
+  },
+  "evidence": {
+    "labels": {
+      "count": 682,
+      "gaps": [],
+      "duplicates": [],
+      "overlap": [],
+      "outside": []
+    },
+    "references": {
+      "total": 940,
+      "unconfirmed": 45,
+      "wrong": []
+    },
+    "handoffs": {
+      "total": 550,
+      "wrong": []
+    }
+  },
+  "interaction": {
+    "areas": [
+      [
+        "DNS, addressing & trust",
+        59.9127197265625
+      ],
+      [
+        "Optical transport & submarine cables",
+        81.15347290039062
+      ],
+      [
+        "International transit & service networks",
+        104.5833740234375
+      ],
+      [
+        "Fixed access & campus networks",
+        54.33685302734375
+      ],
+      [
+        "Orange Polska · IP core & service edge",
+        92.71218872070312
+      ],
+      [
+        "TPIX peering & switching",
+        59.4573974609375
+      ],
+      [
+        "Subscriber sessions & addressing",
+        68.4737548828125
+      ],
+      [
+        "Autonomous systems & BGP",
+        32.441925048828125
+      ],
+      [
+        "Traceroute & anycast DNS",
+        50.9261474609375
+      ],
+      [
+        "Mobile access & packet cores",
+        62.54376220703125
+      ],
+      [
+        "Cloud platforms & supercomputing",
+        60.036163330078125
+      ],
+      [
+        "Hosting & content delivery",
+        67.656982421875
+      ],
+      [
+        "Web request & response",
+        45.46142578125
+      ],
+      [
+        "Network & facility operations",
+        78.24496459960938
+      ],
+      [
+        "Satellite access & gateways",
+        66.9832763671875
+      ],
+      [
+        "IPv6 network design & commissioning",
+        64.18670654296875
+      ],
+      [
+        "IPv4 routing & failover lab",
+        85.26446533203125
+      ],
+      [
+        "Network services & costs",
+        57.22314453125
+      ]
+    ],
+    "f": {
+      "sel": "o_waw",
+      "z": 0.98,
+      "panel": "node",
+      "left": 0
+    },
+    "station": {
+      "sel": "mob_vogla",
+      "z": 0.98,
+      "panel": "node",
+      "left": 0
+    },
+    "step": "0",
+    "after": "1",
+    "phone": {
+      "sel": "mob_vogla",
+      "z": 0.98,
+      "panel": "node",
+      "left": 0
+    }
+  },
+  "fluent": {
+    "navigation": [
+      "home",
+      "jump",
+      "networks",
+      "stories",
+      "terms"
+    ],
+    "layout": [
+      {
+        "w": 1920,
+        "overlaps": [],
+        "clipped": [],
+        "text": []
+      },
+      {
+        "w": 1600,
+        "overlaps": [],
+        "clipped": [],
+        "text": []
+      },
+      {
+        "w": 1366,
+        "overlaps": [],
+        "clipped": [],
+        "text": []
+      },
+      {
+        "w": 1280,
+        "overlaps": [],
+        "clipped": [],
+        "text": []
+      },
+      {
+        "w": 1024,
+        "overlaps": [],
+        "clipped": [],
+        "text": []
+      },
+      {
+        "w": 820,
+        "overlaps": [],
+        "clipped": [],
+        "text": []
+      },
+      {
+        "w": 390,
+        "overlaps": [],
+        "clipped": [],
+        "text": []
+      },
+      {
+        "w": 320,
+        "overlaps": [],
+        "clipped": [],
+        "text": []
+      }
+    ]
+  },
+  "browser": {
+    "stats": {
+      "results": {
+        "total": [
+          505,
+          682,
+          20,
+          940
+        ],
+        "srcDupes": 0,
+        "clipped": [],
+        "labelCount": 682,
+        "iconclash": [],
+        "exports": [
+          "svg",
+          "print",
+          "export",
+          "nodes",
+          "edges"
+        ],
+        "networks": 14,
+        "fonts": true
+      },
+      "errors": [],
+      "nErrors": 0
+    },
+    "errors": []
+  }
+}

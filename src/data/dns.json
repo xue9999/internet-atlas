@@ -1247,22 +1247,5 @@
    "IP address allocation & BGP origin validation",
    "group"
   ]
- ],
- "routes": [
-  [
-   "Cold DNS · nask.pl NS",
-   "dns_stub dns_orange dns_kroot dns_orange dns_kroot dns_orange dns_pl dns_orange dns_kirdan dns_orange dns_stub",
-   "With an empty cache, the Orange resolver refreshes its root server list, then asks K-root for the .pl delegation. It asks a-dns.pl for nask.pl and uses the glue address to reach kirdan.nask.pl. That server supplies the authoritative NS records, which the resolver returns to the client. DNSSEC checks and retries can add more queries."
-  ],
-  [
-   "DNS · warm cache hit",
-   "dns_stub dns_orange dns_stub",
-   "A second client asks for the same records before their time to live (TTL) expires. The Orange resolver returns the cached answer with the remaining TTL and skips the root, .pl and nask.pl queries."
-  ],
-  [
-   "RPKI · published objects to BGP policy",
-   "dns_hosted dns_repo dns_validator dns_rov",
-   "In this example RIPE NCC’s hosted CA signs and publishes route origin authorisations. Routinator verifies them and sends the allowed prefixes, lengths and origin ASNs to FRRouting over RTR. The bgpd process can then reject Invalid announcements as they arrive."
-  ]
  ]
 }

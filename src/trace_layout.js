@@ -27,9 +27,11 @@ function flowLayout(story, portrait) {
  };
  switch (story.id) {
   case 'whatsapp-5g':
+   // The two access networks join at Orange’s border. Two different Meta
+   // routers connect WhatsApp to Arelion on the outgoing and return paths.
    return portrait
-    ? grid('ue du up', 'edge n6 anchor', 'alt service isp', '. peer home')
-    : grid('ue du up anchor', 'isp service edge n6', 'home peer alt .');
+    ? grid('ue du up', 'edge n6 anchor', 'isp border transit', 'home meta alt', 'peer service .')
+    : grid('ue du up anchor n6', 'service meta transit border edge', '. alt isp home peer');
   case 'office-vpn':
    return portrait
     ? grid('pc ap sw', 'ce fw gw', 'pe vpn .', 'dns . clock')

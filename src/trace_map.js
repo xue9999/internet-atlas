@@ -1,7 +1,6 @@
 // Layout belongs to the player. Never add transit assumptions to the Atlas graph.
 // Coordinates use the same units as #world. Only story-only actors need pins.
 const examplePins={
- 'whatsapp-5g':{service:[3304,1450],alt:[4450,2050]},
  'office-vpn':{vpn:[4012,3370],clock:[2220,4630]},
  'lte-smart-plug':{plug:[130,1450],broker:[3304,1450]},
  'lg-iptv':{box:[594,2170],screen:[594,2900],control:[3860,1550],encoder:[3860,2770]},
@@ -20,7 +19,6 @@ function atlasBackground(){
   copy.setAttribute('viewBox','0 0 '+D.w+' '+D.h);
   copy.setAttribute('preserveAspectRatio','none');
   copy.setAttribute('width',D.w);copy.setAttribute('height',D.h);
-  copy.querySelector('#numbers').replaceChildren();
   copy.querySelector('#world').setAttribute('class','overview far');
   copy.querySelectorAll('.pick,.active,.filtered,.over').forEach(el=>el.classList.remove('pick','active','filtered','over'));
   copy.querySelectorAll('.labels,.touch,.base,.hit,.n-sub,.marker').forEach(el=>el.remove());
@@ -51,10 +49,20 @@ function routeMap(s,evs){
   edges.get(key).events.push(ev)
  }
  const coord=k=>nodes.get(k).pt;
+ const operator=k=>systems.get(s.asns?.[k]);
+ const domains=new Set(Object.values(s.asns||{}));
+ const crossings=new Set();
+ if(domains.size){
+  for(const p of s.packets)for(const step of packetNetworks(p)){
+   if(step.from)crossings.add(routeKey(p.hops[step.i-1],p.links[step.i-1]))
+  }
+ }
+ for(const l of edges.values())l.inferred=!l.e||crossings.has(l.key)||l.e.e==='example'&&!!s.asns;
+
  const svgGroup=cls=>'<g class="'+cls+'"></g>';
  const terrain=q('.ptTerrain');
  terrain.style.backgroundImage='url("'+atlasBackground()+'")';
- svg.innerHTML=svgGroup('ptAreas')+svgGroup('ptLinks')+svgGroup('ptPins')+svgGroup('ptMoving');
+ svg.innerHTML=svgGroup('ptAreas')+svgGroup('ptDomains')+svgGroup('ptLinks')+svgGroup('ptPins')+svgGroup('ptMoving');
  const links=q('.ptLinks'),pins=q('.ptPins');
  function place(){
   const portrait=width<height*1.14,flow=!atlas&&flowLayout(s,portrait);
@@ -108,7 +116,7 @@ function routeMap(s,evs){
     l.d=curve([a,...bends,b])
    }
   }
-  links.innerHTML=Array.from(edges.values(),l=>'<g class="ptEdge'+(l.e?'':' ptExample')+'" data-span="'+l.key+'">'+
+  links.innerHTML=Array.from(edges.values(),l=>'<g class="ptEdge'+(l.e?'':' ptExample')+(l.inferred?' ptInferred':'')+'" data-span="'+l.key+'">'+
    '<title></title><path class="ptHalo" d="'+l.d+'"/><path class="ptLine" d="'+l.d+'"/>'+
    '<path class="ptArrow" d="M-4 -5L5 0L-4 5L-2 0Z"/><path class="ptHit" d="'+l.d+'"/></g>').join('');
   for(const l of edges.values()){
@@ -122,7 +130,14 @@ function routeMap(s,evs){
   }
   pins.innerHTML=Array.from(nodes.values(),item=>'<g class="ptActor'+(item.n?'':' ptExample')+'" data-actor="'+item.k+'" role="button" tabindex="0">'+
     '<title></title><circle class="ptRim"/><g class="ptPicture">'+actorIcon(s,item.k).replace('<svg ','<svg x="-48" y="-36" width="96" height="72" ')+'</g><g class="ptLabel"></g></g>').join('');
-  for(const item of nodes.values())item.g=pins.querySelector('[data-actor="'+item.k+'"]');
+  for(const item of nodes.values()){
+   item.g=pins.querySelector('[data-actor="'+item.k+'"]');
+   const net=operator(item.k);
+   if(net){
+    item.g.dataset.asn=net.asn;
+    item.g.style.setProperty('--network',net.ink)
+   }
+  }
   q('.ptMoving').innerHTML='<g class="ptToken"><circle class="ptGlow" r="17"/><circle class="ptCore" r="10.5"/><path d="M-4 -5L6 0L-4 5L-2 0Z" fill="white"/></g>';
   token=q('.ptToken');
   layout();
@@ -162,6 +177,16 @@ function routeMap(s,evs){
    const a=nodes.get(l.from),b=nodes.get(l.to);
    l.long=Math.hypot(a.x-b.x,a.y-b.y)>a.radius+b.radius+26
   }
+  // Join only same-AS spans. A hull around a non-contiguous set of
+  // routers would also enclose other networks and unrelated endpoints.
+  q('.ptDomains').innerHTML=Array.from(domains,asn=>{
+   const net=systems.get(asn),owns=k=>operator(k)===net;
+   const strokes=Array.from(edges.values()).filter(l=>owns(l.from)&&owns(l.to)).map(l=>
+    '<path transform="scale('+ax+' '+ay+')" d="'+l.d+'" fill="none" stroke="'+net.ink+'" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-width="24"/>');
+   const pins=items.filter(item=>owns(item.k)).map(({pt,radius})=>
+    '<circle cx="'+pt[0]*ax+'" cy="'+pt[1]*ay+'" r="'+(radius+8)/scale+'" fill="'+net.ink+'"/>');
+   return '<g data-domain="'+asn+'">'+strokes.join('')+pins.join('')+'</g>'
+  }).join('');
   labelLayout();
   if(selected)paint()
  }
@@ -309,11 +334,11 @@ function routeMap(s,evs){
   for(const item of nodes.values()){
    item.g.dataset.state=routeStyle[states.get(item.k)||0];
    item.g.classList.toggle('ptReceive',item.k===b);
-   cue(item,item.label+(item.n?' · '+item.n.t:' · Example endpoint'))
+   cue(item,item.label+(operator(item.k)?' · '+networkName(operator(item.k).asn):'')+(item.n?' · '+item.n.t:' · Example endpoint'))
   }
   if(partialNames&&[a,b].some(k=>!nodes.get(k).g.querySelector('.ptLabel text')))labelLayout();
   svg.setAttribute('aria-label',s.title+' · '+role(s,a)+' → '+role(s,b));
-  q('.ptLegend .ptDashed').hidden=![...edges.values()].some(l=>!l.e);
+  q('.ptLegend .ptDashed').hidden=![...edges.values()].some(l=>l.inferred);
   paint()
  }
  function resize(){

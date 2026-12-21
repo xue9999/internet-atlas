@@ -25,7 +25,7 @@ def counted(p,asn):
     # Only the last distinct ASN adjacent to the origin. No inference of a contract.
     return sum(len(x)>1 and x[-2]==asn for x in ([k for k,_ in itertools.groupby(r)] for r in paths(p)))
 def section(title,subtitle):
-    return dict(title=title,subtitle=subtitle,boxes=[],nodes=[],edges=[],sources={},routes=[])
+    return dict(title=title,subtitle=subtitle,boxes=[],nodes=[],edges=[],sources={})
 def reference(s,k,org,title,url,note):
     s['sources'][k]=[org,title,url,note]
 
@@ -51,7 +51,7 @@ def public_refs(s):
         if name.startswith('bgp'):
             row=next(v for v in OBS['routes'] if v['key']==name)
             ref('ris_'+name,'RIPE NCC · RIS',row['prefix']+' · '+row['at'].replace('T',' ')+' UTC',item['url'],
-                f"{len(row['records'])} exact-prefix records. Open Route observations for all paths, peer IDs and returned communities.")
+                f"{len(row['records'])} exact-prefix BGP records with AS paths, peer IDs and any reported communities.")
         elif name.startswith('peers') or name.startswith('announced'):
             asn=name.split('AS')[-1]
             n=OBS['networks'][asn]
@@ -70,7 +70,7 @@ def public_refs(s):
             traces=[v for v in OBS['traces']if v['key']==name]
             m=traces[0]
             ref('ris_'+name,'RIPE NCC · RIPE Atlas',f"{m['root']}-root · IPv{m['af']} · measurement {m['measurement']}",item['url'],
-                f"{len(traces)} traces returned for 19 December 2026, 08:00–08:30 UTC. View all per-TTL replies and previous timeouts in the measurement panel.")
+                f"{len(traces)} traces from 19 December 2026, 08:00–08:30 UTC. Each hop records replies or timeouts.")
 
 def records():
     s=section('Autonomous systems & BGP','Route origins, RPKI validation and how announcements travel between networks')
@@ -117,7 +117,7 @@ def records():
     edge('records_optics','fiber_warsaw','admin','fact','Corridor','At the Warsaw end, two 400G client signals share an 800G line channel towards Katowice.',['records_800'])
     edge('records_fleet','o_waw','admin','example','Compare','The MX family and the PTX in the Warsaw design perform core forwarding. The PTX example uses fixed high-speed ports where a modular MX can use a mix of line cards.',['records_mx','o_ptx'])
     edge('o_local','records_access','admin','fact','Product','Internet.access is a wholesale service. This line links the offer and its customer-facing presentation.',['records_access','o_wh'])
-    node('cpop',6,0,'CDN peering','AS21395 · TPIX','cache','Peering with Orange CDN gives a network routes to content destinations in AS21395. The application still selects which cache responds. Compare the IPv4 and IPv6 announcements below.',['ix_members','o_cert',announced(21395)])
+    node('cpop',6,0,'CDN peering','AS21395 · TPIX','cache','Peering with Orange CDN gives a network routes to content destinations in AS21395. The application still selects which cache responds.',['ix_members','o_cert',announced(21395)])
     edge('records_cpop','o_21395','admin','fact','AS21395','AS21395 identifies Orange CDN when its routers exchange routes at TPIX.',['ix_members','o_cert'])
     node('roles',7,0,'Open peering','RS vs bilateral','rs','TPIX open peering offers route servers and bilateral sessions on a shared exchange fabric. Participants can have separate policies for particular content providers. A visible prefix may also arrive by transit.',['ix_members','ix_tpix'])
     edge('records_roles','ix_lan','admin','fact','Fabric','The route server distributes reachability. Packets cross the exchange fabric directly between members.',['ix_tpix','ix_members'])
@@ -135,7 +135,7 @@ def records():
     return s
 
 def routing_rows(s,node,edge):
-    # A single prefix is fixed within each measured announcement walk.
+    # Compare announcements for one exact prefix at a time.
     def origin(k,x,asn,p):
         entry=OBS['networks'][str(asn)]
         n=len(paths(p))
@@ -203,16 +203,6 @@ def routing_rows(s,node,edge):
         path=' '.join(map(str,row[1]))
         assert row[1][0]==peer and row[1][1]==5617
         edge('records_'+source,'records_'+target,'control','observed','AS'+str(row[1][-1])+(' v6' if ':'in p else ' v4'),f'TPNET propagated {p} to AS{peer}. Read the recorded path {path} from right to left to follow the announcement from the origin to peer {ip}.',[record_key(p),'stat_bgp-state'])
-    for label,seq,p,who in [
-        ('AS12743 via TPNET','cent tp arl',CENT,'195.66.227.163'),
-        ('Orange CDN via TPNET · IPv4','cdn tp oti',POP4,'195.66.224.83'),
-        ('Orange CDN via TPNET · IPv6','cdn6 tp arl',POP6,'195.66.227.163')]:
-        row=next(OBS['records'][i]for i in STATES[p]['records']if OBS['records'][i][0]=='01-'+who)
-        route=['records_'+k for k in seq.split()]
-        via=f"AS{row[1][-1]} "+('v6' if ':'in p else 'v4')
-        s['routes'].append([label,' '.join(route),f"One exact prefix, {p}, on {DATE}. RRC01 peer {who} supplied {' '.join(map(str,row[1]))}. Follow announcement order from the origin. Repeated prepends do not introduce new networks.",{1:via}])
-    for a,b,p,title in [('mix','inter',MIX4,'MIX2 to Inter.link'),('mix6','he',MIX6,'MIX2 to Hurricane Electric'),('tp6','oti',IPV6,'TPNET IPv6 via Open Transit'),('hetz','dt',HETZ,'Hetzner and AS3320')]:
-        s['routes'].append([title,'records_'+a+' records_'+b,'Follow the announcement for '+p+' from the origin to its neighbouring AS. Repeated AS numbers lengthen the path without adding a network.'])
 
 def probes():
     s=section('Traceroute & anycast DNS','Follow UDP probes to root nameservers and compare IPv4 and IPv6 paths')
@@ -245,7 +235,6 @@ def probes():
             rtts=[r['rtt']for r in replies if 'rtt'in r]
             seen[b].append((row,k,next(iter(ips)),rtts,len(replies)))
             segments[(a,b)].append((row,k))
-        s['routes'].append([f'Zielona Góra to {letter}-root · every TTL',' '.join('probes_'+k for k in ids),f"{letter}-root responded at TTL {len(row['hops'])} with a median round-trip time of {row['rtt']} ms. Follow the replies as the probe increases the TTL by one at each step. Each reply comes from a separate UDP probe."])
     for k,values in seen.items():
         assert len({(i,ip) for _,i,ip,_,_ in values})==1
         rec,ttl,ip,_,_=values[0]
@@ -264,7 +253,7 @@ def probes():
     for src,id,probe in [('de','l8',6332),('us','d9',7516),('fra','k6',7724)]:
         k=id[0].upper()
         row=sample(probe,k)
-        edge('probes_'+src,'probes_'+id,'data',str(row['rtt'])+' ms',f"Whole trace summary from probe {probe} at {row['utc']}. {k}-root replied at TTL {len(row['hops'])}. The median destination RTT is {row['rtt']} ms. The TTL in the target symbol belongs to the separate Orange trace. Open the full trace to compare responses.",[trace_key(row),'probes_anycast'])
+        edge('probes_'+src,'probes_'+id,'data',str(row['rtt'])+' ms',f"Whole trace summary from probe {probe} at {row['utc']}. {k}-root replied at TTL {len(row['hops'])}. The median destination RTT is {row['rtt']} ms. The TTL in the target symbol belongs to the separate Orange trace.",[trace_key(row),'probes_anycast'])
     node('ttl',4,1,'How traceroute works','TTL · ICMP replies','assure','Each hop is a set of separate UDP probes with a TTL or Hop Limit. Routers can send Time Exceeded and the destination can send Port Unreachable. The destination RTT is the median of returned timings from the target address. A timeout does not establish a broken route.',['probes_format','probes_builtin',352,351],'standard')
     node('missing',1,2,'A-root · partial','7698  ·  no target reply','root','The probe received intermediate replies but none from the A-root address. The destination may be reachable even when a firewall or a router suppresses ICMP replies.',['ris_trace5009','probes_format'])
     edge('probes_zg','probes_missing','data','Partial','Separate A-root attempt from 7698. View the actual TTL sequence, including all unanswered probes.',['ris_trace5009'])

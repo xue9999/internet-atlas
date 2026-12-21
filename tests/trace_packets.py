@@ -45,6 +45,43 @@ class PacketStories(unittest.TestCase):
         self.assertEqual('peer', packets[6]['hops'][0][0])
         self.assertEqual('ue', packets[8]['hops'][-1][1])
 
+    def test_whatsapp_network_boundaries(self):
+        story = next(s for s in self.stories if s['id'] == 'whatsapp-5g')
+        for key, atlas_id in dict(edge='o_mobile', isp='o_bng', border='o_arl',
+                                  transit='transit_arl', meta='net_meta',
+                                  alt='net_return', service='net_chat').items():
+            self.assertEqual(story['nodes'][key][1], atlas_id)
+        paths = {
+            ('ue', 'service'): 'ue du up anchor n6 edge border transit meta service',
+            ('service', 'ue'): 'service alt transit border edge n6 anchor up du ue',
+            ('service', 'peer'): 'service meta transit border isp home peer',
+            ('peer', 'service'): 'peer home isp border transit meta service',
+        }
+        for packet in story['packets']:
+            hops = packet['hops']
+            with self.subTest(packet=packet['name']):
+                endpoints = hops[0][0], hops[-1][1]
+                self.assertEqual([hops[0][0], *[h[1] for h in hops]], paths[endpoints].split())
+                # The N6 switch relays a frame without spending an IP hop.
+                # Include the inner packet on N3 but skip opaque radio data.
+                frames = [h for h in hops if h[3].startswith('IPv6') or 'N3 TEID' in h[4]]
+                limits = []
+                addresses = set()
+                for a, b, _, ip, transport, payload, *_ in frames:
+                    inner = payload if 'N3 TEID' in transport else ip
+                    addresses.add(inner.split(' · HL ')[0])
+                    limit = int(re.search(r'HL (\d+)', inner)[1])
+                    expected = limits[-1] - (a != 'n6') if limits else 64
+                    self.assertEqual(limit, expected, (a, b))
+                    limits.append(limit)
+                self.assertEqual(len(addresses), 1)
+                self.assertEqual(limits[-1], 59)
+                # The same bytes must survive both AS handoffs.
+                core = [h for h in hops if 'transit' in h[:2]]
+                self.assertEqual(len(core), 2)
+                self.assertEqual(core[0][4:6], core[1][4:6])
+                self.assertNotEqual(core[0][2], core[1][2])
+
     def test_broker_and_chat_streams(self):
         # TCP acknowledgements are cumulative per client connection, even
         # when the service generates a new message for a different client.

@@ -44,12 +44,6 @@ GROUPS = {
         'Orange also distributes television content through its delivery network.',
         'Warsaw Content PoP · AS21395 · Netflix Open Connect Appliance (OCA), Google Global Cache (GGC) and Orange CDN for TVP',
     ),
-    'ix_ms ix_meta ix_ovh': (
-        'Exchange members', 'Microsoft · Meta · OVHcloud',
-        'Member routers share an Ethernet network at TPIX. '
-        'A router that accepts a route can send packets to the advertising member’s interface on that network.',
-        'Microsoft AS8075 · bilateral BGP\nMeta · AS32934 · IPv4 and IPv6 interfaces\nOVHcloud · AS16276 · open peering',
-    ),
     'fiber_lodz fiber_natolin': (
         'Regional data centres', 'Łódź and Warsaw Natolin',
         'Orange hosts computing and storage in Łódź and Warsaw Natolin alongside the Łazy site. '

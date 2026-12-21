@@ -4,7 +4,7 @@ from services_map import methods
 from evidence import OBS, STATES, reference, record_key, peers
 
 def add(s):
-    N,E,C,T=methods(s)
+    N,E,C=methods(s)
     def cite(k,org,title,url,note):
         reference(s,k,org,title,url,note)
     cite('handoff_man','ACC Cyfronet AGH','Kraków academic MAN and PIONIER','https://www.cyfronet.pl/en/network/metropolitan-area-network','Operator, links from Kraków and international GÉANT connectivity. Individual Helios login traffic is outside the disclosure.')
@@ -67,9 +67,6 @@ def add(s):
     fact('hosting_ana','fiber_amitie','physical','Spectrum','The three 400 Gb/s research circuits use optical spectrum on AMITIE. Each circuit can carry traffic for many IP prefixes.','handoff_ana','fiber_am')
     fact('hosting_esnet','hosting_dtn','admin','DOE centre','Dedicated transfer servers at Oak Ridge move research data between local storage and remote sites over wide-area networks.','handoff_dtn')
     fact('hosting_dtn','cloud_orion','private','Lustre','Oak Ridge transfer nodes mount the Orion Lustre file system. They can read job outputs for export and write incoming datasets for compute jobs.','handoff_orion')
-    T('Cyfronet · BGP via Orange','hosting_cy hosting_tp records_i3d','Follow the 149.156.0.0/16 announcement from AS8267 through AS5617 to AS49544. Both RRC03 and RRC26 receive it from the same neighbouring AS, whose relationship to AS5617 remains uncertain.')
-    T('Cyfronet · research path','hosting_cy hosting_pionier hosting_geant','Cyfronet announces 149.156.0.0/16 and 2001:6d8::/32 through PIONIER toward GÉANT. The corresponding BGP paths end in 20965 8501 8267. Four paths for each address family have this suffix once prepends are collapsed.')
-    T('Research spectrum on AMITIE','hosting_esnet hosting_ana fiber_amitie','ESnet uses two 400 Gb/s spectrum circuits on AMITIE for transatlantic research connectivity. Several operators can use the same cable while running independent optical services.')
     fact('transit_oti','hosting_bx1','admin','AS5511','Equinix BX1 in Bruges, France, provides an interconnection point for Orange Open Transit (AS5511).','transit_opdb','handoff_oit')
     fact('hosting_bx1','fiber_bx1','admin','Same BX1','Terrestrial backhaul from the AMITIE landing and Orange Open Transit both reach BX1. A tenant can order a cross-connect between their ports.','transit_opdb','fiber_bx1','fiber_am')
     prop('fiber_bx1','hosting_bx1','physical','Client patch','A fibre cross-connect could join the transport handoff to a carrier port at BX1. The transceivers and fibre polarity must match at both ends.','fiber_bx1','transit_opdb','fiber_ipl_offer')
@@ -90,13 +87,9 @@ def add(s):
     prop('sat_phoenix','hosting_ses','private','Private WAN','In the example, a ground gateway in Phoenix passes the maritime customer’s traffic to the private SES network for onward delivery to a cloud connection.','sat_sgs','handoff_az')
     fact('hosting_ses','cloud_express','admin','Azure option','SES provides access to Azure ExpressRoute. The customer chooses a provider handoff and a location for the circuit. Warsaw illustrates one ExpressRoute location independently of the Phoenix example.','handoff_az','cloud_express')
     fact('hosting_ses','cloud_dx','admin','AWS option','SES offers a private path into AWS Direct Connect. The AWS circuit requires its own access location and port. Warsaw illustrates one location in the AWS network.','handoff_aws','cloud_dx')
-    T('AMITIE · onward into AS5511','fiber_ny fiber_lynn fiber_amitie fiber_porge fiber_bx1 hosting_bx1 transit_oti','Follow AMITIE from the US coast to France and its terrestrial extension to BX1. The example then adds a cross-connect and transit service to show where optical transport ends and IP routing begins.',
-      [[0,'Transport','Follow the terrestrial links and submarine cable from New York to BX1 near Bordeaux.'],[4,'Customer handoff','A cross-connect can join the optical service to an Orange transit port in the same building.'],[5,'IP service','A customer router can learn Internet routes from AS5511 over this separately ordered port.']])
-    T('Nordnet · from GEO to an IP service','sat_box sat_dish sat_konnect sat_jupiter hosting_nord transit_oti','A home terminal in France connects through KONNECT VHTS. In this example a Hughes gateway processes the satellite link, hands off IP traffic to the retailer and reaches the Internet through AS5511.')
-    T('SES · maritime to private handoff','sat_intellian sat_mpower sat_phoenix hosting_ses','A ship’s terminal sends traffic through an O3b mPOWER satellite. In this example a Phoenix ground gateway hands the traffic to the SES terrestrial network for private access to a cloud provider.')
-    other_handoffs(fact,prop,T)
+    other_handoffs(fact,prop)
 
-def other_handoffs(fact,prop,T):
+def other_handoffs(fact,prop):
     fact('dns_uke','mob_perm','admin','UKE permits','UKE authorises radio transmissions at specific sites. A permit identifies the authorised station. An operator must also install and activate the radio equipment to deliver service.','mob_uke','mob_nrperm','mob_lteperm')
     fact('fiber_metro','ix_access','data','Remote VLAN','A Metro Ethernet VLAN extends TPIX access to a remote router. The router then establishes peering sessions over the exchange LAN.','fiber_metro_net','ix_join','ix_arch')
     fact('records_access','o_wh','admin','Wholesale offer','Internet.access can provide an operator with a provider-assigned block and a default route. Internet.world serves routing customers that exchange routes with Orange.','records_access','o_wh',17)
@@ -109,5 +102,3 @@ def other_handoffs(fact,prop,T):
     fact('cloud_gcs','cloud_belgium','admin','Region option','A Cloud Storage bucket in europe-west1 places objects in Belgium. Clients can connect to a Google frontend in a different location.','cloud_bucket','cloud_zones')
     fact('cloud_gcs','cloud_iowa','admin','Region option','A Cloud Storage bucket in us-central1 places objects in Iowa. The example replicates selected objects from a bucket in Belgium to this US region.','cloud_bucket','cloud_zones')
     fact('cloud_wan','cloud_jupiter','admin','Fabric role','Google’s WAN carries traffic between data centres. Inside a data centre, the Jupiter switching fabric connects servers and aggregation blocks.',187,181,'cloud_jupiter')
-    T('400GbE · router to coherent client','o_waw fiber_tx fiber_roadm fiber_span fiber_ila fiber_drop fiber_rx o_krk','In this example, a coherent transponder maps 400GbE onto an optical channel. The signal crosses two spans on the Warsaw–Kraków corridor before the receiving transponder recovers the Ethernet signal for the far-end router.')
-    T('Mail · from a household workstation','access_home hosting_submit hosting_mta hosting_mx hosting_store hosting_imap hosting_reader','The sender submits mail to Gmail over TLS. Gmail relays it to Fastmail over SMTP, and Cyrus stores the message. Thunderbird opens a separate IMAP session to retrieve it.')

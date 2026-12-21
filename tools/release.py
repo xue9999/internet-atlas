@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Bundle this reviewed edition. Public response bodies and package caches stay local."""
+"""Bundle this reviewed edition. Public response bodies stay local."""
 from pathlib import Path
 from hashlib import sha256
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
-NAME='Internet-Atlas-2026-12-20'
-FILES=['Internet-Atlas.html','Internet-Atlas.svg','Internet-Atlas-A0.pdf','Internet-Atlas-Metro.zip','README.md']
-FOLDERS=['docs','src','tests','tools','output/verification-2026-12-20','output/assessment-2026-12-20']
+NAME='Internet-Atlas-2026-12-21'
+FILES=['Internet-Atlas.html','Internet-Atlas.svg','Internet-Atlas-A0.pdf','README.md']
+FOLDERS=['wiki','docs','src','tests','tools','output/verification']
 
 def build():
     files=[ROOT/f for f in FILES]
@@ -21,7 +21,7 @@ def build():
     target=ROOT/(NAME+'.zip')
     with zipfile.ZipFile(target,'w')as archive:
         for path,raw in entries.items():
-            info=zipfile.ZipInfo(NAME+'/'+path,(2026,12,20,0,0,0))
+            info=zipfile.ZipInfo(NAME+'/'+path,(2026,12,21,0,0,0))
             info.create_system=3
             info.external_attr=0o100644<<16
             archive.writestr(info,raw,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)

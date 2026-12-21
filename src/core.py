@@ -1,6 +1,6 @@
 """Orange engineering annotations. Reference schematics are never site inventories."""
 def orange():
-    s=dict(title='Orange Polska · IP core & service edge',subtitle='Backbone routing, subscriber gateways, VPNs and wholesale services',nodes=[],edges=[],boxes=[],routes=[],sources={
+    s=dict(title='Orange Polska · IP core & service edge',subtitle='Backbone routing, subscriber gateways, VPNs and wholesale services',nodes=[],edges=[],boxes=[],sources={
     'o_cert':['CERT Orange Polska','Network scope of Orange CERT','https://cert.orange.pl/czym-jest-cert/','Orange names AS5617, AS29535, AS33900, AS43447, AS12743 and AS21395 in its monitoring scope.'],
     'o_ip':['Orange Polska','Regional aggregation and IP network','https://biuroprasowe.orange.pl/blog/siec-szkieletowa-czyli-jak-dziala-ip-network/','Historical description of the regional and core router hierarchy.'],
     'o_wh':['Orange Wholesale','Sources of wholesale Internet access','https://hurt-orange.pl/2024/04/zrodla-internetu-operatorskiego/','Static and BGP offers, local delivery and full routes compared.'],
@@ -73,7 +73,7 @@ def orange():
     N(4,4,'ocache','Video cache','Embedded OCA','cache','An embedded Open Connect Appliance serves selected video requests from local storage. A cache hit keeps the stream within the ISP. Filling the cache, updating software and fetching the catalogue can still use backbone capacity.\n\nIf the appliance fails, traffic steering must direct the player to another source.',[161, 162, 163, 164, 165, 397],'example','Netflix Open Connect Appliance')
     N(4,5,'mgmt','Incident response','CERT Orange Polska','soc','Orange CERT coordinates incident response across six routing domains. AS5617, AS29535, AS33900, AS43447, AS12743 and AS21395 each have their own routing identity. The monitoring team can correlate an event across those boundaries.',['o_cert', 365, 366],'fact')
     N(5,5,'sec','DDoS mitigation','SOC · flow monitoring','soc','The security operations team uses flow records and routing telemetry to spot abnormal traffic. Filtering a flood upstream of a congested link protects the link’s capacity. The monitoring console itself stays off the subscriber data path.',[14, 15, 22, 318, 319, 335, 336],'fact')
-    # Stable IDs preserve searches, journeys and the equipment register across editions.
+    # Stable IDs preserve search results and packet story references.
     def platform(key,x,y,title,sub,icon,body,refs,ev='fact',model=None):
         s['nodes'].append(['records_'+key,x,y,title,sub,icon,ev,body,refs]+([model] if model else []))
     platform('optics',4,2,'Optical backbone','400G clients · 800G line','dwdm','Two 400 Gb/s client signals share an 800 Gb/s optical channel between Warsaw and Katowice. The routers still see two separate 400G interfaces. Orange’s 2025 network included over 30 intercity 400 Gb/s links across 14 cities.',['records_800',33,34])

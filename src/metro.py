@@ -76,9 +76,6 @@ def add_metro(s,bom):
     edge('control','ca','admin','Bootstrap','Ensure the private repository and trust anchors can be reached over the management network.',['build_tal','build_nc'])
     s['edges'].append(['build_paths','metro_a','admin','example','Patch list','Router A uses A0 and A1 for the two links to B, A2 for carrier X and A3 for the local client.', ['build_router','build_optic']])
     control_map(s,bom,info)
-    s['routes'] += [
-        ['Metro · primary path','metro_hosta metro_a metro_x metro_c metro_hostc','Router A learns the hosting /48 from X. Traffic for server C leaves A on port A2 and crosses X to C over two fibre spans. Each host attaches to its local router by direct-attach cable.',{1:'A2–X2',2:'C2–X3'}],
-        ['Metro · carrier X unavailable','metro_hosta metro_a metro_b metro_y metro_d metro_c metro_hostc','After convergence, use B and carrier Y. The internal A–B and D–C pairs each have an alternate link. Check both directions. The highlighted route fixes spans 1 and 3. Compare the captured flow in the fault explorer. Parallel links may hash differently.',{1:'A0–B0',2:'B2–Y2',3:'D2–Y3',4:'C0–D0'}]]
 
 
 def control_map(s,bom,info):
@@ -117,7 +114,3 @@ def control_map(s,bom,info):
         observed(a,b,'iBGP '+a.upper()+b.upper(),'An internal session joins the two loopback addresses. Next-hop-self anchors the selected external next hop in the local AS. IS-IS resolves the remote loopback independently of BGP.',[305,'metro_frr','metro_igp'],'ibgp.'+a+b)
     for h in 'abcd':
         observed('keys','host'+h,'Trust '+h.upper(),('Unbound receives the private root DNSKEY and the test client receives the TLS trust anchor.' if h in 'ab' else 'BIND receives the signed zone files. The HTTPS server loads its own private test certificate and key.')+' This is local provisioning through the ephemeral filesystem. No network service transfers private keys.',[358,370,380,'build_names','build_unbound'],'keys.'+h)
-    s['routes']+=[
-        ['Metro · validators to router A','metro_ca metro_origin metro_a','The validators retrieve signed objects locally from the private repository. The router consumes validated prefix-origin information over a separate management network. Neither service forwards subscriber packets.'],
-        ['Metro · distribute hosting reach','metro_c metro_x metro_a metro_b','Router C advertises 2001:db8:40::/48 to carrier X. X can export it to A over eBGP. If A selects that route, it can share it with B over iBGP. B resolves the next hop through IS-IS.',dict(via={0:'v6.ebgp.9',1:'v6.ebgp.7',2:'v6.ibgp.ab'})],
-        ['Metro · console recovery','metro_control metro_console metro_x','In the proposed hardware layout, the operator can reach router X through its serial console even when all four data ports are down.']]

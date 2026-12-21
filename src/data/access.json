@@ -1560,27 +1560,5 @@
    "Fixed wireless access",
    "group"
   ]
- ],
- "routes": [
-  [
-   "INEA · regional handoff",
-   "access_echo access_fx access_bng access_p access_border access_cross access_nni",
-   "In this regional ISP example the Huawei terminal sends traffic over GPON to the Nokia OLT. Junos authorises the IPoE session at the BNG. The metro and border routers forward traffic to the Orange wholesale port."
-  ],
-  [
-   "Branch · direct cloud exit",
-   "access_branch access_blan access_branchce access_breakout",
-   "In this branch example, FortiOS sends a SaaS request directly to the local ISP while private corporate prefixes use the VPN."
-  ],
-  [
-   "GPON · partner bitstream",
-   "access_router access_gpon access_tree access_partner access_tag access_sw access_transport access_bsa",
-   "In this reverse bitstream example a Nokia ONT bridges the customer’s Ethernet traffic onto GPON. The partner OLT maps services to VLANs, and a MikroTik switch aggregates them for the Orange handoff."
-  ],
-  [
-   "Cable · Remote PHY",
-   "access_s33 access_rpd access_cin access_vcmts",
-   "An ARRIS modem sends DOCSIS traffic over coax to a Vecima Remote PHY node. The node forwards it over Ethernet to Entra vCMTS, where software manages service flows and upstream grants."
-  ]
  ]
 }

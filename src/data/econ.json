@@ -37,9 +37,5 @@
     ["econ_cdn","econ_hotel","business","example","Rack + PNI","A content network rents rack space and orders a cross-connect to a peer’s router. The facility charges for the physical connection even when the peers exchange traffic without charging each other.",[51,176,298]],
     ["econ_transport","econ_hotel","business","example","Handoff","An optical carrier can rent space for a terminal at a carrier hotel and order a cross-connect to the customer’s equipment. The customer receives the circuit at that handoff.",[51,176,"econ_wave"]]
   ],
-  "boxes": [],
-  "routes": [
-    ["Retail and wholesale fibre","econ_sub econ_orange econ_fiber","The household pays Orange for Internet service. Orange pays the fibre partner for bitstream access. Follow the contracts to see who operates the access equipment and who repairs a fault at the customer’s optical terminal."],
-    ["Who funds global reach?","econ_isp econ_orange econ_up","In this example, a regional ISP pays Orange for Internet.world transit. Orange uses upstream providers for wider reach. Each contract has its own capacity commitment. Some traffic can still reach its destination through local peering or a cache."]
-  ]
+  "boxes": []
 }

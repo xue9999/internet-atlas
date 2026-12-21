@@ -1,0 +1,20 @@
+name: Verify Atlas and wiki
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sha256sum --check --quiet SHA256SUMS
+      - run: python3 -I -B tools/verify.py --rebuild

@@ -25,8 +25,8 @@ async page=>{
  const detail=await page.locator('.detailsCopy').innerText();
  ensure(models.every(k=>detail.includes(k))&&detail.includes('2019'),'Models and scope in overview');
  await screen('mx-routers');
- await click('[data-pane="2"]');
- ensure(await page.locator('#inside a.link:visible').count()===5,'Five references on grouped card');
+ await click('details.references > summary');
+ ensure(await page.locator('details.references a.link:visible').count()===5,'Five references on grouped card');
  await click('header [data-act="find"]');
  for(const k of models){
   await page.locator('#filter').fill(k);
@@ -72,13 +72,14 @@ async page=>{
  await click('#inside [data-go="cloud_gh"]');
  await screen('compute-phone');
  const grouped=await page.evaluate(()=>{
-  let groups=0,members=0,cases=0,stops=0;
+  let groups=0,members=0,cases=0;
   for(const n of arr.filter(v=>v.members)){
-   groups++;showNode(n.id,false);
+   groups++;
    for(const m of n.members){
+    // A search result can open any implementation directly.
+    showNode(n.id,false,m.id);
     const row=$('[data-member-id="'+m.id+'"]');
-    if(!row||!nodeText(n).includes(m.id))throw Error(m.id);
-    row.open=true;
+    if(!row?.open||$$('[data-member-id][open]').length!==1||!nodeText(n).includes(m.id))throw Error(m.id);
     if(m.model&&!row.textContent.includes(m.model))throw Error('Missing specifications '+m.id);
     if([document.documentElement,topbar,inside].some(el=>el.scrollWidth>el.clientWidth+1))throw Error('Overflow '+m.id);
     row.open=false;members++
@@ -92,25 +93,7 @@ async page=>{
     cases++
    }
   }
-  for(const [i,p]of P.entries())if(p.steps){
-   run(i);
-   for(const [j,id]of p.p.entries()){
-    if(!N[id].members)continue;
-    step(j);stops++;
-    const m=originalItems[p.steps[j]];
-    if(!$('[data-step="'+j+'"]').textContent.includes(routeNode(p,j).u))throw Error(m.id);
-    if(j&&routeWire(p,j-1).id!==p.linkIds[j-1])throw Error('Wrong link '+i);
-    if(id==='records_tp'&&j>0)continue;
-    showNode(id,false);
-    if(!$('[data-member-id="'+m.id+'"][open]'))throw Error('Wrong implementation '+m.id);
-    actions.routeMenu()
-   }
-   clearPath()
-  }
-  for(const [i,j,expected] of [[12,3,'Poznań'],[29,1,'RS1'],[46,0,'IPv4'],[47,0,'IPv6'],[80,2,'GPU']]){
-   if(!routeNode(P[i],j).u.includes(expected))throw Error('Stop '+expected)
-  }
-  normal('orange');return {groups,members,cases,stops}
+  normal('orange');return {groups,members,cases}
  });
  const details=await page.evaluate(()=>{
   let models=0;

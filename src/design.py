@@ -1,5 +1,6 @@
 from evidence import records,probes
 import mobile_map
+import networks
 import services_map
 import handoffs
 import lab_map
@@ -46,6 +47,7 @@ def grid(compact=False):
         if compact:
             from consolidation import arrange
             arrange(name,s)
+        if name=='transit':networks.add_transit(s)
         s.update(ink=ink,bg=bg,rect=sectionbox(x,y,w,h),num='%02d'%(list(layout).index(name)+1),key=name)
         sections[name]=s
         X0,Y0,W0,H0=s['rect']

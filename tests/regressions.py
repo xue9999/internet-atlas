@@ -1,33 +1,117 @@
-"""Scope, source and routing regressions independent of the content digests."""
+"""Check published network roles, packet paths and their supporting observations."""
 from collections import Counter, defaultdict
 from ipaddress import ip_address, ip_network
-from pathlib import Path
+from itertools import groupby
 from statistics import median
-import csv
 import json
 import sys
 import unittest
 
-ROOT=Path(__file__).resolve().parents[1]
+from atlas_data import ROOT, runtime_data
+
 sys.path.insert(0,str(ROOT/'src'))
 import connections
-H=(ROOT/'Internet-Atlas.html').read_text(encoding='utf-8')
-D=json.loads(H.split('<script id="data" type="application/json">')[1].split('</script>')[0])
-N,E,P,L=D['nodes'],D['edges'],D['paths'],D['lib']
+D=runtime_data()
+N,E,L=D['nodes'],D['edges'],D['lib']
 K={e['id']:e for e in E}
-O=D['observations']
+STORIES={s['id']:s for s in D['stories']}
+O=json.loads((ROOT/'src/observations.json').read_text(encoding='utf-8'))
 MAIN={v['prefix']:v for v in O['routes'] if v['at']==O['time']}
+
+
+def stops(story,packet):
+    actors=story['nodes']
+    hops=packet['hops']
+    return [actors[hops[0][0]][1]]+[actors[h[1]][1] for h in hops]
+
+
+def sources(key):
+    return {L[i]['url'] for i in N[key]['r']}
+
 
 class Graph(unittest.TestCase):
     def test_inventory(self):
-        old=json.loads((ROOT/'tests/original-ids.json').read_text())
-        self.assertEqual(len(old),444)
-        all_ids={m['id']for n in N.values()for m in n.get('members',[n])}
-        self.assertFalse(set(old)-all_ids)
-        self.assertEqual(len(all_ids),572)
+        self.assertEqual(len(STORIES),len(D['stories']))
         self.assertEqual(len(K),len(E))
         self.assertEqual(len({(v['x'],v['y'])for v in N.values()}),len(N))
-        self.assertEqual((len(N),len(E),len(P),len(D['sections'])),(499,674,122,18))
+        sections={s['key'] for s in D['sections']}
+        self.assertEqual(sections,{n['g'] for n in N.values()})
+        self.assertEqual((len(N),len(E),len(STORIES),len(sections)),(505,682,20,18))
+
+    def test_public_network_areas(self):
+        boxes={(s['key'],b[4]) for s in D['sections'] for b in s['regions'] if b[5]=='as'}
+        for key,asn,operator in [
+                ('o_arl',5617,'Orange'),('transit_arl',1299,'Arelion'),
+                ('net_meta',32934,'Meta'),('net_return',32934,'Meta'),('net_chat',32934,'Meta'),
+                ('ix_meta',32934,'Meta'),('ix_ms',8075,'Microsoft'),('ix_ovh',16276,'OVH'),
+                ('ix_ggl',15169,'Google'),('ix_nflx',2906,'Netflix'),('ix_aws',16509,'Amazon'),
+                ('ix_cf',13335,'Cloudflare'),('net_apple',714,'Apple')]:
+            with self.subTest(role=key):
+                node=N[key]
+                self.assertIn((node['g'],node['region']),boxes)
+                self.assertRegex(node['region'],rf'\bAS{asn}\b')
+                self.assertIn(operator,node['region'])
+        # A TPIX membership is independent of the transit route to WhatsApp.
+        for key in ('ix_meta','ix_ms','ix_ovh'):
+            self.assertNotIn('members',N[key])
+            self.assertEqual(N[key]['e'],'fact')
+            self.assertIn('https://hurt-orange.pl/tpix/uczestnicy-tpix/',sources(key))
+            self.assertEqual([(v['k'],v['e']) for v in E if v['a']=='ix_mx' and v['b']==key],
+                             [('data','fact')])
+        self.assertEqual([v['k'] for v in E if {v['a'],v['b']}=={'ix_meta','net_meta'}],['admin'])
+
+    def test_service_routes_and_evidence(self):
+        chat=STORIES['whatsapp-5g']
+        outbound=chat['packets'][0]
+        self.assertEqual(stops(chat,outbound)[-4:],['o_arl','transit_arl','net_meta','net_chat'])
+        self.assertIn('net_return',stops(chat,chat['packets'][1]))
+        for packet in chat['packets']:
+            route=stops(chat,packet)
+            self.assertNotIn('ix_meta',route)
+            self.assertTrue(all(E[i]['k']=='data' for i in packet['links'] if i!=-1),packet['name'])
+            for a,b,i in zip(route,route[1:],packet['links']):
+                if {a,b} & {'transit_arl','net_chat'}:
+                    self.assertGreaterEqual(i,0,(a,b,packet['name']))
+        self.assertIn('infer',chat['assumptions'].lower())
+        for a,b in [('ix_lan','ix_mx'),('ix_mx','ix_ms'),('hosting_linx','net_apple')]:
+            self.assertEqual([(v['k'],v['e']) for v in E if (v['a'],v['b'])==(a,b)],[('data','fact')])
+        for key in ('net_meta','net_chat','net_return'):
+            self.assertEqual(N[key]['e'],'example')
+        for edge in E:
+            if edge['k']=='data' and {edge['a'],edge['b']} & {'net_meta','net_chat','net_return'}:
+                self.assertEqual(edge['e'],'example',edge['id'])
+        self.assertEqual(N['net_apple']['e'],'fact')
+        self.assertIn('https://www.peeringdb.com/asn/714',sources('net_apple'))
+        refs=sources('net_meta')
+        self.assertIn('https://www.peeringdb.com/asn/32934',refs)
+        self.assertIn('https://dns.google/resolve?name=g.whatsapp.net&type=AAAA',refs)
+        self.assertIn('https://stat.ripe.net/data/bgp-state/data.json?resource=2a03:2880:f32e::/48&timestamp=2026-12-19T08:00:00',refs)
+        self.assertIn(O['queries'][MAIN['2a01:1000::/21']['key']]['url'],refs)
+        for key in ('net_meta','net_chat','net_return','net_apple'):
+            self.assertTrue(all(L[i]['check']['ok'] for i in N[key]['r']),key)
+
+    def test_story_routing_domains(self):
+        catalog={s['asn']:s for s in D['systems']}
+        self.assertEqual(len(catalog),len(D['systems']))
+        self.assertTrue({32934,15169,8075,714,16509,2906,13335,5617,1299}<=catalog.keys())
+        for asn,system in catalog.items():
+            self.assertEqual(N[system['focus']]['region'].split()[0],f'AS{asn}')
+        for story in STORIES.values():
+            labels=story.get('asns',{})
+            self.assertTrue(labels.keys()<=story['nodes'].keys(),story['id'])
+            self.assertTrue(set(labels.values())<=catalog.keys(),story['id'])
+            self.assertTrue(labels.keys().isdisjoint(story.get('fabric',[])),story['id'])
+        chat=STORIES['whatsapp-5g']
+        self.assertEqual(chat['asns']['service'],32934)
+        for packet in chat['packets']:
+            hops=packet['hops']
+            roles=[hops[0][0]]+[hop[1] for hop in hops]
+            sequence=[key for key,_ in groupby(chat['asns'][k] for k in roles if k in chat['asns'])]
+            expected=[5617,1299,32934]
+            self.assertEqual(sequence,expected[::-1] if roles[0]=='service' else expected,packet['name'])
+        # TPIX switches frames, and the on-net Netflix cache is inside the ISP.
+        self.assertEqual(set(STORIES['fibre-https']['fabric']),{'lan','port'})
+        self.assertEqual(STORIES['lg-hls']['asns']['cdn'],5617)
 
     def test_functional_regions_and_models(self):
         names={s['key']:s['title'] for s in D['sections']}
@@ -57,48 +141,77 @@ class Graph(unittest.TestCase):
         self.assertIn('Kea',N['o_dhcp']['model'])
 
     def test_explicit_links(self):
-        self.assertIn('hq.vpn',P[7]['linkIds'])
-        self.assertNotIn('hq.internet',P[7]['linkIds'])
-        self.assertEqual({K[k]['k']for k in ('hq.vpn','hq.internet','hq.fibre')},{'data','private','physical'})
-        self.assertEqual([K[k]['k']for k in P[12]['linkIds']],['control']*4)
-        self.assertEqual(P[12]['p'],['records_hetz','records_arl','o_arl','o_rrb','o_pe'])
+        self.assertEqual({key:K[key]['k'] for key in ('hq.vpn','hq.internet','hq.fibre')},
+                         {'hq.vpn':'private','hq.internet':'data','hq.fibre':'physical'})
+        for story,link in [('branch-mpls','hq.vpn'),('office-vpn','hq.internet')]:
+            legs={E[i]['id'] for p in STORIES[story]['packets'] for i in p['links'] if i!=-1}
+            self.assertEqual({k for k in legs if k.startswith('hq.')},{link})
+        updates=['records_hetz','records_arl','o_arl','o_rrb','o_pe']
+        for a,b in zip(updates,updates[1:]):
+            self.assertEqual([w['both'] for w in E if (w['a'],w['b'],w['k'])==(a,b,'control')],[False])
         self.assertEqual(K['update.hetzner.arelion']['e'],'observed')
         self.assertEqual(K['update.arelion.orange']['e'],'example')
-        for p in P[10:12]:
-            self.assertIn('records_edge',p['p'])
-            self.assertNotIn('o_local',p['p'])
         self.assertEqual({e['k'] for e in E if e['t'] in ('HTTP · UDS','SQL · UDS')},{'local'})
 
-    def test_every_step(self):
-        for p in P:
-            self.assertEqual(len(p['p']),len(p['links'])+1)
-            self.assertEqual([E[i]['id']for i in p['links']],p['linkIds'])
-            for a,b,i in zip(p['p'],p['p'][1:],p['links']):
-                e=E[i]
-                self.assertTrue((e['a'],e['b'])==(a,b) or e['both'] and (e['a'],e['b'])==(b,a),(a,b,e['id']))
-            for phase in p.get('phases',[]):
-                self.assertTrue(0<=phase[0]<len(p['links']) and phase[1] and phase[2])
-
-    def test_reject_ambiguity_reverse_and_drift(self):
-        def link(t):return ['a','b','control','standard',t,'description',[1]]
-        edges,pairs=connections.build([link('one'),link('two')],{'a','b'},list)
-        for stops,opts in [(['a','b'],{}),(['b','a'],{0:'one'}),(['a','b'],{1:'two'}),
-                          (['a','b'],dict(via={0:'one'},phases=[(1,'late','no such leg')]))]:
-            self.assertRaises(ValueError,connections.walk,'s','test',stops,'d',opts,edges,pairs)
-        self.assertRaises(ValueError,connections.build,[link('one'),link('one')],{'a','b'},list)
-
-    def test_walks(self):
-        p=next(p for p in P if p['t'].startswith('FTTH · sign-in'))
-        self.assertEqual((len(p['p']),len(p['phases'])),(90,22))
-        self.assertEqual(p['p'][0],'access_ont')
-        self.assertEqual(p['p'][-1],'web_render')
-        for k in ('o_aaa','o_dhcp','web_root','web_auth','web_h2','o_peer','o_mix','ix_lan','hosting_sql'):
-            self.assertIn(k,p['p'])
-        self.assertNotIn('ix_rs1',p['p'])
-        self.assertNotIn('ix_rs2',p['p'])
-        self.assertTrue(any(v['p'][-2:]==['mob_homeupf','mob_homedn']for v in P))
+    def test_packet_paths(self):
+        paths={}
+        for story in STORIES.values():
+            paths[story['id']]=set()
+            for packet in story['packets']:
+                route=stops(story,packet)
+                paths[story['id']].update(route)
+                self.assertEqual(len(route),len(packet['links'])+1)
+                for a,b,i in zip(route,route[1:],packet['links']):
+                    # Some steps abstract several links or use a story-only endpoint.
+                    if i==-1:continue
+                    self.assertIn(i,range(len(E)))
+                    self.assertEqual({E[i]['a'],E[i]['b']},{a,b},packet['name'])
+                    self.assertNotIn(E[i]['k'],{'admin','business'})
+        fibre=paths['fibre-https']
+        self.assertTrue({'access_ont','o_peer','o_mix','ix_lan','ix_cf','hosting_nginx'}<=fibre)
+        self.assertFalse({'ix_rs1','ix_rs2'}&fibre)
+        self.assertIn('o_dhcp',paths['fibre-prefix'])
+        self.assertTrue({'web_root','web_auth'} <= paths['dns-referrals'])
+        self.assertTrue({'records_edge','hosting_oca'} <= paths['lg-hls'])
+        self.assertNotIn('o_local',paths['lg-hls'])
+        self.assertTrue(any((v['a'],v['b'],v['k'])==('mob_homeupf','mob_homedn','data') for v in E))
         self.assertEqual({(v['k'],v['t']) for v in E if {v['a'],v['b']}=={'mob_enb','mob_engnb'}},
                          {('control','X2-C'),('data','X2-U')})
+
+    def test_link_validation(self):
+        def link(t):return ['a','b','control','standard',t,'description',[1]]
+        edges=connections.build([link('one'),link('two')],{'a','b'},list)
+        self.assertEqual([(e['id'],e['both']) for e in edges],
+                         [('a.b.control.one',False),('a.b.control.two',False)])
+        self.assertRaises(ValueError,connections.build,[link('one'),link('one')],{'a','b'},list)
+        for index,value in [(1,'missing'),(1,'a'),(2,'unknown'),(3,'unknown'),(6,[])]:
+            invalid=link('invalid')
+            invalid[index]=value
+            self.assertRaises(ValueError,connections.build,[invalid],{'a','b'},list)
+
+    def test_peering_failover(self):
+        story=STORIES['peering-failover']
+        paths=[]
+        control=[]
+        for packet in story['packets']:
+            wires=[E[i] for i in packet['links'] if i!=-1]
+            self.assertEqual(len(wires),len(packet['hops']))
+            if wires[0]['k']=='control':
+                control.extend(w['id'] for w in wires)
+            else:
+                self.assertTrue(all(w['k']=='data' for w in wires))
+                paths.append(stops(story,packet))
+        self.assertEqual(control,['v4.bgp.reg.west']*2)
+        direct=['lab_pc','lab_reg','lab_west','lab_ix','lab_host','lab_srv']
+        transit=['lab_pc','lab_reg','lab_west','lab_east','lab_up','lab_host','lab_srv']
+        guest=json.loads((ROOT/'src/measurements/guest.json').read_text(encoding='utf-8'))
+        states=guest['ipv4']['states']
+        self.assertEqual(len(states),3)
+        for path,state in zip((direct,transit,direct),states):
+            self.assertIn(path,paths)
+            # The exchange is a bridge. East and west share a routing domain.
+            regions=(N[k]['region'] for k in path[2:-1] if k!='lab_ix')
+            self.assertEqual([name.split()[0][2:] for name,_ in groupby(regions)],state['path'])
 
     def test_coverage_boundaries(self):
         neighbours=defaultdict(set)
@@ -120,7 +233,9 @@ class Graph(unittest.TestCase):
         main=next(g for g in groups if 'o_waw' in g)
         self.assertTrue({'access_dsl','access_vcmts','access_wave','mob_vogla','hosting_sql'}<=main)
         self.assertFalse({'metro_a','lab_reg'}&main)
-        print('Components ignoring direction and plane',sorted(map(len,groups),reverse=True))
+        self.assertEqual(len(groups),4)
+        for section in ('build','lab','econ'):
+            self.assertIn({k for k,n in N.items() if n['g']==section},groups)
 
     def test_citations_and_limits(self):
         self.assertEqual(len(L),len({x['url']for x in L}))
@@ -141,14 +256,18 @@ class Graph(unittest.TestCase):
 
 class Measured(unittest.TestCase):
     def test_collector_rows(self):
-        for key,q in O['queries'].items():self.assertEqual(L[D['observationRefs'][key]]['url'],q['url'])
-        rows=[O['records'][i]for i in MAIN['83.0.0.0/11']['records']]
-        raw=sorted([[r['source_id'],r['path'],r['community']]for r in D['ris']['bgp_state']])
-        self.assertEqual(rows,raw)
+        self.assertTrue({q['url'] for q in O['queries'].values()}<={r['url'] for r in L})
+        for route in O['routes']:
+            self.assertEqual(sorted({O['records'][i][1][-1] for i in route['records']}),route['origins'])
+        snapshot=MAIN['83.0.0.0/11']
+        self.assertIn(O['queries'][snapshot['key']]['url'],sources('o_ris'))
+        rows=[O['records'][i] for i in snapshot['records']]
         self.assertEqual(len({r[0].split('-')[0] for r in rows}),23)
         self.assertEqual(len({tuple(r[1]) for r in rows}),258)
         preceding=Counter(next(a for a in reversed(r[1])if a!=5617)for r in rows)
         self.assertEqual(preceding,{5511:208,1299:119,49544:2})
+        self.assertIn(f"{len(rows)} BGP paths",N['o_ris']['model'])
+        self.assertIn(f"Arelion in {preceding[1299]}",N['o_ris']['d'])
         paths=[O['records'][i][1] for i in MAIN['194.9.223.0/24']['records']]
         self.assertEqual(len(paths),329)
         self.assertTrue(all(p[-2:]==[5617,12743]for p in paths))
@@ -186,22 +305,10 @@ class Measured(unittest.TestCase):
             self.assertEqual(t['rtt'],round(median(times),4) if times else None)
         self.assertEqual((len(O['traces']),attempts,reached),(75,1656,32))
 
-    def test_field_plan_has_no_measurements(self):
-        folder=ROOT/'src/metro_lab/operations'
-        def rows(n):
-            with (folder/n).open(newline='')as f:return list(csv.DictReader(f))
-        actual=rows('field-results.csv')
-        self.assertEqual(len(actual),75)
-        self.assertTrue(all(r['Verdict']=='UNTESTED' for r in actual))
-        rates=rows('streams.csv')
-        self.assertEqual(len(rates),24)
-        for r in rates:
-            size=int(r['Ethernet bytes incl FCS'])
-            self.assertAlmostEqual(float(r['Frames per second'])*8*(size+20)/1e9,15,places=7)
-            self.assertEqual(int(r['UDP data bytes']),size-66)
-        model=rows('projected-load.csv')
-        self.assertEqual(len(model),700)
-        self.assertEqual(max(int(r['Model Gb/s'])for r in model),60)
-        self.assertEqual(len({(r['Captured state'],r['Wire'],r['From'],r['To'])for r in model}),700)
+    def test_published_trace(self):
+        trace,=[t for t in O['traces'] if t['probe']==7698 and t['dst']=='193.0.14.129']
+        self.assertIn(O['queries'][trace['key']]['url'],sources('probes_k6'))
+        self.assertIn(f"hop {trace['hops'][-1]['hop']}",N['probes_k6']['u'])
+        self.assertIn(f"median {trace['rtt']} ms",N['probes_k6']['model'])
 
 if __name__=='__main__':unittest.main(verbosity=2)

@@ -8,8 +8,7 @@ __pycache__/
 
 # Keep only reviewed reports and exports alongside the source.
 /output/*
-!/output/assessment-2026-12-20/
-!/output/verification-2026-12-20/
+!/output/verification/
 
 # The portable archive is published on the private GitHub Release.
 /Internet-Atlas-20??-??-??.zip

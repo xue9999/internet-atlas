@@ -23,9 +23,11 @@ const packetPlayer=(()=>{
  function shelf(match,region){
   const rows=stories.map((s,i)=>[s,i]).filter(([s])=>
    (!region||Object.values(s.nodes).some(([,id])=>N[id]?.g===region))&&
-   match([s.title,s.category,s.intro,s.assumptions,...Object.values(s.nodes).flat(),...s.sources.map(r=>r[0]),...s.packets.flatMap(p=>[p.phase,p.name,p.story])].join(' ')));
-  if(!rows.length)return '';
-  return '<div class="ptShelfTitle"><h3>Packet stories <span>'+rows.length+'</span></h3><button data-pt="journeys">Map journeys '+ico('down')+'</button></div><div class="ptShelf">'+rows.map(([s,i])=>{
+   match([s.title,s.category,s.intro,s.assumptions,...Object.values(s.asns||{}).map(networkName),...Object.values(s.nodes).flat(),...s.sources.map(r=>r[0]),...s.packets.flatMap(p=>[p.phase,p.name,p.story])].join(' ')));
+  const summary=rows.length===stories.length?'':rows.length+' of '+stories.length+' stories';
+  const info='<div class="ptMatch" role="status">'+esc(summary)+'</div>';
+  if(!rows.length)return '<p class="intro" role="status">No packet stories match these filters.</p><button class="primary" data-act="resetStories">Show all stories</button>';
+  return info+'<div class="ptShelf">'+rows.map(([s,i])=>{
    const k=s.packets[0].hops[0][0];
    return '<button class="ptTile" data-story="'+i+'"><span class="ptGlyph">'+actorIcon(s,k)+'</span><span class="ptTileBody"><small>'+esc(s.category)+' · '+s.packets.length+' packets</small><strong>'+esc(s.title)+'</strong><span>'+esc(s.intro)+'</span></span>'+ico('next')+'</button>'
   }).join('')+'</div>'
@@ -36,7 +38,36 @@ const packetPlayer=(()=>{
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const layers=['Link','Network','Transport / tunnel','Payload','Trailer / integrity'];
  const short=n=>String(n).padStart(2,'0');
- function open(i){
+ // AS membership is scenario-specific. Only show networks along this
+ // packet, in its actual direction. Access devices can precede the first AS.
+ function packetNetworks(p){
+  const route=[p.hops[0][0],...p.hops.map(h=>h[1])];
+  return networkSteps(route,k=>story.asns?.[k],k=>story.fabric?.includes(k))
+ }
+ function networkBar({p,h}){
+  const bar=q('.ptNetworks');
+  if(!story.asns)return;
+  const steps=packetNetworks(p),[a,b]=p.hops[h];
+  const inNetwork=story.asns[a]||story.asns[b]||story.fabric?.includes(b);
+  const current=inNetwork?steps.findLastIndex(t=>t.i<=h+1):-1;
+  const crossing=steps[current]?.from&&steps[current].i===h+1;
+  const active=current>=0&&steps[current];
+  bar.classList.toggle('crossing',Boolean(crossing));
+  bar.setAttribute('aria-label',crossing?'Illustrative handoff from '+networkName(active.from)+' to '+networkName(active.asn):'Illustrative network path');
+  const label=crossing?'AS handoff':'AS path';
+  const focus=bar.contains(document.activeElement)?document.activeElement.dataset.network:null;
+  bar.innerHTML='<span class="ptNetworkTitle">'+label+'<small>Example</small></span>'+
+   (steps.length?steps.map(({asn,i,from},j)=>{
+    const net=systems.get(asn),arrival=Math.max(0,i-1),here=current===j;
+    const arrow=from?'<span class="ptTransfer'+(crossing&&here?' ptHandoff':'')+'" aria-hidden="true">→</span>':'';
+    return arrow+'<button data-network="'+asn+'" data-hop="'+arrival+'" aria-pressed="'+here+'" style="--network:'+net.ink+'" title="Hop '+(arrival+1)+' · '+esc(networkName(asn))+'">'+
+      '<strong>'+esc(net.name)+'</strong><span>AS'+asn+'</span></button>'
+   }).join(''):'<span class="ptAccess">Access link · no public AS shown</span>');
+  if(steps.length===1&&story.id==='lg-hls')bar.insertAdjacentHTML('beforeend','<span class="ptAccess">On-net cache · no external handoff</span>');
+  if(focus)bar.querySelector('[data-network="'+focus+'"]')?.focus({preventScroll:true});
+  return Boolean(crossing)
+ }
+ function open(i,enter){
   pause();route?.dispose();story=stories[i];first=[];events=[];let phase='';
   const timeline=story.packets.map((p,j)=>{
    first.push(events.length);
@@ -46,12 +77,13 @@ const packetPlayer=(()=>{
    return start+'<button data-packet="'+j+'"><span>'+short(j+1)+'</span><b>'+esc(p.name)+'</b></button>'
   }).join('');
   dialog.innerHTML='<div class="ptShell">'+
-  '<div class="ptBar"><button data-pt="menu" aria-label="All stories">'+ico('arrowLeft')+'<span>All stories</span></button><h2 id="storyTitle">'+esc(story.title)+'</h2><button data-pt="about" aria-label="Scenario and sources">'+ico('info')+'<span>Scenario &amp; sources</span></button>'+button('close','close','Return to map')+'</div>'+
+  '<div class="ptBar"><button data-pt="menu" aria-label="All stories">'+ico('arrowLeft')+'<span>All stories</span></button><h2 id="storyTitle">'+esc(story.title)+'</h2><button data-pt="about" aria-label="About this story">'+ico('info')+'<span>About this story</span></button>'+button('close','close','Return to map')+'</div>'+
   '<div class="ptBody"><section class="ptLesson">'+
   '<div class="ptStage"><div class="ptStageTop">'+
   '<button data-pt="packets" aria-controls="ptPackets" aria-expanded="false">'+ico('list')+'<span></span>'+ico('down')+'</button>'+
   '<div class="ptModes"><button data-pt="map" title="All routes on the Atlas">Atlas</button><button data-pt="flow" title="All routes in a simplified diagram">Flow</button></div>'+
   button('wide','full','Expand route')+'</div>'+
+  '<nav class="ptNetworks"'+(story.asns?'':' hidden')+'></nav>'+
   '<div class="ptDrawing"><div class="ptTerrain" aria-hidden="true"></div><svg class="ptVector" role="group"></svg></div>'+
   '<div class="ptFoot"><div class="ptLegend"><span class="ptNow">Current hop</span><span class="ptPassed">Passed</span><span class="ptAhead">Ahead</span><span class="ptOther">Other packets</span><span class="ptDashed">Illustrative</span></div>'+
   '<div class="ptZoom">'+button('smaller','minus','Zoom out')+button('fit','fit','Fit entire route (0)')+button('bigger','plus','Zoom in')+'</div></div></div>'+
@@ -64,14 +96,15 @@ const packetPlayer=(()=>{
   '<div class="ptControls">'+button('replay','replay','Replay from the beginning')+button('prev','back','Previous hop')+button('toggle','play','Play','class="primary"')+button('next','next','Next hop')+
   '<span class="ptPosition"></span><select aria-label="Playback speed">'+[.5,1,1.5,2,4].map(v=>'<option '+(v===speed?'selected':'')+' value="'+v+'">'+v+'×</option>').join('')+'</select>'+
   '<span class="ptHelp">Space to play or pause · ← → to step</span></div></div>'+
-  '<section class="ptAbout" hidden><div class="row"><h2>About this story</h2>'+button('dismiss','close','Back to packet')+'</div><p>'+esc(story.intro)+'</p><h3>Starting conditions</h3><p>'+esc(story.assumptions)+'</p><h3>How to read the route</h3><p>These are teaching examples with selected packets and expanded hops. Playback time is for reading. Atlas keeps the whole exchange in view. Flow arranges the same devices in a simplified diagram. Orange marks the active hop. Teal shows where this packet has been and blue shows where it will go. Grey links belong to other packets. A dashed path is an illustrative span. Select a symbol or line to visit its step. Use 0 to fit the route. A connection’s badge covers its role on the map. A control arrow may point to a dependency. The moving packet follows the direction of this particular request or reply. Addresses, session values and routing choices are illustrative.</p><h3>Protocol and product references</h3>'+
+  '<section class="ptAbout" hidden><div class="row"><h2>About this story</h2>'+button('dismiss','close','Back to packet')+'</div><p>'+esc(story.intro)+'</p><h3>Starting conditions</h3><p>'+esc(story.assumptions)+'</p><h3>How to read the route</h3><p>These are teaching examples with selected packets and expanded hops. Playback time is for reading. Atlas keeps the whole exchange in view. Flow arranges the same devices in a simplified diagram. Orange marks the active hop. Teal shows where this packet has been and blue shows where it will go. Grey links belong to other packets. Dashed lines mark illustrative spans and inferred AS handoffs. Select a network name to jump to its first hop in this packet. A service can use several networks. An exchange that only switches Ethernet frames adds no AS hop. Select a symbol or line to visit its step. Use 0 to fit the route. A connection’s badge covers its role on the map. A control arrow may point to a dependency. The moving packet follows the direction of this particular request or reply. Addresses, session values and routing choices are illustrative.</p><h3>Protocol and product references</h3>'+
   story.sources.map(([label,url])=>'<a class="link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>').join('')+
   '<h3>Atlas roles in this story</h3>'+Object.entries(story.nodes).map(([k,[name,id]])=>'<div class="ptRole"><b>'+esc(name)+'</b>'+(id?badge(N[id].e)+'<span>'+esc(N[id].t+' · '+G[N[id].g].title)+'</span>':'<span>Example endpoint</span>')+'</div>').join('')+'</section></div>';
   list=Array.from(dialog.querySelectorAll('[data-packet]'));
   atlas=true;dialog.classList.remove('ptWide');
   if(!dialog.open)dialog.showModal();
   route=routeMap(story,events);
-  seek(0);q('[data-pt="toggle"]').focus({preventScroll:true})
+  const start=enter&&packetNetworks(story.packets[0]).find(step=>step.asn===enter);
+  seek(start?Math.max(0,start.i-1):0);q('[data-pt="toggle"]').focus({preventScroll:true})
  }
  function drawing(ev){
   const {hop:[a,b],wire,h,p,j}=ev,edge=E[wire];
@@ -80,7 +113,9 @@ const packetPlayer=(()=>{
   q('[data-pt="flow"]').setAttribute('aria-pressed',String(!atlas));
   q('[data-pt="map"]').setAttribute('aria-pressed',String(atlas));
   q('[data-pt="packets"] span').textContent='Packet '+(j+1)+' / '+story.packets.length+' · '+p.name;
-  q('.ptCaption').innerHTML=edge?esc(edge.t)+' '+badge(edge.e):'Illustrative span';
+  const handoff=networkBar(ev);
+  q('.ptCaption').innerHTML=handoff?'Inferred AS handoff':edge?esc(edge.t)+' '+badge(edge.e):'Illustrative span';
+  q('.ptCaption').classList.toggle('ptBoundary',!!handoff);
   const strip=q('.ptHops');
   strip.innerHTML=p.hops.length<2?'':'<span>'+esc(role(story,p.hops[0][0]))+'</span>'+p.hops.map(([x,y],i)=>
    '<span aria-hidden="true">→</span><button data-hop="'+i+'" title="'+esc(role(story,x)+' → '+role(story,y))+'" aria-label="Hop '+(i+1)+' to '+esc(role(story,y))+'" aria-pressed="'+(i===h)+'">'+esc(role(story,y))+'</button>').join('');
@@ -166,7 +201,8 @@ const packetPlayer=(()=>{
  function dismiss(){q('.ptAbout').hidden=true;q('[data-pt="about"]').focus()}
  function exit(back){
   pause();route?.dispose();route=null;dialog.close();dialog.replaceChildren();
-  if(!back){closeView();clearPath()}
+  if(!back)closeView();
+  else if(sectionActive!=='stories')actions.stories()
  }
  function about(){
   pause();q('.ptAbout').hidden=false;q('.ptAbout').scrollTop=0;q('[data-pt="dismiss"]').focus()
@@ -202,8 +238,7 @@ const packetPlayer=(()=>{
  document.addEventListener('click',e=>{
   const target=e.target.closest('button');
   if(!target||!inside.contains(target))return;
-  if(target.dataset.story!=null)open(+target.dataset.story);
-  if(target.dataset.pt==='journeys')$('.ptJourneys')?.scrollIntoView({block:'start'})
+  if(target.dataset.story!=null)open(+target.dataset.story,+target.dataset.enter);
  });
  dialog.addEventListener('keydown',e=>{
   e.stopPropagation();

@@ -67,11 +67,5 @@
     [0,1,4,1,"SES · maritime access & MEO handover","group"],
     [4,1,2,1,"Telesat · French gateway & backhaul","group"],
     [0,2,6,1,"Nordnet · GEO access & ground network management","group"]
-  ],
-  "routes": [
-    ["Starlink · direct descent","sat_kit sat_leosat sat_mornhill sat_london","The satellite serving the terminal sends traffic straight to a gateway in view. In this example Morn Hill receives the radio signal and terrestrial backhaul carries the packets to the SpaceX edge at LINX LON1."],
-    ["Starlink · laser relay","sat_kit sat_leosat sat_laser sat_mornhill sat_london","The first satellite relays traffic by laser to a second satellite with a clear radio path to Morn Hill. This example uses the same onward route to London as the direct descent, with one extra leg in space."],
-    ["O3b · maritime terminal","sat_intellian sat_mpower sat_phoenix","The mP130NX tracks an O3b satellite as the ship moves. In this example the satellite relays the ship’s traffic to Phoenix. ARC coordinates capacity while the gateway handles user packets."],
-    ["Nordnet · GEO return link","sat_box sat_dish sat_konnect sat_jupiter","The NordnetBox sends a packet to the satellite modem. The fixed dish transmits it to KONNECT VHTS, which relays it to a Hughes gateway for delivery over a terrestrial IP network."]
   ]
 }

@@ -12,7 +12,7 @@ function updateRegion(){
  if(lastCrumb!==name){$('#current strong').textContent=name;lastCrumb=name}
 }
 function selectTool(){
- const k=({route:'paths',peers:'ris',prefixes:'ris',traces:'ris',failure:'kit',file:'kit',mfile:'kit',bom:'kit',topics:'library'})[sectionActive]||sectionActive;
+ const k=sectionActive;
  const rail=$$('#rail button');
  const active=rail.find(b=>b.dataset.act===k)||rail[0];
  for(const b of rail){const pressed=b===active;if(b.getAttribute('aria-pressed')!==String(pressed))b.setAttribute('aria-pressed',String(pressed))}

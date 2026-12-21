@@ -79,11 +79,5 @@
 [2,1,2,2,"AS2914 · NTT Global IP Network","as"],
 [5,1,1,2,"AS6762 · Sparkle","as"],
 [4,3,2,1,"UDP traceroute  ·  Zielona Góra to K-root","group"]
-],
-"routes":[
-["Poland to Vienna · BGP","transit_oti transit_oti_bgp transit_dt transit_eu transit_vie","Follow the BGP announcement for 83.0.0.0/11 from Open Transit through Telekom and euNetworks to Vienna. Each network adds its AS number at the front. RRC05 receives 13237 3320 5511 5617, with the origin TPNET at the right."],
-["NTT via Orange · London","transit_oti transit_oti_bgp transit_ntt_lon transit_lon","NTT advertises 83.0.0.0/11 through Open Transit to London’s RRC01. The path is 2914 5511 5617. Look for community 2914:420, which marks a peer route, and 2914:1203, which identifies London."],
-["NTT via Arelion · US","transit_arl transit_arl_bgp transit_ntt_us transit_pao","In Palo Alto, NTT advertises 83.0.0.0/11 through Arelion. RRC14 receives 2914 1299 1299 1299 1299 5617 5617. Collapse the repeats to count three distinct networks, then compare NTT’s route through Open Transit in London."],
-["Zielona Góra to K-root","transit_anchor transit_kroot","RIPE Atlas probe 7698 in AS5617 traces the path to K-root at 193.0.14.129. The destination answers at TTL 6 with a median round trip of 8.385 ms. Select the link to compare the three attempts at each TTL."]
 ]
 }

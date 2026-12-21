@@ -46,9 +46,9 @@ def prepare(sections):
             'build_test':['metro_tcp','metro_payload','details_6815'],'build_fail':['metro_tcp','metro_netem']}
         n[8]+=ids.get(n[0],[])
         if n[0]=='build_load':
-            n[7]+='\n\nThe kit assigns 15 Gb/s per client and server pair in each direction. Projecting the eight demands onto the sampled TCP wires in all 25 guest states gives 700 directional link estimates, including zero loads. The largest is 60 Gb/s. The model leaves 40 Gb/s of headroom on a 100G port before overhead and bursts.'
+            n[7]+='\n\nThe model assigns 15 Gb/s per client and server pair in each direction. Projecting the eight demands onto the sampled TCP wires in all 25 guest states gives 700 directional link estimates, including zero loads. The largest is 60 Gb/s. The model leaves 40 Gb/s of headroom on a 100G port before overhead and bursts.'
         if n[0]=='build_kit':
-            n[7]+='\n\nThe six Junos candidate files use PIC 0 at four times 100G and disable PIC 1. The files leave BGP inactive pending an isolated bench review. No Junos commit or physical equipment test has been performed.'
+            n[7]+='\n\nThe proposed configuration uses four 100G ports on PIC 0 and disables PIC 1. The hardware and Junos configuration remain untested.'
 
 def enrich(nodes,edges,lib,refs):
     def cite(item,ids):
@@ -120,7 +120,7 @@ def enrich(nodes,edges,lib,refs):
         support(nodes[k],ev,body,ids,'What is supported')
     for k in 'metro_a metro_b metro_c metro_d metro_x metro_y metro_hosta metro_hostb metro_hostc metro_hostd'.split():
         n=nodes[k]
-        support(n,'observed','The matching IPv6 namespace participated in the recorded traffic matrix. The assigned hardware, optics and link rates have no field result.',['metro_netns','metro_tcp'],'Guest results · results/ipv6.txt')
+        support(n,'observed','The matching IPv6 namespace participated in the recorded traffic matrix. The assigned hardware, optics and link rates have no field result.',['metro_netns','metro_tcp'],'Guest results · measurements/guest.json')
         n['capture']='ipv6'
     for k in 'build_igp build_ibgp build_policy build_origin build_dns build_fail build_test'.split():
         n=nodes[k]
@@ -131,7 +131,7 @@ def enrich(nodes,edges,lib,refs):
             'build_dns':'Both clients verified DNSSEC and reached both HTTPS backends over IPv6, including after each restoration.',
             'build_test':'100 client and server checks passed. The two directions were captured separately.',
             'build_fail':'The guest reproduced the data-plane loss of each span and both transit nodes individually. Equipment power and production load remain untested.'}[k],
-            ['metro_frr','metro_igp'] if k in ('build_igp','build_ibgp','build_policy') else ['metro_rtr'] if k=='build_origin' else ['metro_tcp','metro_netem'],'Guest results · results/ipv6.txt')
+            ['metro_frr','metro_igp'] if k in ('build_igp','build_ibgp','build_policy') else ['metro_rtr'] if k=='build_origin' else ['metro_tcp','metro_netem'],'Guest results · measurements/guest.json')
         n['capture']='ipv6'
 
     # Keys describe semantic labels. Where two links share a label, narrow it
@@ -165,7 +165,7 @@ def enrich(nodes,edges,lib,refs):
         elif a in ('access_ont','access_drop','access_split','access_feeder') and b in ('access_drop','access_split','access_feeder','access_olt'):
             wire('XGS-PON · XGEM · Ethernet','The ONT and OLT terminate the PON. Between them the optical plant carries the signal. Passive fibre and splitters preserve the encapsulation.',114)
         elif (a,b) in [('access_olt','access_metro'),('access_metro','o_bng')]:
-            wire('Ethernet · service VLAN(s) · PPPoE · PPP · IPv6','Example for the subscriber walk. A provider tag may enclose a customer tag. The BNG terminates PPPoE and PPP. Allow for tags and the eight octets of session and PPP overhead.',118,345,rfc(5072))
+            wire('Ethernet · service VLAN(s) · PPPoE · PPP · IPv6','Example subscriber access link. A provider tag may enclose a customer tag. The BNG terminates PPPoE and PPP. Allow for tags and the eight octets of session and PPP overhead.',118,345,rfc(5072))
         elif t=='10GBASE-T':
             wire('Ethernet · IPv6 · TCP · TLS · HTTP/2','In the IPv6 web example the LAN uses the router’s MAC as the next hop. The LAN Ethernet header ends at the home router.',103,343,351,378)
         elif t=='DHCPv6-PD':
@@ -243,7 +243,7 @@ def enrich(nodes,edges,lib,refs):
         elif t in ('TCP 443','Connect') and g in ('web','cloud'):
             wire('IP · TCP · SYN / SYN-ACK / ACK','The client uses an ephemeral source port and service port 443. The socket pair identifies this connection. The server replies with the port roles reversed.',354)
         elif t in ('TLS over TCP','TLS 1.3','HTTPS','Edge miss','Shield miss','FRA PNI'):
-            wire('IP · TCP · TLS · HTTP','For the web journey, an edge proxy terminates the client connection. A cache miss can use separate upstream connections. Keys, port numbers, request headers and HTTP versions can differ on each leg.',354,358,375)
+            wire('IP · TCP · TLS · HTTP','For a web request, an edge proxy terminates the client connection. A cache miss can use separate upstream connections. Keys, port numbers, request headers and HTTP versions can differ on each leg.',354,358,375)
         elif t in ('ALPN h2','HTTP/2 API'):
             wire('TLS · ALPN h2 · HTTP/2 frames','The TLS handshake selects h2. HTTP/2 identifies streams inside one TCP connection. An operating-system socket does not correspond one-to-one with a request.',358,378)
         elif t in ('QUIC 443','ALPN h3','HTTP/3','HTTP/3 API','Alternative') and g=='web':
@@ -268,7 +268,7 @@ def enrich(nodes,edges,lib,refs):
             wire('RIS · BGP control-plane observation','Read AS_PATH from the collector towards the origin. The map arrows run from the origin towards the collector.',305,399)
         elif g=='build'and e['k']=='physical'and a.startswith('metro_')and b.startswith('metro_'):
             wire('Proposed 100GbE · IPv6 · TCP · TLS 1.3','The corresponding virtual link in the guest is an Ethernet veth pair. Only the logical addresses and software forwarding were exercised. No optical or rate measurement was made.')
-            support(e,'observed','The matching virtual link is present in the recorded IPv6 test topology. Use the patch ID to compare sampled directions with the physical proposal.',['metro_veth','metro_tcp'],'Guest link · results/ipv6.txt')
+            support(e,'observed','The matching virtual link is present in the recorded IPv6 test topology. Use the patch ID to compare sampled directions with the physical proposal.',['metro_veth','metro_tcp'],'Guest link · measurements/guest.json')
             e['capture']='ipv6'
         elif e['e']=='observed' and g=='lab' and e['k']=='data':
             wire('Virtual Ethernet · IPv4','The guest trace samples TTL responses. A router replaces the link header and decrements TTL. The exchange bridge can switch a frame without appearing as an IP hop.',350,352)

@@ -593,12 +593,5 @@
    ]
   ]
  ],
- "boxes": [],
- "routes": [
-  [
-   "Commission four autonomous systems",
-   "build_charter build_alloc build_paths build_load build_kit build_accept build_manage build_ip build_igp build_ibgp build_policy build_origin build_dns build_test build_fail build_ops",
-   "Connect six routers and four hosts, assign IPv6 addresses and bring up internal routing. Establish origin validation before eBGP, then test DNS, HTTPS and recovery. The Linux guest exercises all 14 logical links. The 100GbE hardware is a proposed build."
-  ]
- ]
+ "boxes": []
 }

@@ -864,22 +864,5 @@
       "Łazy · power, cooling and a sample server rack",
       "group"
     ]
-  ],
-  "routes": [
-    [
-      "Activating a business circuit",
-      "ops_order ops_oss ops_inventory ops_field ops_change ops_sla ops_brm ops_invoice",
-      "Follow a sample order from the sales system through NetBox, fibre tests and router configuration. Acceptance sets the start date for billing. The invoice combines service charges and eligible credits."
-    ],
-    [
-      "Rack uplink · 25 to 100 GbE",
-      "ops_host ops_tor ops_lr4 ops_patch",
-      "Follow an example server link through a leaf switch, an optical transceiver and the patch panels. Compare the capacity left after a switch failure with the optical margin available on the uplink."
-    ],
-    [
-      "Finding and fixing a fault",
-      "ops_ripe ops_flows ops_metrics ops_alert ops_noc ops_change ops_sla",
-      "Compare external reachability with local traffic and interface counters. Follow a grouped alert to the operations team, review a router change and retest the circuit against its acceptance baseline."
-    ]
   ]
 }

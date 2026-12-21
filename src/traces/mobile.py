@@ -60,14 +60,17 @@ def _radio(network, transport, payload, sn, down=False, received='', tag=''):
 
 def _whatsapp():
     nodes = dict(ue=('Your iPhone','mob_nr'), **RADIO,
-                 n6=('N6 Ethernet','mob_sa_ip'), edge=('Mobile IP edge','o_mobile'),
-                 alt=('Return router',''), service=('WhatsApp service',''),
-                 isp=('Fibre gateway · ISP','access_bng'), home=('Home router','access_ont'),
+                 n6=('N6 Ethernet','mob_sa_ip'), edge=('Orange mobile','o_mobile'),
+                 border=('Orange border','o_arl'), transit=('Arelion transit','transit_arl'),
+                 meta=('Meta edge','net_meta'), alt=('Meta return edge','net_return'),
+                 service=('WhatsApp service','net_chat'),
+                 isp=('Orange fibre','o_bng'), home=('Home router','access_ont'),
                  peer=('Linked desktop','access_home'))
     addresses = dict(ue='2001:db8:5::7', service='2001:db8:9::2', peer='2001:db8:8::4')
     ports = dict(ue=51000, service=443, peer=52000)
-    names = dict(edge='edge', alt='return router', service='chat', anchor='UPF',
-                 isp='ISP', home='gateway', peer='desktop')
+    names = dict(anchor='UPF', edge='mobile', border='Orange border', transit='Arelion',
+                 meta='Meta edge', alt='Meta return', service='WhatsApp',
+                 isp='BNG', home='gateway', peer='desktop')
     sequence = {'ue':10500, 'peer':56000, 'from_ue':40000, 'from_peer':19000}
     pdcp = [31, 82]
     packets = []
@@ -91,29 +94,41 @@ def _whatsapp():
             hops = _radio(ip(64),tcp,payload,pdcp[0],tag=tag)
             pdcp[0] += 1
             hops += [
-                link('anchor','n6',63,'The UPF has spent one hop. The N6 switch relays this Ethernet frame by its destination MAC address.',('UPF','edge')),
-                link('n6','edge',63,'The edge matches the service prefix and sends a fresh frame to its directly connected peer. The phone keeps its IPv6 address.',('UPF','edge')),
-                link('edge','service',62,receive)
+                link('anchor','n6',63,'The UPF has spent one hop. The N6 switch relays this Ethernet frame by its destination MAC address.',('UPF','mobile')),
+                link('n6','edge',63,'Orange’s mobile router looks up the destination and forwards the packet towards its Internet border.',('UPF','mobile')),
+                link('edge','border',62,'Inside Orange Polska, the TPNET border router selects a route to Meta through Arelion. The router lowers the hop limit and builds a new Ethernet frame.')
             ]
         elif b == 'ue':
             hops = [
-                link('service','alt',64,'The reply takes a different route. The return router selects the mobile edge, lowers the hop limit to 63 and builds the next frame.'),
-                link('alt','edge',63,'The mobile edge looks up the phone prefix, lowers the hop limit to 62 and forwards towards the UPF on N6.'),
-                link('edge','n6',62,'The edge sends the packet over the N6 segment. The Ethernet switch looks up the UPF’s MAC address.',('edge','UPF')),
-                link('n6','anchor',62,'The UPF recognises the phone’s destination prefix and selects its downlink tunnel. It decrements the inner hop limit once and adds GTP-U.',('edge','UPF'))
-            ] + _radio(ip(61),tcp,payload,pdcp[1],True,receive,tag)
+                link('service','alt',64,'WhatsApp’s reply reaches a different router inside Meta AS32934. The router selects Arelion for the phone’s prefix.'),
+                link('alt','transit',63,'The reply leaves Meta for Arelion AS1299. Arelion selects the route to Orange Polska.'),
+                link('transit','border',62,'The reply enters Orange AS5617. Its border router forwards the packet towards the mobile network.'),
+                link('border','edge',61,'The mobile router looks up the phone prefix and sends the packet towards the UPF on N6.'),
+                link('edge','n6',60,'The Ethernet switch looks up the UPF’s MAC address. Switching leaves the IPv6 hop limit unchanged.',('mobile','UPF')),
+                link('n6','anchor',60,'The UPF recognises the phone’s destination prefix and selects its downlink tunnel. It decrements the inner hop limit once and adds GTP-U.',('mobile','UPF'))
+            ] + _radio(ip(59),tcp,payload,pdcp[1],True,receive,tag)
             pdcp[1] += 1
         elif a == 'service':
             hops = [
-                link('service','isp',64,'The recipient’s provider looks up the home IPv6 prefix. This connection has its own sequence numbers and encryption.'),
-                link('isp','home',63,'The home router recognises the desktop’s established outbound connection and forwards this inbound packet to the LAN.'),
-                link('home','peer',62,receive)
+                link('service','meta',64,'The packet uses the desktop’s separate TCP connection. Meta’s edge router looks up the desktop’s home IPv6 prefix.'),
+                link('meta','transit',63,'Meta AS32934 hands the packet to Arelion AS1299. Arelion’s next hop for this prefix is Orange Polska.'),
+                link('transit','border',62,'The packet enters Orange AS5617. The border router chooses the fibre network serving the desktop.'),
+                link('border','isp',61,'Orange’s broadband gateway matches the home prefix to the subscriber’s fibre connection.'),
+                link('isp','home',60,'The home router recognises the desktop’s established outbound connection and forwards this inbound packet to the LAN.'),
+                link('home','peer',59,receive)
             ]
         else:
             hops = [
                 link('peer','home',64,'The home router looks up the chat service’s address, lowers the hop limit to 63 and forwards the packet to its provider.'),
-                link('home','isp',63,'The provider receives the desktop’s native IPv6 packet. It routes the service prefix over the provider’s handoff.'),
-                link('isp','service',62,receive)
+                link('home','isp',63,'Orange’s broadband gateway receives the desktop’s native IPv6 packet and forwards it towards the Internet border.'),
+                link('isp','border',62,'Orange’s TPNET router selects Arelion as the next hop towards Meta’s network.')
+            ]
+        # Both access paths reach the same Orange border in this example.
+        if b == 'service':
+            hops += [
+                link('border','transit',61,'Orange AS5617 hands the packet to Arelion AS1299. Arelion looks up the WhatsApp destination and selects its link to Meta.'),
+                link('transit','meta',60,'The packet enters Meta AS32934. Its edge router can forward the packet to WhatsApp using the destination IPv6 address alone. The chat stays encrypted.'),
+                link('meta','service',59,receive)
             ]
         packets.append(packet(phase,title,action,hops))
 
@@ -163,10 +178,24 @@ def _whatsapp():
          'The service sees ACK 40112. There are no outstanding bytes in this example. No read event has occurred.')
     return dict(
         id='whatsapp-5g', title='Send a WhatsApp message from an iPhone', category='Mobile',
-        intro='You tap Send on an iPhone using standalone 5G. Follow the message to a friend whose phone is offline but whose linked desktop is connected.',
-        assumptions='The phone already has a radio bearer and a 5G data session. Both apps have keys, resolved addresses and open Noise channels. Follow one copy for an online linked desktop. TCP port 443, sizes, receipt timing and the asymmetric IPv6 paths are illustrative. The UPF routes at N6. The example condenses external networks into Ethernet handoffs. The phone and central unit terminate radio encryption. The scheduler sees protected user data.',
+        intro='You tap Send on a 5G iPhone. Follow the encrypted chat from Orange through Arelion to Meta, then see WhatsApp deliver a copy to a friend’s linked desktop.',
+        assumptions=(
+            'Both devices use Orange Polska in this example. The iPhone has an active standalone 5G session and the desktop uses fibre. Your friend’s phone is offline. '
+            'Both apps already have keys and open Noise channels. The UPF routes at N6.\n\n'
+            'A public DNS lookup for g.whatsapp.net on 21 Dec 2026 returned an address in 2a03:2880:f32e::/48. '
+            'Separate RIPE RIS snapshots show Arelion AS1299 next to Meta AS32934 and Orange TPNET AS5617. '
+            'We infer one possible route. The snapshots cannot establish the path of a particular chat.\n\n'
+            'The addresses in the animation, TCP port 443, sizes, receipt timing and return router are examples. '
+            'Each router represents one IP hop here. Ethernet links simplify the carrier backbones and fibre access.'),
         outcome='The linked desktop received the chat. The two grey checks can appear while your friend’s phone is offline. Reading the chat is a separate event.',
         sources=[
+            ('PeeringDB · Meta AS32934 and WhatsApp', 'https://www.peeringdb.com/asn/32934'),
+            ('Orange Polska · TPNET and Arelion transit', 'https://hurt-orange.pl/operatorzy-krajowi/uslugi/dostep-do-internetu/internet-world/'),
+            ('WhatsApp · chat proxy destination', 'https://github.com/whatsapp/proxy/blob/main/FAQ.md'),
+            ('Google Public DNS · current IPv6 answer can vary', 'https://dns.google/resolve?name=g.whatsapp.net&type=AAAA'),
+            ('RIPE RIS · routes to Meta on 19 Dec 2026', 'https://stat.ripe.net/data/bgp-state/data.json?resource=2a03:2880:f32e::/48&timestamp=2026-12-19T08:00:00'),
+            ('RIPE RIS · routes to Orange on 19 Dec 2026', 'https://stat.ripe.net/data/bgp-state/data.json?resource=2a01:1000::/21&timestamp=2026-12-19T08:00:00'),
+            ('RFC 8200 · IPv6 hop limit', 'https://www.rfc-editor.org/rfc/rfc8200'),
             ('Meta · device-specific encrypted copies', 'https://engineering.fb.com/2021/07/14/security/whatsapp-multi-device/'),
             ('Meta · Signal and the Noise chat channel', 'https://engineering.fb.com/2024/03/06/security/whatsapp-messenger-messaging-interoperability-eu/'),
             ('WhatsApp · sent, delivered and read indicators', 'https://faq.whatsapp.com/665923838265756/'),
