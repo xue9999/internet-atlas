@@ -89,50 +89,117 @@ FEATURED = [
     (21395, 'Orange CDN', '#9d4c19', 'ix_cpop',     'Content PoP and local caches'),
 ]
 
-# Assign public routing domains in the context of a scenario. Do not infer
-# ownership from the hardware brand or ASN mentions in descriptive text.
+# Some networks appear only in a story. They have no dedicated map target.
+# Keep the teaching ASNs out of the public operator directory.
+STORY_NETWORKS = {
+    13110: ('INEA', '#006f7f'),
+    151847: ('Fastmail', '#074aae'),
+    25152: ('RIPE NCC', '#6b3f99'),
+    211655: ('NASK DNS', '#086d50'),
+    8308: ('NASK', '#00558c'),
+    65010: ('Access', '#00737b'), 65020: ('Core', '#6342a2'),
+    65030: ('Transit', '#a24206'), 65040: ('Host', '#1456ae'),
+    64499: ('Access', '#00737b'), 64500: ('Transit X', '#6342a2'),
+    64502: ('Hosting', '#1456ae'),
+}
+
+# An ASN identifies the modelled routing domain, including the public side of
+# a subscriber connection. A device brand or a private VLAN proves no adjacency.
 ROUTES = {
     'whatsapp-5g': {5617:'edge border isp', 1299:'transit', 32934:'meta alt service'},
     'fibre-https': {5617:'bng metro waw krk ktw peer', 29535:'border mix ix',
                     13335:'cdn ingress edge tier pni', 24940:'fra origin'},
+    'quic-cache': {5617:'peer', 29535:'border', 13335:'edge'},
+    'lte-smart-plug': {5617:'edge', 16509:'broker', 13110:'bng'},
+    'send-email': {5617:'pc', 15169:'send mta dns', 13335:'shield',
+                   151847:'mx store imap', 13110:'reader'},
+    'dns-referrals': {5617:'rec', 25152:'root', 211655:'tld', 8308:'auth'},
+    'webrtc-audio': {5617:'gw', 13110:'b', 13335:'stun', 24940:'signal'},
+    'ds-lite-game': {5617:'dhcp dns aftr', 16276:'game'},
+    'peering-failover': {65010:'pc reg', 65020:'west east', 65030:'up', 65040:'host srv'},
+    'ipv6-path-mtu': {64499:'client a', 64500:'x', 64502:'c server'},
     'udp-traceroute': {5617:'edge lodz waw krk poz ktw'},
     'lg-hls': {5617:'bng metro edge cdn'},
-    'quic-cache': {13335:'edge'},
-    'send-email': {15169:'send mta'},
+    'fibre-prefix': {5617:'bng kea'},
+    'office-vpn': {5617:'pe'},
+    'branch-mpls': {5617:'pe lodz waw krk poz'},
 }
+
+# Only these layer-2 actors bridge two labelled networks without breaking the path.
+FABRICS = {'fibre-https': ['lan','port'], 'peering-failover': ['ix']}
+
+# Mode controls the evidence label. A short note stays visible even on local packets.
+SCOPES = {
+    'whatsapp-5g': ('public', 'Separate phone and desktop connections'),
+    'fibre-https': ('public', 'TPIX switches frames between networks'),
+    'quic-cache': ('public', 'Cache hit · no origin fetch'),
+    'lte-smart-plug': ('condensed', 'Two connections to one broker'),
+    'send-email': ('condensed', 'Cloudflare on the inbound Fastmail path'),
+    'dns-referrals': ('condensed', 'Each referral triggers a separate query'),
+    'ds-lite-game': ('condensed', 'Translation inside Orange'),
+    'webrtc-audio': ('condensed', 'Direct media after discovery'),
+    'peering-failover': ('lab', 'Private ASNs · reroute via transit'),
+    'ipv6-path-mtu': ('lab', 'Documentation ASNs · IPv6 test path'),
+    'udp-traceroute': ('single', 'Within the Orange backbone'),
+    'lg-hls': ('single', 'On-net cache · no external handoff'),
+    'fibre-prefix': ('single', 'One ISP · prefix delegation'),
+    'office-vpn': ('single', 'Single provider edge · private tunnel'),
+    'branch-mpls': ('single', 'One provider · private MPLS VPN'),
+    'lg-iptv': ('private', 'Managed IPTV · private multicast'),
+    'private-upload': ('private', 'Orange to Google Cloud · private VLAN'),
+    '5g-registration': ('private', '5G core · private test server'),
+    'office-dhcp': ('local', 'Campus LAN · DHCP relay'),
+    'wifi-printer': ('local', 'Local Wi-Fi · no Internet routing'),
+}
+
 
 def systems(nodes, stories):
     catalog = []
     for asn,name,ink,focus,detail in FEATURED:
         assert nodes[focus]['region'].split()[0] == f'AS{asn}', focus
         catalog.append(dict(asn=asn, name=name, ink=ink, focus=focus, detail=detail))
+    public = {s['asn'] for s in catalog}
     index = {s['id']:s for s in stories}
-    for key,labels in ROUTES.items():
-        story = index[key]
+    assert index.keys() == SCOPES.keys(), 'Review the network scope of every story'
+    assert ROUTES.keys() <= index.keys() and FABRICS.keys() <= ROUTES.keys()
+    for key,story in index.items():
+        kind,note = SCOPES[key]
+        labels = ROUTES.get(key, {})
+        if kind in ('local','private'):
+            assert not labels, key
+        else:
+            assert kind in ('single','lab','public','condensed'), key
+            assert (len(labels) == 1 if kind=='single' else len(labels)>1), key
+        extra = []
         roles = {}
         for asn,actors in labels.items():
+            if asn not in public:
+                name,ink = STORY_NETWORKS[asn]
+                extra.append(dict(asn=asn,name=name,ink=ink))
             for actor in actors.split():
-                assert actor in story['nodes'] and actor not in roles
-                role = nodes[story['nodes'][actor][1]]
-                if role['region'].startswith('AS'):
+                assert actor in story['nodes'] and actor not in roles, (key,actor)
+                role = nodes.get(story['nodes'][actor][1])
+                if role and role['region'].startswith('AS'):
                     assert role['region'].split()[0] == f'AS{asn}', (key,actor)
                 roles[actor] = asn
-        story['asns'] = roles
-    index['fibre-https']['fabric'] = ['lan','port']
+        story['routing'] = dict(kind=kind, note=note, extra=extra)
+        if roles:
+            story['asns'] = roles
+        if key in FABRICS:
+            fabric = FABRICS[key]
+            assert set(fabric) <= story['nodes'].keys() - roles.keys(), key
+            story['fabric'] = fabric
+
     for key,description in {
         'fibre-https':'Orange TPNET hands the request to MIX2. TPIX switches frames between MIX2 and Cloudflare. A cache miss opens a separate connection to Hetzner.',
-        'send-email':'Google AS15169 represents Gmail in this example. The path between mail providers is condensed and their internal routing is private.',
         'lg-hls':'The Netflix appliance sits inside Orange AS5617 in this example. A cache hit needs no hop to Netflix AS2906.',
-        'quic-cache':'The example page uses a Cloudflare AS13335 cache. Transit to the cache is outside this packet view.',
     }.items():
         index[key]['assumptions'] += ' ' + description
     for key,sources in {
         'fibre-https': [('Orange · MIX2 transit', 'https://hurt-orange.pl/operatorzy-krajowi/uslugi/dostep-do-internetu/internet-optimum/'),
                         ('TPIX · participants and AS numbers', 'https://hurt-orange.pl/tpix/uczestnicy-tpix/'),
                         ('Hetzner · data centres and connectivity', 'https://docs.hetzner.com/general/infrastructure-and-availability/data-centers-and-connection/')],
-        'send-email': [('TPIX · Google AS15169', 'https://hurt-orange.pl/tpix/uczestnicy-tpix/')],
         'lg-hls': [('Netflix · appliances inside ISP networks', 'https://openconnect.netflix.com/en/')],
-        'quic-cache': [('Cloudflare · network locations', 'https://www.cloudflare.com/network/')],
     }.items():
         existing = {url for _,url in index[key]['sources']}
         index[key]['sources'].extend(source for source in sources if source[1] not in existing)

@@ -104,9 +104,10 @@ def _traceroute():
     return dict(
         id='udp-traceroute', title='Trace a route to Katowice', category='Operations',
         intro='You run UDP traceroute from the enterprise edge. Which routers reply, and can you tell how their answers got back?',
-        assumptions='Illustrative IPv4 routing on the Atlas backbone, with known neighbour addresses and no MPLS labels. Each TTL gets one probe. The routes, addresses and times are examples.',
+        assumptions='The outward and return routes stay inside Orange AS5617 in this IPv4 example, with known neighbour addresses and no MPLS labels. Each TTL gets one probe. The routes, addresses and times are examples.',
         outcome='The four rows show Łódź, Warsaw, Kraków and Katowice. The last two replies passed through Poznań on the way back. Each time measures the whole round trip. Traceroute alone cannot reveal that return path.',
-        sources=[('UDP probe behaviour · Linux traceroute', 'https://man7.org/linux/man-pages/man8/traceroute.8.html'),
+        sources=[('Orange Polska · TPNET AS5617', 'https://hurt-orange.pl/operatorzy-krajowi/uslugi/dostep-do-internetu/internet-tpnet/'),
+                 ('UDP probe behaviour · Linux traceroute', 'https://man7.org/linux/man-pages/man8/traceroute.8.html'),
                  _rfc(792,'ICMP error messages'),_rfc(1812,'Router TTL and ICMP source addresses')],
         nodes=nodes, packets=packets)
 
@@ -231,9 +232,9 @@ def _failover():
     return dict(
         id='peering-failover', title='Keep a download alive after a cut', category='Operations',
         intro='You download the test page and disable direct peering mid-transfer. Can the same connection survive a change of route?',
-        assumptions='The IPv4 lab verified both routes with separate requests. This example keeps one connection open with a longer client timeout. DNS and ARP are warm, BGP is up and four-octet ASNs are negotiated. Packet timing, segmentation and retries are illustrative.',
+        assumptions='The IPv4 lab verified both routes with separate requests. AS65010–65040 are private numbers here. The exchange bridge adds no AS. This example keeps one connection open with a longer client timeout. DNS and ARP are warm, BGP is up and four-octet ASNs are negotiated. Packet timing, segmentation and retries are illustrative.',
         outcome='Transit adds two routers and one AS to the direct route. The client receives the full page on its original connection. A longer outage could exceed the application timeout.',
-        sources=[('FRRouting 8.4 · BGP selection and link failure','https://docs.frrouting.org/en/stable-8.4/bgp.html'),
+        sources=[_rfc(6996,'Private AS numbers'), ('FRRouting 8.4 · BGP selection and link failure','https://docs.frrouting.org/en/stable-8.4/bgp.html'),
                  _rfc(4271,'BGP route replacement and hold timers'),_rfc(6793,'Four-octet AS numbers'),
                  _rfc(9293,'TCP acknowledgements and close'),_rfc(6298,'Retransmission timer')],
         nodes=nodes, packets=packets)
@@ -319,9 +320,9 @@ def _mtu():
     return dict(
         id='ipv6-path-mtu',title='Rescue a stalled IPv6 upload',category='Operations',
         intro='You upload a file over HTTPS. The last large packet hits a link with a smaller maximum transmission unit (MTU). How can the upload finish without starting over?',
-        assumptions='The metro lab tested a 1,400-byte link at C with ICMPv6 Echo. This example uses that topology for an HTTP PUT. Neighbours, TCP and TLS 1.3 are ready. The new bottleneck affects the last record. Assume no IPv6 extension headers or TCP options on data, a 1,440-byte peer MSS and unpadded AES-128-GCM records.',
+        assumptions='The metro lab tested a 1,400-byte link at C with ICMPv6 Echo. AS64499, AS64500 and AS64502 are reserved for examples. This example uses that topology for an HTTP PUT. Neighbours, TCP and TLS 1.3 are ready. The new bottleneck affects the last record. Assume no IPv6 extension headers or TCP options on data, a 1,440-byte peer MSS and unpadded AES-128-GCM records.',
         outcome='The client learned a smaller path limit. Two TCP segments carried the same TLS record, the server stored the file and the client received HTTP 201. The forward and return paths can have different size limits.',
-        sources=[_rfc(8201,'Path MTU discovery'),_rfc(4443,'ICMPv6 Packet Too Big'),
+        sources=[_rfc(5398,'Documentation AS numbers'), _rfc(8201,'Path MTU discovery'),_rfc(4443,'ICMPv6 Packet Too Big'),
                  _rfc(8200,'IPv6 forwarding'),_rfc(6691,'TCP segment sizing'),
                  _rfc(8446,'TLS 1.3 records'),_rfc(5116,'AES-GCM tag length'),_rfc(9110,'HTTP PUT and 201 Created')],
         nodes=nodes, packets=packets)

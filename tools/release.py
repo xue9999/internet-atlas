@@ -5,7 +5,7 @@ from hashlib import sha256
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
-NAME='Internet-Atlas-2026-12-21'
+NAME='Internet-Atlas-2026-12-21-r2'
 FILES=['Internet-Atlas.html','Internet-Atlas.svg','Internet-Atlas-A0.pdf','README.md']
 FOLDERS=['wiki','docs','src','tests','tools','output/verification']
 

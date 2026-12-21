@@ -444,7 +444,7 @@ def _attach():
     return dict(
         id='5g-registration', title='Reconnect to 5G after airplane mode', category='Mobile',
         intro='You switch off airplane mode, enable cellular data and ping a test server. What has to happen before the first reply can reach your phone?',
-        assumptions='A fresh, non-roaming 5G standalone registration uses 5G-AKA, a split base station, one routing UPF and local session policy. Core links and associations are ready. Addresses and IDs are examples. Each control step tracks a message, condensing radio scheduling, segmentation, lower-layer ACKs and ancillary subscription updates. Protected fields show the endpoint view.',
+        assumptions='A fresh, non-roaming 5G standalone registration uses 5G-AKA, a split base station, one routing UPF and local session policy. The test server sits on the private data network behind the UPF. Registration and the ping stay within this deployment. Core links and associations are ready. Addresses and IDs are examples. Each control step tracks a message, condensing radio scheduling, segmentation, lower-layer ACKs and ancillary subscription updates. Protected fields show the endpoint view.',
         outcome='The phone registered, obtained an IPv4 address and received an echo reply over a new bearer. This tests the route to the lab server. Other destinations may follow different policies.',
         sources=[
             ('3GPP TS 23.502 · registration and PDU sessions, §§4.2.2 and 4.3.2',
@@ -453,6 +453,8 @@ def _attach():
              'https://www.etsi.org/deliver/etsi_ts/133500_133599/133501/18.08.00_60/ts_133501v180800p.pdf'),
             ('3GPP TS 29.244 · PFCP session messages',
              'https://www.etsi.org/deliver/etsi_ts/129200_129299/129244/16.13.00_60/ts_129244v161300p.pdf'),
+            ('3GPP TS 23.501 · UPF and N6 data network',
+             'https://www.etsi.org/deliver/etsi_ts/123500_123599/123501/18.05.00_60/ts_123501v180500p.pdf'),
             RAN,GTP,QOS,('RFC 792 · ICMP echo exchange','https://datatracker.ietf.org/doc/html/rfc792')],
         nodes=nodes,packets=packets)
 

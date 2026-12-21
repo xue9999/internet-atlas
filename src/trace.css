@@ -6,7 +6,16 @@
 #panel.storyShelf #inside{padding:18px max(24px,calc(50% - 605px)) 64px;overflow:auto}
 .ptMatch:not(:empty){font-size:14px;color:var(--muted);margin-bottom:14px}
 .ptShelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;padding-bottom:24px}
-.ptTile{border:1px solid #dfe5ed;border-radius:9px;background:white;padding:16px;align-items:flex-start;text-align:left;gap:15px;justify-content:start;min-width:0}
+.ptCard{display:flex;flex-direction:column;min-width:0;background:white;border:1px solid #dfe5ed;border-radius:9px}
+.ptCard:focus-within,.ptCard:hover{border-color:#94bde5}
+.ptShortcut,.ptScope{margin:0 12px 10px 76px;display:flex;align-items:center;font-size:12px;line-height:17px;gap:8px;min-height:32px;text-align:left;padding:6px 8px;align-self:start}
+.ptShortcut{color:#145c94;background:#f0f6fb;justify-content:start}
+.ptShortcut .ico{width:16px;height:16px}
+.ptShortcut b{font-weight:600;white-space:nowrap}
+.ptShortcut span{color:#34556f}
+.ptShortcut:hover{background:#dceeff}
+.ptScope{color:#52657b}
+.ptTile{border:0;border-radius:9px;background:white;flex:1;padding:16px 16px 8px;align-items:flex-start;text-align:left;gap:15px;justify-content:start;min-width:0}
 .ptTile:hover{background:#f2f8ff;border-color:#94bde5}
 .ptTileBody{display:grid;gap:5px;flex:1;min-width:0}
 .ptTileBody small{color:#125d99;font-size:12px;font-weight:600}
@@ -35,6 +44,7 @@
 .ptTimeline h3{color:#657488;font-size:12px;font-weight:600;line-height:17px;margin:17px 9px 5px}
 .ptTimeline button{display:flex;gap:8px;align-items:baseline;text-align:left;justify-content:start;border-radius:6px;width:100%;font-size:13px;line-height:18px;padding:8px 9px}
 .ptTimeline button b{font-weight:450}
+.ptTimeline button small{display:block;color:#4a6278;font-size:12px;line-height:16px;margin-top:3px}
 .ptTimeline button span{font:12px var(--mono);color:#586c84}
 .ptTimeline button[aria-current]{background:#e6f1fd;color:#0f548c;box-shadow:inset 3px 0 #1675c8}
 .ptTimeline button[aria-current] b{font-weight:600}
@@ -175,7 +185,9 @@
  #panel.storyShelf #top h2{grid-column:1/-1;font-size:18px}
  #panel.storyShelf #inside{padding:10px 15px 40px}
  .ptShelf{grid-template-columns:1fr}
- .ptTile{padding:12px 10px;gap:10px}
+ .ptTile{padding:12px 10px 6px;gap:10px}
+ .ptShortcut,.ptScope{margin-left:10px;gap:6px}
+ .ptShortcut span{overflow-wrap:anywhere}
  .ptTileBody strong{font-size:15px}
  .ptGlyph{width:36px;height:40px}
  .ptGlyph svg{width:34px}
@@ -270,15 +282,23 @@
 }
 @media(max-width:480px){
  .ptNetworks{gap:5px}
+ .ptNetworks[data-count="4"] .ptNetworkTitle{display:none}
+ .ptNetworks[data-count="4"] button{flex:1 1 0;padding-inline:1px}
+ .ptNetworkTitle small{font-size:10px}
+ .ptNetworks[data-count="3"] .ptNetworkTitle{max-width:57px}
+ .ptNetworks[data-count="3"] button{padding-inline:2px}
+ .ptNetworks[data-count="0"] .ptNetworkTitle{max-width:96px}
  .ptNetworks button{min-width:0;padding:2px 5px;flex:0 1 77px}
  .ptNetworks button span{font-size:10px}
- .ptNetworkTitle{min-width:0;font-size:11px;line-height:13px;max-width:48px}
+ .ptNetworkTitle{min-width:0;font-size:11px;line-height:13px;max-width:59px}
  .ptTransfer{font-size:15px}
  .ptTransfer.ptHandoff{box-shadow:0 0 0 2px #ffead6}
  .ptAccess{max-width:52%}
 }
 @media(max-width:360px){
  .ptNetworks{gap:3px}
+ .ptNetworks[data-count="3"] .ptNetworkTitle{display:none}
+ .ptNetworks[data-count="4"] button{padding-inline:0}
  .ptNetworks button{font-size:11px;padding:1px 3px}
 }
 @media(max-height:620px){

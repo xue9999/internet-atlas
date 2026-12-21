@@ -30,15 +30,31 @@ _TLS = 'TLS 1.3 · 16 B AEAD tag'
 _RECORD = 5 + 1 + 16
 
 
+_ACCESS = [
+    ('RIPEstat · Orange Polska AS5617', 'https://stat.ripe.net/data/as-overview/data.json?resource=AS5617'),
+    ('RIPE Database · INEA AS13110 and AS5617 policy', 'https://rest.db.ripe.net/ripe/aut-num/AS13110.json'),
+]
+
+
+def _ipv4(host):
+    return (f'Google Public DNS · {host} (current IPv4)', f'https://dns.google/resolve?name={host}&type=A')
+
+
+def _ris(prefix):
+    return (f'RIPE RIS · {prefix} on 19 Dec 2026',
+            f'https://stat.ripe.net/data/bgp-state/data.json?resource={prefix}&timestamp=2026-12-19T08:00:00')
+
+
 def _mail():
     nodes = {
         'pc': ('Your mail client', 'access_home'),
-        'send': ('Submission server', 'hosting_submit'),
-        'mta': ('Outgoing mail queue', 'hosting_mta'),
-        'dns': ('DNS resolver', 'dns_public'),
-        'mx': ('Recipient mail exchanger', 'hosting_mx'),
+        'send': ('Gmail submission', 'hosting_submit'),
+        'mta': ('Gmail queue', 'hosting_mta'),
+        'dns': ('Internal resolver', ''),
+        'shield': ('Cloudflare transit', ''),
+        'mx': ('Fastmail MX', 'hosting_mx'),
         'store': ('Mailbox store', 'hosting_store'),
-        'imap': ('IMAP frontend', 'hosting_imap'),
+        'imap': ('Fastmail IMAP', 'hosting_imap'),
         'reader': ('Leo’s mail client', 'hosting_reader'),
     }
     ip = dict(pc='192.0.2.10', send='192.0.2.20', mta='192.0.2.25', dns='192.0.2.53',
@@ -47,14 +63,26 @@ def _mail():
     phase = 'Submit your message'
 
     def emit(a, b, name, story, transport, body, result, tag=''):
-        # A long arrow summarises IP transit and shows only its final Ethernet hop.
-        local = {a, b} in ({'send', 'mta'}, {'mx', 'store'}, {'store', 'imap'})
+        # Show the inner IP packet at each boundary. Magic Transit is an
+        # inbound network path, not an SMTP or IMAP endpoint.
+        local = {a, b} in ({'send', 'mta'}, {'mta', 'dns'}, {'mx', 'store'}, {'store', 'imap'})
         source = nodes[a][0] if local else 'Last router'
-        wire = f'Ethernet · {source} MAC → {nodes[b][0]} MAC · 0x0800'
         ttl = 64 if local else (53 if a in ('pc', 'mta', 'reader') else 54)
-        network = f"IPv4 · {ip[a]} → {ip[b]} · TTL {ttl}"
-        packets.append(_packet(phase, name, story,
-            (a, b, wire, network, transport, body, tag + _FCS, result)))
+
+        def span(start, end, router, limit, why):
+            wire = f'Ethernet · {router} MAC → {nodes[end][0]} MAC · 0x0800'
+            network = f'IPv4 · {ip[a]} → {ip[b]} · TTL {limit}'
+            return (start, end, wire, network, transport, body, tag + _FCS, why)
+
+        if (a, b) in (('mta', 'mx'), ('reader', 'imap')):
+            hops = [
+                span(a, 'shield', 'Upstream router', ttl + 1,
+                     'Cloudflare filters traffic for Fastmail’s prefix and forwards this IP packet. The TCP connection still ends at Fastmail.'),
+                span('shield', b, 'Fastmail router', ttl, result),
+            ]
+        else:
+            hops = [span(a, b, source, ttl, result)]
+        packets.append(_packet(phase, name, story, *hops))
 
     def exchange(a, b, client_port, server_port, **kwargs):
         tcp = _Stream(client_port, server_port, **kwargs)
@@ -121,9 +149,9 @@ def _mail():
              f'UDP · 53 → {port}', f'DNS · ID {tx} · QR=1 · RD=1 · RA=1 · NOERROR · {answer} · TTL 300 s', reason)
 
     phase = 'Open an SMTP relay'
-    relay(False, 'Open TCP port 25', 'The separate server-to-server connection begins.',
+    relay(False, 'Open TCP port 25', 'Gmail starts a new connection to Fastmail’s MX. In this example the SYN enters Cloudflare’s Magic Transit network first.',
           'No application bytes', 'The exchanger reserves state and chooses its own initial sequence number.', mode='tcp', flags='SYN')
-    relay(True, 'Answer the connection', 'The receiving system acknowledges the sender’s SYN.',
+    relay(True, 'Answer the connection', 'Fastmail acknowledges the SYN. The return route to Google is unknown and shown as one span.',
           'No application bytes', 'The outgoing server verifies the acknowledgement and learns the peer sequence number.', mode='tcp', flags='SYN, ACK')
     relay(False, 'Complete the handshake', 'TCP can now carry SMTP in both directions.',
           'No application bytes', 'The receiving server confirms that the return path works.', mode='tcp')
@@ -186,13 +214,22 @@ def _mail():
            'No application bytes', 'The IMAP frontend frees acknowledged send-buffer space. Reading the message is a separate user action.', mode='tcp')
 
     return dict(id='send-email', title='Send email across providers', category='Messaging',
-        intro='You send Leo an email asking “Noon?”. Your provider queues the note, another provider delivers it and Leo’s mail app fetches a copy.',
-        assumptions='Gmail and Fastmail illustrate submission and retrieval roles. The domains, provider internals and routes are examples. Submission, queue, LMTP and IMAP sessions are already secure and authenticated. Leo has selected Inbox. DNS answers are cached. Long arrows show the last Ethernet hop. TLS flights and mail headers are shortened. Routine TCP ACKs and connection closure are omitted.',
+        intro='You send “Noon?” through Gmail. Follow the SMTP transfer into Fastmail and the separate IMAP connection to Leo’s inbox.',
+        assumptions=(
+            'You use Orange and Leo uses INEA. Client labels identify access networks. Google’s queue uses an internal resolver with cached answers. '
+            'Submission, queue, LMTP and IMAP sessions are already secure and authenticated. Leo has selected Inbox.\n\n'
+            'On 21 Dec 2026, smtp.gmail.com resolved into 142.251.127.0/24 (Google AS15169). A Fastmail MX and imap.fastmail.com returned addresses in 103.168.172.0/24 (Fastmail AS151847). '
+            'On 19 Dec at 08:00 UTC, 359 of 372 RIS paths for the latter prefix ended in AS13335 → AS151847. Fastmail documented inbound Cloudflare Magic Transit in 2023.\n\n'
+            'We infer this ingress for SMTP and IMAP. Actual paths, including replies, can differ. Long arrows condense transit and show the final Ethernet frame. '
+            'The addresses, domains and internal links are examples. Tunnel headers, routine ACKs and parts of TLS and mail headers are omitted.'),
         outcome='Leo’s app has the message. Each provider could process its own copy. The separate TLS sessions protected each transfer without providing end-to-end message encryption.',
         sources=[
             ('Google · Gmail submission', 'https://developers.google.com/workspace/gmail/imap/imap-smtp'),
             ('Fastmail · Mail exchangers', 'https://www.fastmail.com/help/articles/1500000280261/'),
             ('Fastmail · IMAP settings', 'https://www.fastmail.com/help/articles/1500000278342/'),
+            ('Fastmail · How inbound Magic Transit works', 'https://www.fastmail.com/blog/partial-outage-on-30-june-2023/'),
+            _ipv4('smtp.gmail.com'), _ipv4('in1-smtp.messagingengine.com'), _ipv4('imap.fastmail.com'),
+            _ris('142.251.127.0/24'), _ris('103.168.172.0/24'), *_ACCESS,
             _rfc(5321, 'SMTP and MX selection'), _rfc(2034, 'SMTP enhanced status codes'), _rfc(3207, 'SMTP STARTTLS'), _rfc(8314, 'Implicit TLS'),
             _rfc(2033, 'Local mail transfer'), _rfc(9051, 'IMAP'), _rfc(8446, 'TLS 1.3')],
         nodes=nodes, packets=packets)
@@ -237,7 +274,7 @@ def _upload():
         ('gw', 'partner', 'Cloud PE → Google edge · VLAN 310', 60, '',
          'The partner maps the circuit to the provisioned attachment. The BGP session has already supplied the route.'),
         ('partner', 'vlan', 'Cloud PE → Google edge · VLAN 310', 60, '',
-         'The cloud edge matches the VLAN to the company’s virtual network, removes the Ethernet framing and passes the IP packet into VPC routing.'),
+         'Orange hands the frame to Google Cloud over a private connection. The cloud edge matches the VLAN to the company’s VPC and removes the Ethernet framing.'),
         ('vlan', 'vpc', 'VPC ingress · attachment to tenant', 60, '',
          'The data plane uses the route to the internal frontend. Cloud Router distributed routes earlier and stays off the traffic path.'),
         ('vpc', 'lb', 'VPC delivery · frontend rule', 59, '',
@@ -249,7 +286,7 @@ def _upload():
         ('vpc', 'vlan', 'VPC egress · route to branch', 63, '',
          'The attachment maps the packet back onto the partner VLAN.'),
         ('vlan', 'partner', 'Google edge → cloud PE · VLAN 310', 63, '',
-         'The interconnect carries the return frame toward the partner’s cloud-facing router.'),
+         'Google Cloud hands the return frame to Orange on the same private interconnect. The destination remains the branch computer’s private address.'),
         ('partner', 'gw', 'Google edge → cloud PE · VLAN 310', 63, '',
          'The Ethernet service selects the company’s circuit. No new TCP session starts here.'),
         ('gw', 'hub', 'Google edge → cloud PE · VLAN 310', 63, '',
@@ -330,10 +367,12 @@ def _upload():
 
     return dict(id='private-upload', title='Upload a file over a private WAN', category='Cloud',
         intro='You drop a small inventory file into your company portal. The browser sends it from a branch to a private application in Warsaw.',
-        assumptions='Example Layer 3 Partner Interconnect using the Atlas branch routes. DNS, neighbour discovery, BGP, sign-in, both HTTPS sessions and the NFSv3 mount are ready. The cloud circuit and attachment are logical boundaries. The MPLS core uses one transit router and uniform TTL. Routes, labels and sizes are illustrative. Intermediate pure ACKs are omitted.',
+        assumptions='Orange Poland provides Layer 3 Partner Interconnect in Warsaw. In this example the upload crosses a private VLAN into Google Cloud. Cloud Router uses AS16550 to exchange routes and stays off the packet path. DNS, neighbours, BGP, sign-in, both HTTPS sessions and the NFSv3 mount are ready. Circuit and attachment show logical boundaries. The MPLS core uses one transit router and uniform TTL. Labels and sizes are illustrative. Intermediate pure ACKs are omitted.',
         outcome='The browser shows a completed upload after the file server confirms a stable write. The browser talks to a proxy, the proxy talks to the pod, and the pod writes to a private file share.',
         sources=[
+            ('Google Cloud · Orange Poland in Warsaw', 'https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/service-providers'),
             ('Google Cloud · Partner Interconnect', 'https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/partner-overview'),
+            ('Google Cloud · Cloud Router ASN for partner VLANs', 'https://docs.cloud.google.com/network-connectivity/docs/interconnect/how-to/partner/creating-vlan-attachments'),
             ('Google Cloud · Internal Application Load Balancer', 'https://docs.cloud.google.com/load-balancing/docs/l7-internal'),
             ('Google Cloud · Filestore', 'https://docs.cloud.google.com/filestore/docs/overview'),
             _rfc(3443, 'MPLS hop limits'), _rfc(4364, 'IP VPNs over MPLS'), _rfc(1813, 'NFSv3 stable writes'),
@@ -345,8 +384,8 @@ def _audio():
     nodes = {
         'a': ('Your browser', 'access_home'),
         'gw': ('Home gateway', 'access_ont'),
-        'stun': ('STUN service', ''),
-        'signal': ('Signalling service', 'hosting_app'),
+        'stun': ('Cloudflare STUN', ''),
+        'signal': ('Call signalling', 'hosting_app'),
         'b': ('Mia’s browser', 'web_browser'),
     }
     ip = dict(a='192.168.1.7', gw='192.0.2.7', stun='203.0.113.47', signal='203.0.113.80', b='198.51.100.40')
@@ -389,7 +428,7 @@ def _audio():
 
     def gather(who, tx, mapped, reason):
         send(who, 'stun', 'Ask how the browser appears',
-             'The browser sends a Binding request from the UDP socket it hopes to use for audio.',
+             'The browser asks Cloudflare’s STUN service which address it sees for the UDP socket intended for audio.',
              f'STUN · Binding request 0x0001 · cookie 0x2112A442 · ID {tx}',
              'The STUN server reads the arriving source address and port and returns them in a matching response.')
         send('stun', who, 'Learn the public endpoint', 'The browser matches the 96-bit transaction ID before decoding the address.',
@@ -399,7 +438,7 @@ def _audio():
            'Your browser saves a server-reflexive candidate. Another network can try this public address instead of your private address.')
     phase = 'Agree on the call'
     offer = 'offer · Opus PT 111 · ICE ufrag ana1 · candidate 192.0.2.7:62001 · fingerprint A · setup actpass'
-    send('a', 'signal', 'Offer an audio call', 'You allow microphone access. Your app sends an SDP offer with audio formats, ICE credentials and a certificate fingerprint.',
+    send('a', 'signal', 'Offer an audio call', 'You allow microphone access. The app sends its SDP offer to a signalling server hosted at Hetzner. It includes audio formats, ICE credentials and a certificate fingerprint.',
          offer, 'The call service decrypts the signalling message, looks up Mia’s session and relays the offer.', ws=981)
     send('signal', 'b', 'Ring Mia’s browser', 'The service writes a new WebSocket frame on its separate connection to Mia.',
          offer, 'Mia accepts. Her browser chooses Opus and prepares its own ICE credentials and certificate.', ws=977)
@@ -460,7 +499,7 @@ def _audio():
     phase = 'Hear each other'
     profile = 'SRTP authentication tag · 80 bits · '
     send('a', 'b', 'Send your first audio frame',
-         'You say hello. Your browser encodes 20 ms of speech with Opus and encrypts the compressed bytes.',
+         'You say hello. Your browser sends 20 ms of encrypted Opus audio towards Mia on INEA. The selected path bypasses both the STUN and signalling servers.',
          'SRTP · RTP v2 · PT 111 · SSRC 0x23afd801 · seq 15001 · timestamp 672000 · Opus ciphertext',
          'Mia checks the tag and replay window, decrypts the payload and queues the frame for timed playback.', integrity=profile)
     send('a', 'b', 'Advance the audio clock',
@@ -487,9 +526,19 @@ def _audio():
 
     return dict(id='webrtc-audio', title='Make a browser audio call', category='Voice',
         intro='You call Mia from your laptop. The browsers use a shared service to set up the call and then exchange encrypted audio directly.',
-        assumptions='Example WebRTC app with secure WebSockets already open, trusted signalling and completed DNS. The home NAT reuses one UDP mapping. Mia has a reachable IPv4 address. Signalling sizes, ICE values and routes are illustrative. Internet spans show the final Ethernet hop. SDP, DTLS flights, repetitive media, TCP ACKs and teardown are condensed.',
+        assumptions=(
+            'Your gateway uses Orange AS5617. Mia has a public IPv4 address on INEA AS13110. Those labels identify access networks. '
+            'INEA publishes a routing policy with Orange. Direct audio means no media relay. Transit providers can still carry the packets.\n\n'
+            'This example app hosts signalling at Hetzner AS24940. Both browsers use stun.cloudflare.com on UDP 3478 for discovery. '
+            'Its IPv4 answer on 21 Dec 2026 fell in 162.159.207.0/24, originated by Cloudflare AS13335 in the 19 Dec RIS sample. '
+            'The routes are inferred. Long spans show the final Ethernet hop.\n\n'
+            'DNS is complete, secure WebSockets are open and the home NAT reuses one UDP mapping. Addresses and ICE values are illustrative. '
+            'SDP, DTLS flights, repetitive media, TCP ACKs and teardown are condensed.'),
         outcome='The call ends after both of you hear speech. The call service handled the invitations and hangup. The peer path carried encrypted audio with visible RTP timing and sequence fields.',
-        sources=[_rfc(8825, 'WebRTC overview'), _rfc(8445, 'ICE checks and nomination'), _rfc(8489, 'STUN'),
+        sources=[('Cloudflare · STUN service and ports', 'https://developers.cloudflare.com/realtime/turn/'),
+                 _ipv4('stun.cloudflare.com'), _ris('162.159.207.0/24'), *_ACCESS,
+                 ('RIPEstat · Hetzner AS24940', 'https://stat.ripe.net/data/as-overview/data.json?resource=AS24940'),
+                 _rfc(8825, 'WebRTC overview'), _rfc(8445, 'ICE checks and nomination'), _rfc(8489, 'STUN'),
                  _rfc(5763, 'DTLS roles and fingerprints'), _rfc(5764, 'DTLS-SRTP'), _rfc(3711, 'SRTP and SRTCP'),
                  _rfc(7587, 'Opus over RTP'), _rfc(8827, 'WebRTC security architecture')],
         nodes=nodes, packets=packets)

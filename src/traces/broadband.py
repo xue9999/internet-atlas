@@ -1,4 +1,9 @@
-"""Access stories. The wire fields describe the segment arriving at each receiver."""
+"""Access stories. Tunnel spans show the entry frame, Internet spans the receiving link."""
+
+
+_TPNET = ('Orange · TPNET AS5617', 'https://hurt-orange.pl/operatorzy-krajowi/uslugi/dostep-do-internetu/internet-tpnet/')
+_NEOSTRADA = ('Orange · Neostrada IPv6 and DS-Lite, 2014 · pp. 7, 13, 15',
+              'https://www.data.proidea.org.pl/plnog/12edycja/day1/track4/04_ipv6_dslite_neostrada.pdf#page=7')
 
 
 def _rfc(number, title):
@@ -111,7 +116,7 @@ def _office():
     return dict(
         id='office-dhcp', title='Plug in an office PC', category='Access',
         intro='You connect a PC by Ethernet. It has no IPv4 address yet. How does it find and reach its first router?',
-        assumptions='Example campus with a wired staff port in VLAN 10. The link is up and the port is authorised. Kea runs on a separate server subnet with working neighbour entries. The relay preserves the server IP in client-facing replies.',
+        assumptions='The authorised staff port is in VLAN 10. The relay reaches Kea on another campus subnet and preserves the server IP in replies. Crossing this subnet boundary stays inside the office network. There is no AS handoff.',
         outcome='The PC holds 10.20.10.42/24 and the gateway answers. Internet access and the configured DNS service still need their own tests.',
         sources=[_rfc(2131, 'DHCPv4 leases'), _rfc(1542, 'Relay behaviour'), _rfc(5227, 'Address conflicts'),
                  _rfc(826, 'ARP'), _rfc(792, 'ICMP echo')],
@@ -247,12 +252,12 @@ def _fibre():
     return dict(
         id='fibre-prefix', title='Bring a fibre router online', category='Access',
         intro='You power up a fibre router. Before the PC can reach the provider over IPv6, the router needs a network of its own.',
-        assumptions='Example PPPoE line. Optical registration, subscriber authentication, IPv6CP and link-local address checks have completed. The optical span is one logical PPP link. Kea and the broadband gateway share a server LAN. DUID labels abbreviate device identifiers.',
+        assumptions='Orange documented /56 delegation in its 2014 Neostrada design. Here the broadband gateway relays to an example Kea server inside Orange AS5617. The test stops at that gateway, before any AS handoff. The PPPoE session and IPv6CP are up. The optical span is one logical PPP link. DUID labels abbreviate device identifiers.',
         outcome='The provider routes a /56 to the home. The PC used one address from a /64 inside it and received the answer without address translation.',
-        sources=[_rfc(9915, 'DHCPv6 and prefix delegation'), _rfc(7084, 'Home IPv6 routers'),
+        sources=[_TPNET, _NEOSTRADA, _rfc(9915, 'DHCPv6 and prefix delegation'), _rfc(7084, 'Home IPv6 routers'),
                  _rfc(2516, 'PPPoE'), _rfc(5072, 'IPv6 over PPP'), _rfc(4861, 'Neighbor Discovery'),
                  _rfc(4862, 'Address autoconfiguration'), _rfc(4443, 'ICMPv6 echo')],
-        nodes={'home': ('Fibre router', 'access_ont'), 'bng': ('Broadband gateway', 'o_bng'),
+        nodes={'home': ('Fibre router', 'access_ont'), 'bng': ('Orange gateway', 'o_bng'),
                'kea': ('Kea DHCPv6', 'o_dhcp'), 'pc': ('Home PC', 'access_home')},
         packets=packets)
 
@@ -305,25 +310,25 @@ def _game():
                  f'IPv6 · {b4} → {aftr} · hop limit 64 at entry · next header 4',
                  f'Inner IPv4 · {player} → {game} · TTL 63 · {private_ports}', body,
                  'Transit routers count down the outer hop limit. The AFTR strips IPv6 and looks up the inner flow using the tunnel source too. ' + mapping),
-            _hop('aftr', 'game', 'Ethernet · AFTR → game server · 0x0800',
-                 f'IPv4 · {public} → {game} · TTL 62 · protocol 17', 'UDP · 62001 → 31000',
-                 body, 'The server sees the translated address and port. ' + why)))
+            _hop('aftr', 'game', 'Last Ethernet link · OVHcloud router → game server · 0x0800',
+                 f'IPv4 · {public} → {game} · TTL 58 · protocol 17', 'UDP · 62001 → 31000',
+                 body, 'The packet leaves Orange AS5617 and reaches OVHcloud AS16276. The server sees the translated address and port. ' + why)))
 
     def inbound(phase, title, story, body, why):
         private_ports = 'UDP · 31000 → 53000'
         packets.append(_packet(phase, title, story,
-            _hop('game', 'aftr', 'Ethernet · game server → AFTR · 0x0800',
-                 f'IPv4 · {game} → {public} · TTL 64 · protocol 17', 'UDP · 31000 → 62001', body,
-                 'The AFTR checks the returning peer and active mapping. It restores the private destination and port, updates checksums and chooses this home’s tunnel.'),
+            _hop('game', 'aftr', 'Last Ethernet link · Orange router → AFTR · 0x0800',
+                 f'IPv4 · {game} → {public} · TTL 60 · protocol 17', 'UDP · 31000 → 62001', body,
+                 'The reply from OVHcloud reaches Orange AS5617. The AFTR checks the peer and mapping, restores the private destination and port, updates checksums and selects this home’s tunnel.'),
             _hop('aftr', 'b4', 'Ethernet at entry · AFTR → ISP next hop · 0x86dd',
                  f'IPv6 · {aftr} → {b4} · hop limit 64 at entry · next header 4',
-                 f'Inner IPv4 · {game} → {player} · TTL 63 · {private_ports}', body,
+                 f'Inner IPv4 · {game} → {player} · TTL 59 · {private_ports}', body,
                  'The B4 verifies the tunnel source, removes the IPv6 header and routes the restored IPv4 packet onto the LAN.'),
             _hop('b4', 'pc', 'Ethernet · home router → PC · 0x0800',
-                 f'IPv4 · {game} → {player} · TTL 62 · protocol 17', private_ports, body, why)))
+                 f'IPv4 · {game} → {player} · TTL 58 · protocol 17', private_ports, body, why)))
 
     outbound('Join a match', 'Send the join request',
-             'The game sends its first UDP datagram. Watch where the private source changes into a shared public address.',
+             'Your first UDP datagram crosses Orange’s IPv6 network inside a tunnel. Look for the translated IPv4 source on the way to the OVHcloud game server in Warsaw.',
              'Game · JOIN · request 41 · room 7', True,
              'It accepts request 41 and sends the room assignment back to port 62001.')
     inbound('Join a match', 'Receive a player slot',
@@ -341,13 +346,16 @@ def _game():
     return dict(
         id='ds-lite-game', title='Join an IPv4 game over IPv6', category='Access',
         intro='You click Join on an IPv4-only game. The router has just come online with IPv6 access. It finds the provider’s shared IPv4 gateway just before the game sends its first packet.',
-        assumptions='Example DS-Lite access. The PC has a lease and knows the gateway MAC. The lobby supplied the server IP. The router already knows its on-link resolver. One logical tunnel spans the ISP. The test game server sits on the AFTR’s IPv4 LAN. Game messages are invented and unencrypted.',
+        assumptions='This example uses Orange’s 2014 Neostrada DS-Lite design. DHCPv6, DNS and the AFTR stay within Orange AS5617. The game runs on an example OVHcloud server in Warsaw, AS16276. The inferred Internet leg shows the last link after four example routers each way. Transit networks can vary. The lobby supplied the server IP. Game messages are invented and unencrypted.',
         outcome='Your first move appeared in the server’s world update. Encapsulation carried IPv4 across the provider’s IPv6 network. The AFTR alone translated addresses and ports.',
-        sources=[_rfc(6333, 'Dual-Stack Lite'), _rfc(6334, 'AFTR discovery'), _rfc(2473, 'IPv6 tunnels'),
+        sources=[_TPNET, _NEOSTRADA,
+                 ('OVHcloud · AS16276', 'https://peering.ovh.net/'),
+                 ('OVHcloud · Game servers in Warsaw', 'https://www.ovhcloud.com/pl/bare-metal/regions-availability/'),
+                 _rfc(6333, 'Dual-Stack Lite'), _rfc(6334, 'AFTR discovery'), _rfc(2473, 'IPv6 tunnels'),
                  _rfc(4787, 'UDP translation'), _rfc(9915, 'DHCPv6')],
         nodes={'pc': ('Gaming PC', 'sub_v4host'), 'b4': ('Home B4 router', 'sub_b4'),
                'dhcp': ('DHCPv6 service', 'sub_pd'), 'dns': ('DNS resolver', 'web_rec'),
-               'aftr': ('AFTR gateway', 'o_v4'), 'game': ('Game server', 'sub_ipv4')},
+               'aftr': ('Orange AFTR', 'o_v4'), 'game': ('OVHcloud game', 'sub_ipv4')},
         packets=packets)
 
 

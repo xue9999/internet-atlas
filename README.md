@@ -8,6 +8,8 @@ Choose **Networks → Watch the handoff to Meta**. The orange arrow shows where 
 
 ![WhatsApp handoff from Arelion AS1299 to Meta AS32934, with the packet inspector open](output/verification/trace-handoff.png)
 
-Explore [regions](wiki/regions.md) and [operators](wiki/networks.md) or choose a [Packet Story](wiki/stories.md). Open **References** on a map item for supporting evidence.
+In [Packet Stories](wiki/stories.md), select **AS handoff** to jump to a crossing or search by ASN. Try **AS151847** and open packet 15 to see the [email example](output/verification/trace-mail.png).
+
+Explore [regions](wiki/regions.md) and [operators](wiki/networks.md). Open **References** on a map item for supporting evidence.
 
 To verify a checkout or extracted project with Python 3.12, run `python3 -I -B tools/verify.py --rebuild`. See [how to edit and release](wiki/build.md).

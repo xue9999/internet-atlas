@@ -54,8 +54,8 @@ function flowLayout(story, portrait) {
    return chain('pc sw gw kea', 4, 2);
   case 'send-email':
    return portrait
-    ? grid('pc send .', 'dns mta mx', '. imap store', '. reader .')
-    : grid('pc send mta dns', 'reader imap store mx');
+    ? grid('pc send dns', '. mta .', 'shield mx store', 'reader imap .')
+    : grid('pc send mta dns', '. shield mx store', 'reader . imap .');
   case 'udp-traceroute':
    return across('. . waw . .', 'edge lodz . krk ktw', '. . poz . .');
   case '5g-registration':
@@ -69,7 +69,7 @@ function flowLayout(story, portrait) {
   case 'lg-hls':
    return chain('tv home bng metro edge cdn', 3, 2);
   case 'quic-cache':
-   return across('quic . h3', '. edge .');
+   return across('quic . . .', '. peer border edge', 'h3 . . .');
   case 'fibre-prefix':
    return chain('pc home bng kea', 4, 2);
   case 'private-upload':

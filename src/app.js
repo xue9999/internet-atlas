@@ -500,9 +500,9 @@ function find(q=''){
  inside.innerHTML=count(matches.length+' elements  ·  '+ed.length,'matching links')+(!k&&!g?'<div class="actions"><button data-act="networks">Networks</button><button data-go="mob_vogla">Station 14313</button><button data-go="fiber_wdh">Łazy</button><button data-go="ix_rs1">TPIX RS1</button></div>':'')+matches.map(n=>jumpTo(n,k&&n.members?.find(m=>match(fields(m)))?.id)).join('')+(ed.length?'<h3>Connections</h3>'+ed.map(parts).join(''):'')+(!ed.length&&!matches.length?'<p>Try a shorter name or another region.</p>':'')
  })
 }
-function stories(){
- openView('stories','Follow a packet　/　'+D.stories.length+' stories','Packet Stories',field('Try WhatsApp, VPN, DNS, fibre…',opts('All regions')));
- restrict('stories','',(match,g)=>{inside.innerHTML=packetPlayer.shelf(match,g)})
+function stories(query=''){
+ openView('stories','Follow a packet　/　'+D.stories.length+' stories','Packet Stories',field('Try WhatsApp, AS5617, VPN, DNS…',opts('All regions')));
+ restrict('stories',query,(match,g,k)=>{inside.innerHTML=packetPlayer.shelf(match,g,k)})
 }
 function help(){
  openView('help','Internet Atlas','Reading the map');
@@ -570,6 +570,7 @@ document.addEventListener('click',e=>{
   if(d.act===sectionActive||(d.act==='regions'&&sectionActive==='jump')){closeView();return}
  }
  if(target.closest('#inside')&&(d.go||d.edge!==undefined||['jump','networks','stories','terms','legend','help','find'].includes(d.act)))rememberView();
+ if(d.asFilter){stories('AS'+d.asFilter);return}
  if(d.act){actions[d.act]?.();return}
  if(d.region){normal(d.region);return}
  if(d.go){showNode(d.go,true,d.member);return}

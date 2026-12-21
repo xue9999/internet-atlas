@@ -20,16 +20,44 @@ const packetPlayer=(()=>{
   if(/^Laptop |^Office PC$|^Your browser$/i.test(label))return stencil('client');
   return stencil(n?.stencil||(/phone|android|handset/i.test(label)?'mobile':/client|laptop|TV|screen/i.test(label)?'client':/router|gateway/i.test(label)?'router':'server'))
  }
- function shelf(match,region){
+ // Scenario networks may be example ASNs or services without a dedicated map region.
+ const domains=new Map([...D.systems,...stories.flatMap(s=>s.routing.extra)].map(net=>[net.asn,net]));
+ const domainName=asn=>domains.get(asn).name+' AS'+asn;
+ function packetNetworks(p,s=story){
+  const route=[p.hops[0][0],...p.hops.map(h=>h[1])];
+  return networkSteps(route,k=>s.asns?.[k],k=>s.fabric?.includes(k))
+ }
+ // Locate an arrival within its own packet. Two consecutive sessions never join.
+ function firstHandoff(s,enter){
+  let offset=0;
+  for(const p of s.packets){
+   const steps=packetNetworks(p,s);
+   const step=steps.find(t=>t.from&&(!enter||t.asn===enter));
+   if(step)return {index:offset+step.i-1,steps};
+   offset+=p.hops.length
+  }
+ }
+ function routingSummary(s,i){
+  const jump=firstHandoff(s);
+  if(!jump)return '<span class="ptScope">'+esc(s.routing.note)+'</span>';
+  const names=jump.steps.map(t=>domains.get(t.asn).name).join(' → ');
+  const action=s.routing.kind==='lab'?'Lab handoff':'AS handoff';
+  return '<button class="ptShortcut" data-first-handoff="'+i+'" aria-label="First handoff in '+esc(s.title)+'">'+
+   ico('route')+'<b>'+action+'</b><span>'+esc(names)+'</span></button>'
+ }
+ function shelf(match,region,query){
+  // Exact ASN searches select actual participants, even when the narrative
+  // mentions a second provider only to explain why it isn't on this path.
+  const asn=/^as\s*(\d+)$/i.exec(query);
   const rows=stories.map((s,i)=>[s,i]).filter(([s])=>
    (!region||Object.values(s.nodes).some(([,id])=>N[id]?.g===region))&&
-   match([s.title,s.category,s.intro,s.assumptions,...Object.values(s.asns||{}).map(networkName),...Object.values(s.nodes).flat(),...s.sources.map(r=>r[0]),...s.packets.flatMap(p=>[p.phase,p.name,p.story])].join(' ')));
+   (asn?Object.values(s.asns||{}).includes(Number(asn[1])):match([s.title,s.category,s.intro,s.assumptions,s.routing.note,...Object.values(s.asns||{}).map(domainName),...Object.values(s.nodes).flat(),...s.sources.map(r=>r[0]),...s.packets.flatMap(p=>[p.phase,p.name,p.story])].join(' '))));
   const summary=rows.length===stories.length?'':rows.length+' of '+stories.length+' stories';
   const info='<div class="ptMatch" role="status">'+esc(summary)+'</div>';
   if(!rows.length)return '<p class="intro" role="status">No packet stories match these filters.</p><button class="primary" data-act="resetStories">Show all stories</button>';
   return info+'<div class="ptShelf">'+rows.map(([s,i])=>{
    const k=s.packets[0].hops[0][0];
-   return '<button class="ptTile" data-story="'+i+'"><span class="ptGlyph">'+actorIcon(s,k)+'</span><span class="ptTileBody"><small>'+esc(s.category)+' · '+s.packets.length+' packets</small><strong>'+esc(s.title)+'</strong><span>'+esc(s.intro)+'</span></span>'+ico('next')+'</button>'
+   return '<div class="ptCard"><button class="ptTile" data-story="'+i+'"><span class="ptGlyph">'+actorIcon(s,k)+'</span><span class="ptTileBody"><small>'+esc(s.category)+' · '+s.packets.length+' packets</small><strong>'+esc(s.title)+'</strong><span>'+esc(s.intro)+'</span></span>'+ico('next')+'</button>'+routingSummary(s,i)+'</div>'
   }).join('')+'</div>'
  }
  let story,events,index=0,first=[],list=[],clock=0,playing=false,done=false,frameId=0,time=0,speed=1;
@@ -38,34 +66,37 @@ const packetPlayer=(()=>{
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const layers=['Link','Network','Transport / tunnel','Payload','Trailer / integrity'];
  const short=n=>String(n).padStart(2,'0');
- // AS membership is scenario-specific. Only show networks along this
- // packet, in its actual direction. Access devices can precede the first AS.
- function packetNetworks(p){
-  const route=[p.hops[0][0],...p.hops.map(h=>h[1])];
-  return networkSteps(route,k=>story.asns?.[k],k=>story.fabric?.includes(k))
- }
  function networkBar({p,h}){
-  const bar=q('.ptNetworks');
-  if(!story.asns)return;
+  const bar=q('.ptNetworks'),{kind,note}=story.routing;
   const steps=packetNetworks(p),[a,b]=p.hops[h];
-  const inNetwork=story.asns[a]||story.asns[b]||story.fabric?.includes(b);
+  const inNetwork=story.asns?.[a]||story.asns?.[b]||story.fabric?.includes(b);
   const current=inNetwork?steps.findLastIndex(t=>t.i<=h+1):-1;
-  const crossing=steps[current]?.from&&steps[current].i===h+1;
-  const active=current>=0&&steps[current];
-  bar.classList.toggle('crossing',Boolean(crossing));
-  bar.setAttribute('aria-label',crossing?'Illustrative handoff from '+networkName(active.from)+' to '+networkName(active.asn):'Illustrative network path');
-  const label=crossing?'AS handoff':'AS path';
+  const active=steps[current],crossing=active?.from&&active.i===h+1;
+  const lab=kind==='lab',short=kind==='condensed';
+  const label=lab?'Lab':short?'Inferred':'Example';
+  const text=lab?'Lab AS handoff':short?'Inferred AS handoff · condensed':'Inferred AS handoff';
+  const privateLink=story.id==='private-upload'&&[a,b].sort().join('/')==='partner/vlan';
+  bar.dataset.count=steps.length;
+  bar.classList.toggle('crossing',Boolean(crossing||privateLink));
+  bar.setAttribute('aria-label',crossing?text+' from '+domainName(active.from)+' to '+domainName(active.asn):note);
+  if(!steps.length){
+   const local=kind==='local'||kind==='private';
+   const scope=privateLink?(a==='partner'?'Orange → Google Cloud':'Google Cloud → Orange'):note;
+   const title=privateLink?'Private handoff':kind==='private'?'Private network':kind==='local'?'Local network':'Access link';
+   bar.innerHTML='<span class="ptNetworkTitle">'+title+'</span><span class="ptAccess">'+esc(local?scope:'No AS boundary on this link')+'</span>';
+   return ''
+  }
   const focus=bar.contains(document.activeElement)?document.activeElement.dataset.network:null;
-  bar.innerHTML='<span class="ptNetworkTitle">'+label+'<small>Example</small></span>'+
-   (steps.length?steps.map(({asn,i,from},j)=>{
-    const net=systems.get(asn),arrival=Math.max(0,i-1),here=current===j;
+  bar.innerHTML='<span class="ptNetworkTitle">'+(crossing?'AS handoff':'AS path')+'<small>'+label+'</small></span>'+
+   steps.map(({asn,i,from},j)=>{
+    const net=domains.get(asn),arrival=Math.max(0,i-1),here=current===j;
     const arrow=from?'<span class="ptTransfer'+(crossing&&here?' ptHandoff':'')+'" aria-hidden="true">→</span>':'';
-    return arrow+'<button data-network="'+asn+'" data-hop="'+arrival+'" aria-pressed="'+here+'" style="--network:'+net.ink+'" title="Hop '+(arrival+1)+' · '+esc(networkName(asn))+'">'+
+    return arrow+'<button data-network="'+asn+'" data-hop="'+arrival+'" aria-pressed="'+here+'" style="--network:'+net.ink+'" title="Hop '+(arrival+1)+' · '+esc(domainName(asn))+'">'+
       '<strong>'+esc(net.name)+'</strong><span>AS'+asn+'</span></button>'
-   }).join(''):'<span class="ptAccess">Access link · no public AS shown</span>');
-  if(steps.length===1&&story.id==='lg-hls')bar.insertAdjacentHTML('beforeend','<span class="ptAccess">On-net cache · no external handoff</span>');
+   }).join('');
+  if(steps.length===1&&kind==='single')bar.insertAdjacentHTML('beforeend','<span class="ptAccess">'+esc(note)+'</span>');
   if(focus)bar.querySelector('[data-network="'+focus+'"]')?.focus({preventScroll:true});
-  return Boolean(crossing)
+  return crossing?text:''
  }
  function open(i,enter){
   pause();route?.dispose();story=stories[i];first=[];events=[];let phase='';
@@ -74,7 +105,9 @@ const packetPlayer=(()=>{
    const start=phase!==p.phase?'<h3>'+esc(p.phase)+'</h3>':'';
    phase=p.phase;
    p.hops.forEach((hop,h)=>events.push({p,j,h,hop,wire:p.links[h],index:events.length}));
-   return start+'<button data-packet="'+j+'"><span>'+short(j+1)+'</span><b>'+esc(p.name)+'</b></button>'
+   const path=packetNetworks(p);
+   const preview=path.some(t=>t.from)?'<small>'+esc(path.map(t=>domains.get(t.asn).name).join(' → '))+'</small>':'';
+   return start+'<button data-packet="'+j+'"><span>'+short(j+1)+'</span><b>'+esc(p.name)+preview+'</b></button>'
   }).join('');
   dialog.innerHTML='<div class="ptShell">'+
   '<div class="ptBar"><button data-pt="menu" aria-label="All stories">'+ico('arrowLeft')+'<span>All stories</span></button><h2 id="storyTitle">'+esc(story.title)+'</h2><button data-pt="about" aria-label="About this story">'+ico('info')+'<span>About this story</span></button>'+button('close','close','Return to map')+'</div>'+
@@ -83,7 +116,7 @@ const packetPlayer=(()=>{
   '<button data-pt="packets" aria-controls="ptPackets" aria-expanded="false">'+ico('list')+'<span></span>'+ico('down')+'</button>'+
   '<div class="ptModes"><button data-pt="map" title="All routes on the Atlas">Atlas</button><button data-pt="flow" title="All routes in a simplified diagram">Flow</button></div>'+
   button('wide','full','Expand route')+'</div>'+
-  '<nav class="ptNetworks"'+(story.asns?'':' hidden')+'></nav>'+
+  '<nav class="ptNetworks"></nav>'+
   '<div class="ptDrawing"><div class="ptTerrain" aria-hidden="true"></div><svg class="ptVector" role="group"></svg></div>'+
   '<div class="ptFoot"><div class="ptLegend"><span class="ptNow">Current hop</span><span class="ptPassed">Passed</span><span class="ptAhead">Ahead</span><span class="ptOther">Other packets</span><span class="ptDashed">Illustrative</span></div>'+
   '<div class="ptZoom">'+button('smaller','minus','Zoom out')+button('fit','fit','Fit entire route (0)')+button('bigger','plus','Zoom in')+'</div></div></div>'+
@@ -96,15 +129,15 @@ const packetPlayer=(()=>{
   '<div class="ptControls">'+button('replay','replay','Replay from the beginning')+button('prev','back','Previous hop')+button('toggle','play','Play','class="primary"')+button('next','next','Next hop')+
   '<span class="ptPosition"></span><select aria-label="Playback speed">'+[.5,1,1.5,2,4].map(v=>'<option '+(v===speed?'selected':'')+' value="'+v+'">'+v+'×</option>').join('')+'</select>'+
   '<span class="ptHelp">Space to play or pause · ← → to step</span></div></div>'+
-  '<section class="ptAbout" hidden><div class="row"><h2>About this story</h2>'+button('dismiss','close','Back to packet')+'</div><p>'+esc(story.intro)+'</p><h3>Starting conditions</h3><p>'+esc(story.assumptions)+'</p><h3>How to read the route</h3><p>These are teaching examples with selected packets and expanded hops. Playback time is for reading. Atlas keeps the whole exchange in view. Flow arranges the same devices in a simplified diagram. Orange marks the active hop. Teal shows where this packet has been and blue shows where it will go. Grey links belong to other packets. Dashed lines mark illustrative spans and inferred AS handoffs. Select a network name to jump to its first hop in this packet. A service can use several networks. An exchange that only switches Ethernet frames adds no AS hop. Select a symbol or line to visit its step. Use 0 to fit the route. A connection’s badge covers its role on the map. A control arrow may point to a dependency. The moving packet follows the direction of this particular request or reply. Addresses, session values and routing choices are illustrative.</p><h3>Protocol and product references</h3>'+
+  '<section class="ptAbout" hidden><div class="row"><h2>About this story</h2>'+button('dismiss','close','Back to packet')+'</div><p>'+esc(story.intro)+'</p><h3>Starting conditions</h3><p>'+esc(story.assumptions)+'</p><h3>Network scope</h3><p>'+esc(story.routing.note)+'. '+(story.routing.kind==='condensed'?'Arrows show the named networks for this packet. Other carriers may lie between them. The example does not establish direct peering. ':story.routing.kind==='lab'?'ASNs identify routers in an isolated test topology. ':'')+'Select a network to jump to its arrival. Ethernet switches add no AS hop.</p><h3>Reading the route</h3><p>Orange marks the active hop, teal the completed path and blue the remaining path. Grey links belong to other packets. Dashed spans are illustrative. Timing and header values are examples. Press 0 to fit the route.</p><h3>Route and protocol references</h3>'+
   story.sources.map(([label,url])=>'<a class="link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>').join('')+
-  '<h3>Atlas roles in this story</h3>'+Object.entries(story.nodes).map(([k,[name,id]])=>'<div class="ptRole"><b>'+esc(name)+'</b>'+(id?badge(N[id].e)+'<span>'+esc(N[id].t+' · '+G[N[id].g].title)+'</span>':'<span>Example endpoint</span>')+'</div>').join('')+'</section></div>';
+  '<h3>Atlas roles in this story</h3>'+Object.entries(story.nodes).map(([k,[name,id]])=>'<div class="ptRole"><b>'+esc(name)+(story.asns?.[k]?' · '+esc(domainName(story.asns[k])):'')+'</b>'+(id?badge(N[id].e)+'<span>'+esc(N[id].t+' · '+G[N[id].g].title)+'</span>':'<span>Example endpoint</span>')+'</div>').join('')+'</section></div>';
   list=Array.from(dialog.querySelectorAll('[data-packet]'));
   atlas=true;dialog.classList.remove('ptWide');
   if(!dialog.open)dialog.showModal();
   route=routeMap(story,events);
-  const start=enter&&packetNetworks(story.packets[0]).find(step=>step.asn===enter);
-  seek(start?Math.max(0,start.i-1):0);q('[data-pt="toggle"]').focus({preventScroll:true})
+  const start=enter&&firstHandoff(story,enter==='first'?null:enter);
+  seek(start?.index??0);q('[data-pt="toggle"]').focus({preventScroll:true})
  }
  function drawing(ev){
   const {hop:[a,b],wire,h,p,j}=ev,edge=E[wire];
@@ -114,7 +147,7 @@ const packetPlayer=(()=>{
   q('[data-pt="map"]').setAttribute('aria-pressed',String(atlas));
   q('[data-pt="packets"] span').textContent='Packet '+(j+1)+' / '+story.packets.length+' · '+p.name;
   const handoff=networkBar(ev);
-  q('.ptCaption').innerHTML=handoff?'Inferred AS handoff':edge?esc(edge.t)+' '+badge(edge.e):'Illustrative span';
+  q('.ptCaption').innerHTML=handoff?esc(handoff):edge?esc(edge.t)+' '+badge(edge.e):'Illustrative span';
   q('.ptCaption').classList.toggle('ptBoundary',!!handoff);
   const strip=q('.ptHops');
   strip.innerHTML=p.hops.length<2?'':'<span>'+esc(role(story,p.hops[0][0]))+'</span>'+p.hops.map(([x,y],i)=>
@@ -238,6 +271,7 @@ const packetPlayer=(()=>{
  document.addEventListener('click',e=>{
   const target=e.target.closest('button');
   if(!target||!inside.contains(target))return;
+  if(target.dataset.firstHandoff!=null)open(+target.dataset.firstHandoff,'first');
   if(target.dataset.story!=null)open(+target.dataset.story,+target.dataset.enter);
  });
  dialog.addEventListener('keydown',e=>{

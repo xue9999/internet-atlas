@@ -2,12 +2,34 @@
   "player": {
     "count": 20,
     "geometry": {
-      "mapped": 763,
-      "examples": 166,
-      "reversed": 357,
-      "updates": 1233,
-      "roles": 175,
-      "spans": 169
+      "mapped": 750,
+      "examples": 240,
+      "reversed": 355,
+      "updates": 1355,
+      "roles": 178,
+      "spans": 176,
+      "handoffs": {
+        "whatsapp-5g": 20,
+        "office-vpn": 0,
+        "lte-smart-plug": 14,
+        "lg-iptv": 0,
+        "fibre-https": 36,
+        "office-dhcp": 0,
+        "send-email": 46,
+        "udp-traceroute": 0,
+        "5g-registration": 0,
+        "branch-mpls": 0,
+        "wifi-printer": 0,
+        "lg-hls": 0,
+        "quic-cache": 26,
+        "fibre-prefix": 0,
+        "private-upload": 0,
+        "peering-failover": 23,
+        "dns-referrals": 6,
+        "ds-lite-game": 4,
+        "webrtc-audio": 25,
+        "ipv6-path-mtu": 14
+      }
     },
     "playback": [
       [
@@ -33,7 +55,7 @@
       [
         "fibre-https",
         27,
-        85
+        107
       ],
       [
         "office-dhcp",
@@ -43,7 +65,7 @@
       [
         "send-email",
         50,
-        50
+        63
       ],
       [
         "udp-traceroute",
@@ -73,7 +95,7 @@
       [
         "quic-cache",
         13,
-        13
+        39
       ],
       [
         "fibre-prefix",
@@ -116,7 +138,7 @@
         "w": 1440,
         "h": 910,
         "frames": 40,
-        "steps": 929
+        "steps": 990
       },
       {
         "w": 1280,

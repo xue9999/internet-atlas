@@ -99,7 +99,11 @@ class Graph(unittest.TestCase):
         for story in STORIES.values():
             labels=story.get('asns',{})
             self.assertTrue(labels.keys()<=story['nodes'].keys(),story['id'])
-            self.assertTrue(set(labels.values())<=catalog.keys(),story['id'])
+            extra={r['asn']:r['name'] for r in story['routing']['extra']}
+            self.assertEqual(extra.keys(),set(labels.values()) - catalog.keys(),story['id'])
+            self.assertTrue(story['routing']['note'])
+            for asn in labels.values():
+                self.assertEqual(64496 <= asn <= 65534, story['routing']['kind']=='lab',story['id'])
             self.assertTrue(labels.keys().isdisjoint(story.get('fabric',[])),story['id'])
         chat=STORIES['whatsapp-5g']
         self.assertEqual(chat['asns']['service'],32934)
@@ -112,6 +116,55 @@ class Graph(unittest.TestCase):
         # TPIX switches frames, and the on-net Netflix cache is inside the ISP.
         self.assertEqual(set(STORIES['fibre-https']['fabric']),{'lan','port'})
         self.assertEqual(STORIES['lg-hls']['asns']['cdn'],5617)
+
+    def test_network_scope_and_direction(self):
+        def paths(key):
+            story=STORIES[key]
+            owner=story.get('asns',{})
+            for p in story['packets']:
+                route=[p['hops'][0][0]]+[hop[1] for hop in p['hops']]
+                # Unassigned endpoints do not bridge unknown transit.
+                asns=[owner.get(k) for k in route if k not in story.get('fabric',[])]
+                yield tuple(n for n,_ in groupby(asns) if n)
+
+        expected={
+            'whatsapp-5g': {(5617,1299,32934)},
+            'fibre-https': {(5617,29535,13335),(13335,24940)},
+            'quic-cache': {(5617,29535,13335)},
+            'ds-lite-game': {(5617,16276)},
+            'lte-smart-plug': {(5617,16509),(13110,16509)},
+            'dns-referrals': {(5617,25152),(5617,211655),(5617,8308)},
+            'webrtc-audio': {(5617,13335),(13110,13335),(5617,24940),(13110,24940),(5617,13110)},
+            'peering-failover': {(65010,65020,65040),(65010,65020,65030,65040),(65010,65020)},
+            'ipv6-path-mtu': {(64499,64500,64502)},
+        }
+        for key,pairs in expected.items():
+            directions={p for p in paths(key) if len(p)>1}
+            self.assertEqual(directions,pairs|{p[::-1] for p in pairs},key)
+        self.assertEqual({p for p in paths('send-email') if len(p)>1},{
+            (5617,15169),(15169,5617),(15169,13335,151847),(151847,15169),
+            (13110,13335,151847),(151847,13110)})
+        for key in ('office-dhcp','wifi-printer','5g-registration','lg-iptv','private-upload'):
+            self.assertFalse(any(paths(key)),key)
+        for key in ('fibre-prefix','office-vpn','branch-mpls','lg-hls','udp-traceroute'):
+            self.assertEqual({p for p in paths(key) if p},{(5617,)},key)
+        self.assertEqual(set(STORIES),set(expected)|{'send-email','office-dhcp','wifi-printer',
+            '5g-registration','lg-iptv','private-upload','fibre-prefix','office-vpn','branch-mpls',
+            'lg-hls','udp-traceroute'})
+
+    def test_mail_transit_and_media(self):
+        for p in STORIES['send-email']['packets']:
+            hops=p['hops']
+            origin,destination=hops[0][0],hops[-1][1]
+            ingress=(origin,destination) in {('mta','mx'),('reader','imap')}
+            self.assertEqual(any(h[1]=='shield' for h in hops),ingress)
+            if ingress:
+                self.assertEqual(hops[1][0],'shield')
+                self.assertEqual(hops[0][4:6],hops[1][4:6])
+        for p in STORIES['webrtc-audio']['packets']:
+            roles=[p['hops'][0][0]]+[h[1] for h in p['hops']]
+            if {roles[0],roles[-1]}=={'a','b'}:
+                self.assertEqual(set(roles),{'a','b','gw'})
 
     def test_functional_regions_and_models(self):
         names={s['key']:s['title'] for s in D['sections']}
@@ -171,7 +224,7 @@ class Graph(unittest.TestCase):
         self.assertTrue({'access_ont','o_peer','o_mix','ix_lan','ix_cf','hosting_nginx'}<=fibre)
         self.assertFalse({'ix_rs1','ix_rs2'}&fibre)
         self.assertIn('o_dhcp',paths['fibre-prefix'])
-        self.assertTrue({'web_root','web_auth'} <= paths['dns-referrals'])
+        self.assertEqual({'dns_stub','dns_orange','dns_kroot','dns_pl','dns_kirdan'}, paths['dns-referrals'])
         self.assertTrue({'records_edge','hosting_oca'} <= paths['lg-hls'])
         self.assertNotIn('o_local',paths['lg-hls'])
         self.assertTrue(any((v['a'],v['b'],v['k'])==('mob_homeupf','mob_homedn','data') for v in E))

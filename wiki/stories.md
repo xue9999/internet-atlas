@@ -1,40 +1,37 @@
 # Packet Stories
 
-[Index](index.md) · [Playback controls](map.md) · [WhatsApp handoff](whatsapp.md)
+[Index](index.md) · [Controls](map.md) · [WhatsApp evidence](whatsapp.md)
 
-**About this story** gives assumptions and references. Routes and timings are illustrative. Find each [story ID](../output/verification/exports/Atlas-data.json) in `stories[].id`.
+Select **AS handoff** or **Lab handoff** to jump to the first crossing. The packet menu shows direction. **About this story** gives assumptions and sources. [Export](../output/verification/exports/Atlas-data.json) · `stories[].id`
 
-## Getting online and finding a destination
+## Public AS handoffs
 
-- `office-dhcp` · Ethernet, DHCPv4 relay and gateway ARP · [`_office()`](../src/traces/broadband.py)
-- `5g-registration` · Reconnect after airplane mode with 5G-AKA · [`_attach()`](../src/traces/mobile.py)
+- `whatsapp-5g` · Encrypted chat via Orange → Arelion → Meta · [`_whatsapp()`](../src/traces/mobile.py)
+- `fibre-https` · Orange → MIX2 → Cloudflare, separate Hetzner origin fetch · [`_page()`](../src/traces/browsing.py)
+- `quic-cache` · HTTP/3 via MIX2, Cloudflare cache hit · [`_quic()`](../src/traces/browsing.py)
+- `send-email` · Gmail → Cloudflare → Fastmail MX, separate IMAP session · [`_mail()`](../src/traces/services.py)
+- `dns-referrals` · Orange queries K-root, .pl and nask.pl separately, then uses its cache · [`_dns()`](../src/traces/browsing.py)
+- `lte-smart-plug` · Orange LTE and INEA fibre each connect to AWS IoT Core · [`_remote()`](../src/traces/iot.py)
+- `ds-lite-game` · Orange DS-Lite translation before the OVHcloud game server · [`_game()`](../src/traces/broadband.py)
+- `webrtc-audio` · Cloudflare STUN, Hetzner signalling, direct Orange ↔ INEA audio · [`_audio()`](../src/traces/services.py)
+
+## Lab AS handoffs
+
+- `peering-failover` · Private AS65030 carries the TCP retry after peering fails · [`_failover()`](../src/traces/operations.py)
+- `ipv6-path-mtu` · AS64499 → AS64500 → AS64502, ICMPv6 error returns · [`_mtu()`](../src/traces/operations.py)
+
+## One provider
+
+- `lg-hls` · Netflix Open Connect cache inside Orange · [`_hls()`](../src/traces/television.py)
 - `fibre-prefix` · DHCPv6 prefix delegation and LAN SLAAC · [`_fibre()`](../src/traces/broadband.py)
-- `dns-referrals` · AAAA referrals then a resolver cache hit · [`_dns()`](../src/traces/browsing.py)
-- `ds-lite-game` · IPv4 over IPv6 and translation at the AFTR · [`_game()`](../src/traces/broadband.py)
+- `office-vpn` · IKEv2 tunnel via one provider edge · [`_office_vpn()`](../src/traces/vpn.py)
+- `branch-mpls` · Asymmetric paths across one MPLS core · [`_branch_vpn()`](../src/traces/vpn.py)
+- `udp-traceroute` · Different return routers within Orange · [`_traceroute()`](../src/traces/operations.py)
 
-## Messages, calls and devices
+## Private and local exchanges
 
-- `whatsapp-5g` · Encrypted chat from iPhone via Meta to desktop · [`_whatsapp()`](../src/traces/mobile.py)
-- `send-email` · Gmail to Fastmail via SMTP, retrieval by IMAP · [`_mail()`](../src/traces/services.py)
-- `webrtc-audio` · STUN, ICE and direct SRTP audio · [`_audio()`](../src/traces/services.py)
-- `lte-smart-plug` · LTE to Wi-Fi via an MQTT broker · [`_remote()`](../src/traces/iot.py)
-- `wifi-printer` · Discover with mDNS, cancel via IPP over HTTPS · [`_printer()`](../src/traces/iot.py)
-
-## Web and TV
-
-- `fibre-https` · HTTP/2 cache miss and separate origin fetch · [`_page()`](../src/traces/browsing.py)
-- `quic-cache` · HTTP/3 over QUIC, Cloudflare hit · [`_quic()`](../src/traces/browsing.py)
-- `lg-iptv` · IGMPv3 multicast to a set-top box · [`_managed()`](../src/traces/television.py)
-- `lg-hls` · LG TV app streams cached Netflix segments · [`_hls()`](../src/traces/television.py)
-
-## Private networks and storage
-
-- `office-vpn` · IKEv2 and IPsec to a private NTP server · [`_office_vpn()`](../src/traces/vpn.py)
-- `branch-mpls` · CoAP over MPLS with asymmetric routing · [`_branch_vpn()`](../src/traces/vpn.py)
-- `private-upload` · WAN upload via proxy and pod to NFSv3 · [`_upload()`](../src/traces/services.py)
-
-## Route diagnosis and recovery
-
-- `udp-traceroute` · Katowice trace with unknown return path · [`_traceroute()`](../src/traces/operations.py)
-- `peering-failover` · BGP rerouting and TCP retransmission · [`_failover()`](../src/traces/operations.py)
-- `ipv6-path-mtu` · ICMPv6 Packet Too Big unblocks HTTP PUT · [`_mtu()`](../src/traces/operations.py)
+- `private-upload` · Orange → Google Cloud over a private VLAN, then NFSv3 · [`_upload()`](../src/traces/services.py)
+- `5g-registration` · 5G-AKA and a private test server · [`_attach()`](../src/traces/mobile.py)
+- `lg-iptv` · IGMPv3 and managed multicast · [`_managed()`](../src/traces/television.py)
+- `office-dhcp` · Campus DHCP relay and ARP · [`_office()`](../src/traces/broadband.py)
+- `wifi-printer` · LAN discovery with mDNS and cancellation over IPPS · [`_printer()`](../src/traces/iot.py)

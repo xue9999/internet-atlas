@@ -143,12 +143,12 @@ def _managed():
     return dict(
         id='lg-iptv',title='Watch live IPTV on an LG TV',category='Video',
         intro='You tune to a live channel on an LG Smart TV connected by HDMI to a fibre provider’s set-top box. How does one stream serve many homes?',
-        assumptions='Example managed service. The box has an IPv4 lease, a gateway MAC and a secure guide session. Its TV port bridges VLAN 420. The router already sees the clear feed on another interface. This box is the sole listener on its TV subnet. Repeat reports, routine queries, RTCP and repeated media packets are condensed.',
+        assumptions='The provider keeps the guide and multicast group 239.42.0.7 inside its managed TV service. No public AS handoff occurs. The box has an IPv4 lease, a gateway MAC and a secure guide session. Its TV port bridges the example VLAN 420. The router already receives the clear feed. This box is the sole listener on its subnet. Repeat reports, routine queries, RTCP and repeated media packets are condensed.',
         outcome='The box received the multicast stream and supplied the picture over HDMI. Leaving the group freed capacity on this branch without stopping the headend.',
         sources=[
             ('LG · Connect a set-top box over HDMI','https://www.lg.com/uk/support/product-support/troubleshoot/help-library/cs-CT00008333-20153096002102/'),
             ('ITU-T · XGS-PON and multicast','https://www.itu.int/epublications/publication/itu-t-g-9807-1-2023-amd-1-2025-05'),
-            _rfc(9776,'IGMPv3 membership and queries'), _rfc(4541,'IGMP snooping'),
+            _rfc(2365,'Administrative multicast boundaries'), _rfc(9776,'IGMPv3 membership and queries'), _rfc(4541,'IGMP snooping'),
             _rfc(1112,'IPv4 multicast on Ethernet'), _rfc(2250,'MPEG transport packets in RTP'),
             _rfc(3551,'RTP payload type 33'), _rfc(8446,'TLS 1.3')],
         nodes=nodes,packets=packets)
@@ -309,11 +309,13 @@ def _hls():
     return dict(
         id='lg-hls',title='Stream a clip in an LG TV app',category='Video',
         intro='You press Play in a webOS app. The LG Smart TV requests a short video in two pieces, choosing a sharper picture for the second half.',
-        assumptions='Illustrative HLS service and on-net cache. The webOS TV 24 example has wired IPv6, neighbour entries and a playlist URL. The active PPPoE session represents the underlying fibre access. TCP numbers are relative. Repeated segments and ACKs are condensed. This example uses HTTPS with no separate content encryption.',
+        assumptions='The HLS exchange is illustrative. Netflix Open Connect provides the cache model. The appliance already holds both video segments. Cache fill and fallback to another site are separate exchanges. The webOS TV 24 example has wired IPv6, neighbour entries and a playlist URL. Fibre access uses PPPoE. TCP numbers are relative. Repeated segments and ACKs are condensed. HTTPS protects the example clip without separate content encryption.',
         outcome='The app played the entire clip and switched quality after four seconds. The cache sent encrypted unicast responses to this TV, while the player decided what to request next.',
         sources=[
             ('LG · webOS TV streaming support','https://webostv.developer.lge.com/develop/specifications/streaming-protocol-drm'),
             ('LG · TLS support and trust anchors','https://webostv.developer.lge.com/develop/specifications/tls'),
+            ('Orange Polska · registered networks','https://cert.orange.pl/czym-jest-cert/'),
+            ('Netflix · peering with AS2906','https://openconnect.netflix.com/en/peering/'),
             _rfc(8216,'HLS playlists and variant switching'),_rfc(9112,'Persistent HTTP/1.1'),
             _rfc(8446,'TLS 1.3'),_rfc(9293,'TCP sequence numbers and acknowledgements'),
             _rfc(2516,'PPP over Ethernet'),_rfc(5072,'IPv6 over PPP')],

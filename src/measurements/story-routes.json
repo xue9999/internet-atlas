@@ -1,0 +1,138 @@
+{
+  "https://dns.google/resolve?name=g.whatsapp.net&type=AAAA": {
+    "answers": [
+      "2a03:2880:f32e:123:face:b00c:0:7260"
+    ],
+    "retrieved": "2026-12-21T10:10:54.505271+00:00",
+    "sha256": "6d1fc97f00610643103f64275bfb3fceb92014261658e1f1f244f61a14b5901d"
+  },
+  "https://dns.google/resolve?name=imap.fastmail.com&type=A": {
+    "answers": [
+      "103.168.172.58",
+      "103.168.172.43"
+    ],
+    "retrieved": "2026-12-21T10:10:55.820360+00:00",
+    "sha256": "416043a6fef3673f9cadee4b17aec51c53b1a8141e804e1f091a087549c03bca"
+  },
+  "https://dns.google/resolve?name=in1-smtp.messagingengine.com&type=A": {
+    "answers": [
+      "103.168.172.220",
+      "103.168.172.217",
+      "103.168.172.223",
+      "103.168.172.219",
+      "103.168.172.218",
+      "103.168.172.216",
+      "103.168.172.221",
+      "103.168.172.222"
+    ],
+    "retrieved": "2026-12-21T10:10:57.121665+00:00",
+    "sha256": "9bb5f986cf0ec3a2087880bd4bd9c27fde6836fff3d85d02f898cd8b8bfdab7f"
+  },
+  "https://dns.google/resolve?name=nask.pl&type=A": {
+    "answers": [
+      "45.60.74.15"
+    ],
+    "retrieved": "2026-12-21T10:10:58.379404+00:00",
+    "sha256": "3db5fd179e8db7b96face6b2c01dbe3efd6e0e4ec9241d6bb7a2540f8de8aeec"
+  },
+  "https://dns.google/resolve?name=smtp.gmail.com&type=A": {
+    "answers": [
+      "142.251.127.109"
+    ],
+    "retrieved": "2026-12-21T10:10:59.693487+00:00",
+    "sha256": "e1c8fe86e524d74c8e59cd8965f47a3697c348d826963cfa63920fd38803153b"
+  },
+  "https://dns.google/resolve?name=stun.cloudflare.com&type=A": {
+    "answers": [
+      "162.159.207.0"
+    ],
+    "retrieved": "2026-12-21T10:11:00.995332+00:00",
+    "sha256": "d722678480886d5bc26f10d8c47be641c9edb4c762fc9629976d9f1a6bb4fcfa"
+  },
+  "https://stat.ripe.net/data/bgp-state/data.json?resource=103.168.172.0/24&timestamp=2026-12-19T08:00:00": {
+    "lastTwo": {
+      "13335 151847": 359,
+      "151847 151847": 13
+    },
+    "origins": {
+      "151847": 372
+    },
+    "retrieved": "2026-12-21T10:10:59.977620+00:00",
+    "sha256": "109ecf5086c53122e631d5562f9d652fd7cc48b04885f4f779fb6a4768f1d867"
+  },
+  "https://stat.ripe.net/data/bgp-state/data.json?resource=142.251.127.0/24&timestamp=2026-12-19T08:00:00": {
+    "origins": {
+      "15169": 365
+    },
+    "retrieved": "2026-12-21T10:11:01.212566+00:00",
+    "sha256": "5aff23289798e5fbc83485dae5f698fbe40b6d99d183edf0c70abf3626829a1a"
+  },
+  "https://stat.ripe.net/data/bgp-state/data.json?resource=162.159.207.0/24&timestamp=2026-12-19T08:00:00": {
+    "origins": {
+      "13335": 364
+    },
+    "retrieved": "2026-12-21T10:11:02.548969+00:00",
+    "sha256": "20ecb271ab6378e61a9029c16f8370d591133086ac945b345584d26e98a0423d"
+  },
+  "https://stat.ripe.net/data/bgp-state/data.json?resource=192.102.225.0/24&timestamp=2026-12-19T08:00:00": {
+    "origins": {
+      "211655": 341
+    },
+    "retrieved": "2026-12-21T10:11:03.701050+00:00",
+    "sha256": "f68b6ce96793739ab2df867fb32b50da4e4971f1444d9d51ae6e68f8ed2383e4"
+  },
+  "https://stat.ripe.net/data/bgp-state/data.json?resource=193.0.14.0/24&timestamp=2026-12-19T08:00:00": {
+    "origins": {
+      "25152": 441
+    },
+    "retrieved": "2026-12-21T10:11:06.457135+00:00",
+    "sha256": "816135f160ecd70fc898d6356e5bb93f9c25eed04c0af2679f612077511593e0"
+  },
+  "https://stat.ripe.net/data/bgp-state/data.json?resource=194.204.159.0/24&timestamp=2026-12-19T08:00:00": {
+    "origins": {
+      "5617": 328
+    },
+    "retrieved": "2026-12-21T10:11:06.922945+00:00",
+    "sha256": "c1e7e31a101967ccfac3e5b7a58ec5e51ae7b879a4056b3f77f1d243122601a3"
+  },
+  "https://stat.ripe.net/data/bgp-state/data.json?resource=195.187.128.0/17&timestamp=2026-12-19T08:00:00": {
+    "origins": {
+      "8308": 340
+    },
+    "retrieved": "2026-12-21T10:11:08.174832+00:00",
+    "sha256": "90c3f9aa76e7e20d336a73c19dded4e8aa2370624c66ef9d60d9973f5fe15c6d"
+  },
+  "https://stat.ripe.net/data/bgp-state/data.json?resource=2a01:1000::/21&timestamp=2026-12-19T08:00:00": {
+    "origins": {
+      "5617": 330
+    },
+    "retrieved": "2026-12-21T10:11:09.628277+00:00",
+    "sha256": "90761951946d394ad730d4670cc71f65878aa333ff608adf9d3ba7033682a206"
+  },
+  "https://stat.ripe.net/data/bgp-state/data.json?resource=2a03:2880:f32e::/48&timestamp=2026-12-19T08:00:00": {
+    "lastTwo": {
+      "1299 32934": 96,
+      "137409 32934": 3,
+      "174 32934": 67,
+      "20473 32934": 1,
+      "21412 32934": 1,
+      "24482 32934": 11,
+      "286 32934": 1,
+      "2914 32934": 85,
+      "29632 32934": 2,
+      "3257 32934": 29,
+      "3356 32934": 11,
+      "36236 32934": 1,
+      "49544 32934": 2,
+      "5511 32934": 11,
+      "8220 32934": 3,
+      "8772 32934": 1,
+      "9009 32934": 2
+    },
+    "origins": {
+      "32934": 327
+    },
+    "retrieved": "2026-12-21T10:11:10.905241+00:00",
+    "sha256": "c7f203e83994fef9669ee8a834a8f89effde2b64876f989c79194cf17eba874e"
+  }
+}

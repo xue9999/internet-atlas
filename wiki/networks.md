@@ -32,6 +32,6 @@
 
 ## What counts as a handoff?
 
-[Packet Stories](../src/networks.py) assign ASNs by role. In `fibre-https`, MIX2 hands traffic to Cloudflare across TPIX. The Ethernet switch adds no AS hop. In `lg-hls`, a Netflix Open Connect cache serves a hit inside Orange AS5617 without entering AS2906.
+[Packet Stories](stories.md) match exact ASNs to participating roles. [Each packet](../src/systems.js) starts a new path. Consecutive routers in one AS count once. Unassigned actors break the path except Ethernet switches such as TPIX.
 
-[`networkSteps()`](../src/systems.js) groups consecutive routers in one AS. An unassigned device breaks the chain unless marked as Ethernet fabric.
+An **inferred** crossing models a route. **Condensed** spans may omit carriers. In a lab the labels identify test networks. A private VLAN can cross organisations without showing a public AS path.

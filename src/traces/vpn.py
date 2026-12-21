@@ -5,6 +5,7 @@ def _rfc(number, title):
     return f'{title} · RFC {number}', f'https://www.rfc-editor.org/rfc/rfc{number}.html'
 
 
+_ORANGE_AS = ('Orange Polska · registered networks', 'https://cert.orange.pl/czym-jest-cert/')
 _OFFICE = {
     'pc': ('Office laptop', 'access_user'),
     'ap': ('Wi-Fi access point', 'access_ap'),
@@ -110,7 +111,7 @@ def _internet(reply, port, upper, body, integrity, received):
             span('fw', 'ce', 'firewall MAC → office router MAC', 62, True,
                  'The office router chooses its Internet route and tags the next Ethernet frame with VLAN 110.'),
             span('ce', 'pe', 'office router MAC → PE MAC', 61, True,
-                 'VLAN 110 selects the global routing table. The VPN server’s public IP points to a different customer circuit on this edge router.', 110),
+                 'VLAN 110 selects the global routing table. The VPN server sits on another customer circuit of this Orange router, so the packet stays in AS5617.', 110),
             span('pe', 'vpn', 'PE MAC → VPN MAC', 60, True, received),
         ]
     if integrity:
@@ -192,9 +193,10 @@ def _office_vpn():
     return dict(
         id='office-vpn', title='Connect to a corporate VPN over Wi-Fi', category='Work',
         intro='You click Connect on a work laptop at a satellite office. The office offers Internet access. The company time service is reachable only through your VPN.',
-        assumptions='Staff Wi-Fi authentication, link keys and the DHCP lease are ready. Radio fields show the endpoint view after Wi-Fi decryption. The profile has the server IP and trusted certificates. Only the private subnet uses this tunnel. Two sites share a provider edge in this example. The internal resolver has a cached answer.',
+        assumptions='Both sites use one Orange AS5617 edge in this example. The corporate VPN ends on the second circuit. Private DNS and time traffic stays inside the tunnel until that endpoint. Staff Wi-Fi and DHCP are ready. Radio fields show the decrypted endpoint view. The VPN profile has the server IP and trusted certificates. Only the private subnet uses this tunnel. The resolver has a cached answer.',
         outcome='The VPN is up. The time client received a valid sample from a private server. It can compare further samples before adjusting the clock.',
-        sources=[_rfc(826, 'ARP'), _rfc(7296, 'IKEv2'), _rfc(5282, 'Authenticated encryption in IKEv2'),
+        sources=[_ORANGE_AS, ('Orange · TPNET access', 'https://hurt-orange.pl/operatorzy-krajowi/uslugi/dostep-do-internetu/internet-tpnet/'),
+                 _rfc(826, 'ARP'), _rfc(7296, 'IKEv2'), _rfc(5282, 'Authenticated encryption in IKEv2'),
                  _rfc(3948, 'UDP encapsulation for ESP'), _rfc(4301, 'IPsec tunnel processing'), _rfc(4303, 'ESP'),
                  _rfc(4106, 'AES-GCM in ESP'), _rfc(1035, 'DNS messages'), _rfc(5905, 'NTPv4'), _rfc(9109, 'NTP client ports')],
         nodes={**_OFFICE, 'vpn': ('Corporate VPN', ''), 'dns': ('Private DNS', 'web_rec'), 'clock': ('Time server', '')},
@@ -295,9 +297,10 @@ def _branch_vpn():
     return dict(
         id='branch-mpls', title='Read a branch sensor over an MPLS VPN', category='Work',
         intro='You check the temperature in a branch equipment room from headquarters. A small CoAP request crosses the provider’s private routed service.',
-        assumptions='Wi-Fi, address leases and neighbour entries are ready. The provider edges already learned both site routes through MP-BGP. This example expands VPN transport into core hops with uniform TTL, a branch handoff at Kraków and different paths each way. The IP addresses, labels and VLANs are illustrative.',
+        assumptions='Orange carries the private VPN on a shared IP/MPLS backbone. AS5617 labels the example core routers only. The actual VPN routing domain is unknown. Both directions stay with Orange, via Warsaw on the way out and Poznań on the return. Wi-Fi, leases and neighbour entries are ready. The edges learned site routes through MP-BGP. The model uses uniform TTL and illustrative addresses, labels and VLANs.',
         outcome='The dashboard shows 21.4 °C. Both directions used the same private routing service despite taking different core paths. MPLS separates customer routes. The application bytes travel in clear after Wi-Fi decryption.',
-        sources=[_rfc(4364, 'BGP/MPLS IP VPNs'), _rfc(3032, 'Label stack encoding'),
+        sources=[_ORANGE_AS, ('Orange · shared IP/MPLS backbone', 'https://www.orange.pl/duze-firmy/biznesowy-vpn'),
+                 _rfc(4364, 'BGP/MPLS IP VPNs'), _rfc(3032, 'Label stack encoding'),
                  _rfc(3443, 'Uniform TTL and penultimate hop popping'), _rfc(7252, 'CoAP acknowledgements')],
         nodes={**_OFFICE, 'lodz': ('Łódź router', 'o_lodz'), 'waw': ('Warsaw router', 'o_waw'),
                'krk': ('Kraków router', 'o_krk'), 'poz': ('Poznań router', 'o_poz'),

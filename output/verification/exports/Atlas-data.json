@@ -55026,6 +55026,11 @@
           ]
         }
       ],
+      "routing": {
+        "kind": "public",
+        "note": "Separate phone and desktop connections",
+        "extra": []
+      },
       "asns": {
         "edge": 5617,
         "border": 5617,
@@ -55041,9 +55046,17 @@
       "title": "Connect to a corporate VPN over Wi-Fi",
       "category": "Work",
       "intro": "You click Connect on a work laptop at a satellite office. The office offers Internet access. The company time service is reachable only through your VPN.",
-      "assumptions": "Staff Wi-Fi authentication, link keys and the DHCP lease are ready. Radio fields show the endpoint view after Wi-Fi decryption. The profile has the server IP and trusted certificates. Only the private subnet uses this tunnel. Two sites share a provider edge in this example. The internal resolver has a cached answer.",
+      "assumptions": "Both sites use one Orange AS5617 edge in this example. The corporate VPN ends on the second circuit. Private DNS and time traffic stays inside the tunnel until that endpoint. Staff Wi-Fi and DHCP are ready. Radio fields show the decrypted endpoint view. The VPN profile has the server IP and trusted certificates. Only the private subnet uses this tunnel. The resolver has a cached answer.",
       "outcome": "The VPN is up. The time client received a valid sample from a private server. It can compare further samples before adjusting the clock.",
       "sources": [
+        [
+          "Orange Polska · registered networks",
+          "https://cert.orange.pl/czym-jest-cert/"
+        ],
+        [
+          "Orange · TPNET access",
+          "https://hurt-orange.pl/operatorzy-krajowi/uslugi/dostep-do-internetu/internet-tpnet/"
+        ],
         [
           "ARP · RFC 826",
           "https://www.rfc-editor.org/rfc/rfc826.html"
@@ -55275,7 +55288,7 @@
               "UDP · 61000 → 500 · IKEv2 · IKE_SA_INIT · ID 0 · request",
               "SPIi 0x1818181818181818 · SPIr 0 · SAi1 · KEi · nonce Ni · NAT detection notifications",
               "Ethernet FCS · CRC-32",
-              "VLAN 110 selects the global routing table. The VPN server’s public IP points to a different customer circuit on this edge router."
+              "VLAN 110 selects the global routing table. The VPN server sits on another customer circuit of this Orange router, so the packet stays in AS5617."
             ],
             [
               "pe",
@@ -55447,7 +55460,7 @@
               "UDP · 61001 → 4500 · 00000000 marker · IKEv2 · IKE_AUTH · ID 1 · request",
               "Encrypted IKE payload · identity, certificate, AUTH, configuration request, ESP proposal and traffic selectors hidden",
               "IKE encrypted pad length · 16-byte GCM tag · Ethernet FCS · CRC-32",
-              "VLAN 110 selects the global routing table. The VPN server’s public IP points to a different customer circuit on this edge router."
+              "VLAN 110 selects the global routing table. The VPN server sits on another customer circuit of this Orange router, so the packet stays in AS5617."
             ],
             [
               "pe",
@@ -55619,7 +55632,7 @@
               "UDP · 61001 → 4500 · ESP · SPI 0xa201 · seq 1",
               "Ciphertext · inner IPv4 header, UDP ports and application data hidden by ESP",
               "Encrypted ESP padding, pad length and next header 4 · 16-byte GCM tag · Ethernet FCS · CRC-32",
-              "VLAN 110 selects the global routing table. The VPN server’s public IP points to a different customer circuit on this edge router."
+              "VLAN 110 selects the global routing table. The VPN server sits on another customer circuit of this Orange router, so the packet stays in AS5617."
             ],
             [
               "pe",
@@ -55813,7 +55826,7 @@
               "UDP · 61001 → 4500 · ESP · SPI 0xa201 · seq 2",
               "Ciphertext · inner IPv4 header, UDP ports and application data hidden by ESP",
               "Encrypted ESP padding, pad length and next header 4 · 16-byte GCM tag · Ethernet FCS · CRC-32",
-              "VLAN 110 selects the global routing table. The VPN server’s public IP points to a different customer circuit on this edge router."
+              "VLAN 110 selects the global routing table. The VPN server sits on another customer circuit of this Orange router, so the packet stays in AS5617."
             ],
             [
               "pe",
@@ -55944,16 +55957,48 @@
             87
           ]
         }
-      ]
+      ],
+      "routing": {
+        "kind": "single",
+        "note": "Single provider edge · private tunnel",
+        "extra": []
+      },
+      "asns": {
+        "pe": 5617
+      }
     },
     {
       "id": "lte-smart-plug",
       "title": "Switch on a smart plug over LTE",
       "category": "Smart home",
       "intro": "You tap On in Gdańsk. Your smart plug is at home in Poznań. How can the command reach a private Wi-Fi address from another region?",
-      "assumptions": "Example cloud broker on a shared edge network. The LTE bearer and home GPON connection are active. Both clients already opened authenticated MQTT 5 sessions over TLS on TCP 8883 and subscribed at QoS 1. Each link shows logical headers. Intermediate transport spans and radio retries are condensed.",
+      "assumptions": "The phone uses Orange AS5617 and the plug uses INEA AS13110. Each has a separate MQTT 5 session to AWS IoT Core in Frankfurt, modeled in Amazon AS16509. Both use client certificates, TLS on TCP 8883 and QoS 1. Each inferred Internet span shows the last link after six example routers. Transit providers and return paths can vary.",
       "outcome": "The plug reports that its relay closed. Command 42 joins the two conversations even though TCP sequences, NAT mappings, TLS keys and MQTT packet IDs differ.",
       "sources": [
+        [
+          "Orange · TPNET AS5617",
+          "https://hurt-orange.pl/operatorzy-krajowi/uslugi/dostep-do-internetu/internet-tpnet/"
+        ],
+        [
+          "INEA · AS13110 and Poznań facilities",
+          "https://www.peeringdb.com/asn/13110"
+        ],
+        [
+          "Amazon · AS16509 peering policy",
+          "https://aws.amazon.com/peering/policy/"
+        ],
+        [
+          "AWS IoT Core · Frankfurt Region",
+          "https://docs.aws.amazon.com/general/latest/gr/iot-core.html"
+        ],
+        [
+          "AWS IoT Core · MQTT, certificates and port 8883",
+          "https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html"
+        ],
+        [
+          "AWS IoT Core · MQTT 5 and QoS",
+          "https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html"
+        ],
         [
           "LTE user plane · 3GPP TS 23.401 §5.1.2",
           "https://www.etsi.org/deliver/etsi_ts/123400_123499/123401/18.08.00_60/ts_123401v180800p.pdf#page=132"
@@ -56005,15 +56050,15 @@
           "mob_eps_ip"
         ],
         "edge": [
-          "Mobile edge",
+          "Orange edge",
           "o_mobile"
         ],
         "broker": [
-          "Cloud MQTT broker",
+          "AWS IoT broker",
           ""
         ],
         "bng": [
-          "Broadband gateway",
+          "INEA gateway",
           "access_bng"
         ],
         "olt": [
@@ -56033,7 +56078,7 @@
         {
           "phase": "Reach the plug",
           "name": "Keep a path open",
-          "story": "Just before you tap, the smart plug sends its routine keepalive. It opened this connection to a cloud message relay, called a broker, from inside your home.",
+          "story": "Before you tap, the plug sends a keepalive over INEA fibre to a message relay, called a broker, on AWS. The plug opened this connection from inside your home.",
           "hops": [
             [
               "plug",
@@ -56063,17 +56108,17 @@
               "TCP 61020 → 8883 · ACK · seq 3061 · ack 5091 · 24 B",
               "TLS 1.3 · 24 B encrypted record",
               "Ethernet FCS · CRC-32 · TLS AES-GCM tag 16 B",
-              "The broadband gateway recognises the subscriber circuit and routes the translated packet onto the cloud edge network."
+              "The INEA gateway recognises the subscriber circuit and routes the packet from AS13110 towards Amazon AS16509."
             ],
             [
               "bng",
               "broker",
-              "Ethernet · BNG MAC → broker MAC · 0x0800",
-              "IPv4 · 203.0.113.17 → 192.0.2.80 · TTL 62",
+              "Last Ethernet link · previous router MAC → broker MAC · 0x0800",
+              "IPv4 · 203.0.113.17 → 192.0.2.80 · TTL 56",
               "TCP 61020 → 8883 · ACK · seq 3061 · ack 5091 · 24 B",
               "TLS 1.3 · 24 B encrypted record · Receiver decrypts MQTT 5 · PINGREQ",
               "Ethernet FCS · CRC-32 · TLS AES-GCM tag 16 B",
-              "The broker checks the TLS record and reads the plug’s keepalive. It can read application messages because this encrypted connection ends here."
+              "The packet reaches Amazon AS16509. The broker checks the TLS record and reads the plug’s keepalive. It can read application messages because this encrypted connection ends here."
             ]
           ],
           "links": [
@@ -56091,18 +56136,18 @@
             [
               "broker",
               "bng",
-              "Ethernet · broker MAC → BNG MAC · 0x0800",
-              "IPv4 · 192.0.2.80 → 203.0.113.17 · TTL 64",
+              "Last Ethernet link · previous router MAC → BNG MAC · 0x0800",
+              "IPv4 · 192.0.2.80 → 203.0.113.17 · TTL 58",
               "TCP 8883 → 61020 · ACK · seq 5091 · ack 3085 · 24 B",
               "TLS 1.3 · 24 B encrypted record",
               "Ethernet FCS · CRC-32 · TLS AES-GCM tag 16 B",
-              "The broadband gateway looks up 203.0.113.17, selects the subscriber line and sends an Ethernet frame towards the home gateway."
+              "The reply from AWS reaches INEA AS13110. Its broadband gateway selects the subscriber line for 203.0.113.17 and forwards the frame towards the home router."
             ],
             [
               "bng",
               "olt",
               "802.1Q · VLAN 312 · BNG MAC → home MAC",
-              "IPv4 · 192.0.2.80 → 203.0.113.17 · TTL 63",
+              "IPv4 · 192.0.2.80 → 203.0.113.17 · TTL 57",
               "TCP 8883 → 61020 · ACK · seq 5091 · ack 3085 · 24 B",
               "TLS 1.3 · 24 B encrypted record",
               "Ethernet FCS · CRC-32 · TLS AES-GCM tag 16 B",
@@ -56112,7 +56157,7 @@
               "olt",
               "home",
               "GPON · GEM Port-ID 312 · IPoE · BNG → home",
-              "IPv4 · 192.0.2.80 → 203.0.113.17 · TTL 63",
+              "IPv4 · 192.0.2.80 → 203.0.113.17 · TTL 57",
               "TCP 8883 → 61020 · ACK · seq 5091 · ack 3085 · 24 B",
               "TLS 1.3 · 24 B encrypted record",
               "GEM header error control · Ethernet FCS · TLS AES-GCM tag 16 B",
@@ -56122,7 +56167,7 @@
               "home",
               "plug",
               "802.11 · CCMP · From DS · gateway AP → plug",
-              "IPv4 · 192.0.2.80 → 192.168.10.52 · TTL 62",
+              "IPv4 · 192.0.2.80 → 192.168.10.52 · TTL 56",
               "TCP 8883 → 49620 · ACK · seq 5091 · ack 3085 · 24 B",
               "TLS 1.3 · 24 B encrypted record · Receiver decrypts MQTT 5 · PINGRESP",
               "Wi-Fi CCMP MIC · frame FCS · TLS AES-GCM tag 16 B",
@@ -56169,17 +56214,17 @@
               "TCP 61020 → 8883 · ACK · seq 3085 · ack 5115 · 0 B",
               "TCP acknowledgement only · no TLS record",
               "Ethernet FCS · CRC-32",
-              "The broadband gateway recognises the subscriber circuit and routes the translated packet onto the cloud edge network."
+              "The INEA gateway recognises the subscriber circuit and routes the packet from AS13110 towards Amazon AS16509."
             ],
             [
               "bng",
               "broker",
-              "Ethernet · BNG MAC → broker MAC · 0x0800",
-              "IPv4 · 203.0.113.17 → 192.0.2.80 · TTL 62",
+              "Last Ethernet link · previous router MAC → broker MAC · 0x0800",
+              "IPv4 · 203.0.113.17 → 192.0.2.80 · TTL 56",
               "TCP 61020 → 8883 · ACK · seq 3085 · ack 5115 · 0 B",
               "TCP acknowledgement only · no TLS record",
               "Ethernet FCS · CRC-32",
-              "TCP can retire the acknowledged bytes. This segment carries no MQTT command."
+              "The packet reaches Amazon AS16509. TCP can retire the acknowledged bytes. This segment carries no MQTT command."
             ]
           ],
           "links": [
@@ -56192,7 +56237,7 @@
         {
           "phase": "Send the command",
           "name": "Tap On over LTE",
-          "story": "Your phone publishes “set power on” with command number 42 to the MQTT broker. A repeated delivery requests the same state, unlike a toggle.",
+          "story": "Your phone publishes command 42 over Orange LTE to the AWS broker. “Set power on” requests the same state even if the command arrives twice.",
           "hops": [
             [
               "phone",
@@ -56242,17 +56287,17 @@
               "TCP 44001 → 8883 · ACK · seq 4101 · ack 8201 · 64 B",
               "TLS 1.3 · 64 B encrypted record",
               "Ethernet FCS · CRC-32 · TLS AES-GCM tag 16 B",
-              "The operator edge routes the translated packet to the broker’s network. The MQTT topic stays encrypted."
+              "Orange AS5617 routes the translated packet towards Amazon AS16509. The MQTT topic stays encrypted."
             ],
             [
               "edge",
               "broker",
-              "Ethernet · edge router MAC → broker MAC · 0x0800",
-              "IPv4 · 198.51.100.10 → 192.0.2.80 · TTL 61",
+              "Last Ethernet link · previous router MAC → broker MAC · 0x0800",
+              "IPv4 · 198.51.100.10 → 192.0.2.80 · TTL 55",
               "TCP 44001 → 8883 · ACK · seq 4101 · ack 8201 · 64 B",
               "TLS 1.3 · 64 B encrypted record · Receiver decrypts MQTT 5 · PUBLISH · QoS 1 · ID 17 · flat/plug/set · {\"id\":42,\"power\":\"on\"}",
               "Ethernet FCS · CRC-32 · TLS AES-GCM tag 16 B",
-              "The broker decrypts the message, checks that this user can control the plug and matches the topic to the plug’s subscription."
+              "The packet reaches Amazon AS16509. The broker decrypts the message, checks that this user can control the plug and matches the topic to the plug’s subscription."
             ]
           ],
           "links": [
@@ -56272,18 +56317,18 @@
             [
               "broker",
               "edge",
-              "Ethernet · broker MAC → edge router MAC · 0x0800",
-              "IPv4 · 192.0.2.80 → 198.51.100.10 · TTL 64",
+              "Last Ethernet link · previous router MAC → edge router MAC · 0x0800",
+              "IPv4 · 192.0.2.80 → 198.51.100.10 · TTL 58",
               "TCP 8883 → 44001 · ACK · seq 8201 · ack 4165 · 26 B",
               "TLS 1.3 · 26 B encrypted record",
               "Ethernet FCS · CRC-32 · TLS AES-GCM tag 16 B",
-              "The edge router directs the reply for 198.51.100.10 to the carrier’s address translator."
+              "The reply from AWS reaches Orange AS5617. Its edge router forwards the packet for 198.51.100.10 to the carrier’s address translator."
             ],
             [
               "edge",
               "cgn",
               "Ethernet · edge router MAC → CGN MAC · 0x0800",
-              "IPv4 · 192.0.2.80 → 198.51.100.10 · TTL 63",
+              "IPv4 · 192.0.2.80 → 198.51.100.10 · TTL 57",
               "TCP 8883 → 44001 · ACK · seq 8201 · ack 4165 · 26 B",
               "TLS 1.3 · 26 B encrypted record",
               "Ethernet FCS · CRC-32 · TLS AES-GCM tag 16 B",
@@ -56293,7 +56338,7 @@
               "cgn",
               "packet",
               "Ethernet · CGN MAC → P-GW MAC · 0x0800",
-              "IPv4 · 192.0.2.80 → 100.64.10.24 · TTL 62",
+              "IPv4 · 192.0.2.80 → 100.64.10.24 · TTL 56",
               "TCP 8883 → 51432 · ACK · seq 8201 · ack 4165 · 26 B",
               "TLS 1.3 · 26 B encrypted record",
               "Ethernet FCS · CRC-32 · TLS AES-GCM tag 16 B",
@@ -56303,7 +56348,7 @@
               "packet",
               "serving",
               "Ethernet · P-GW MAC → S-GW MAC · 0x0800",
-              "Outer IPv4 · 10.0.2.2 → 10.0.2.1 · TTL 64 · Inner IPv4 · 192.0.2.80 → 100.64.10.24 · TTL 61",
+              "Outer IPv4 · 10.0.2.2 → 10.0.2.1 · TTL 64 · Inner IPv4 · 192.0.2.80 → 100.64.10.24 · TTL 55",
               "S5-U · UDP 2152 → 2152 · GTP-U G-PDU · TEID 0x0022 · TCP 8883 → 51432 · ACK · seq 8201 · ack 4165 · 26 B",
               "TLS 1.3 · 26 B encrypted record",
               "Ethernet FCS · CRC-32 · TLS AES-GCM tag 16 B",
@@ -56313,7 +56358,7 @@
               "serving",
               "cell",
               "Ethernet · S-GW MAC → eNodeB MAC · 0x0800",
-              "Outer IPv4 · 10.0.1.2 → 10.0.1.1 · TTL 64 · Inner IPv4 · 192.0.2.80 → 100.64.10.24 · TTL 61",
+              "Outer IPv4 · 10.0.1.2 → 10.0.1.1 · TTL 64 · Inner IPv4 · 192.0.2.80 → 100.64.10.24 · TTL 55",
               "S1-U · UDP 2152 → 2152 · GTP-U G-PDU · TEID 0x0012 · TCP 8883 → 51432 · ACK · seq 8201 · ack 4165 · 26 B",
               "TLS 1.3 · 26 B encrypted record",
               "Ethernet FCS · CRC-32 · TLS AES-GCM tag 16 B",
@@ -56323,7 +56368,7 @@
               "cell",
               "phone",
               "LTE-Uu · DRB 3 · PDCP ciphering · RLC AM · downlink",
-              "IPv4 · 192.0.2.80 → 100.64.10.24 · TTL 61",
+              "IPv4 · 192.0.2.80 → 100.64.10.24 · TTL 55",
               "TCP 8883 → 51432 · ACK · seq 8201 · ack 4165 · 26 B",
               "TLS 1.3 · 26 B encrypted record · Receiver decrypts MQTT 5 · PUBACK · ID 17 · success",
               "LTE transport block CRC · TLS AES-GCM tag 16 B",
@@ -56392,17 +56437,17 @@
               "TCP 44001 → 8883 · ACK · seq 4165 · ack 8227 · 0 B",
               "TCP acknowledgement only · no TLS record",
               "Ethernet FCS · CRC-32",
-              "The operator edge routes the translated packet to the broker’s network."
+              "Orange AS5617 routes the translated packet towards Amazon AS16509."
             ],
             [
               "edge",
               "broker",
-              "Ethernet · edge router MAC → broker MAC · 0x0800",
-              "IPv4 · 198.51.100.10 → 192.0.2.80 · TTL 61",
+              "Last Ethernet link · previous router MAC → broker MAC · 0x0800",
+              "IPv4 · 198.51.100.10 → 192.0.2.80 · TTL 55",
               "TCP 44001 → 8883 · ACK · seq 4165 · ack 8227 · 0 B",
               "TCP acknowledgement only · no TLS record",
               "Ethernet FCS · CRC-32",
-              "The broker releases the acknowledged TCP bytes. No application response is pending on this packet."
+              "The packet reaches Amazon AS16509. The broker releases the acknowledged TCP bytes. No application response is pending on this packet."
             ]
           ],
           "links": [
@@ -56417,23 +56462,23 @@
         {
           "phase": "Operate the relay",
           "name": "Deliver over home Wi-Fi",
-          "story": "The broker generates a new publication on the plug’s separate TLS connection. Its MQTT packet number changes to 83. The application command stays 42.",
+          "story": "AWS sends a new publication through INEA over the plug’s separate TLS connection. Its MQTT packet number changes to 83. The application command stays 42.",
           "hops": [
             [
               "broker",
               "bng",
-              "Ethernet · broker MAC → BNG MAC · 0x0800",
-              "IPv4 · 192.0.2.80 → 203.0.113.17 · TTL 64",
+              "Last Ethernet link · previous router MAC → BNG MAC · 0x0800",
+              "IPv4 · 192.0.2.80 → 203.0.113.17 · TTL 58",
               "TCP 8883 → 61020 · ACK · seq 5115 · ack 3085 · 64 B",
               "TLS 1.3 · 64 B encrypted record",
               "Ethernet FCS · CRC-32 · TLS AES-GCM tag 16 B",
-              "The broadband gateway looks up 203.0.113.17, selects the subscriber line and sends an Ethernet frame towards the home gateway."
+              "The reply from AWS reaches INEA AS13110. Its broadband gateway selects the subscriber line for 203.0.113.17 and forwards the frame towards the home router."
             ],
             [
               "bng",
               "olt",
               "802.1Q · VLAN 312 · BNG MAC → home MAC",
-              "IPv4 · 192.0.2.80 → 203.0.113.17 · TTL 63",
+              "IPv4 · 192.0.2.80 → 203.0.113.17 · TTL 57",
               "TCP 8883 → 61020 · ACK · seq 5115 · ack 3085 · 64 B",
               "TLS 1.3 · 64 B encrypted record",
               "Ethernet FCS · CRC-32 · TLS AES-GCM tag 16 B",
@@ -56443,7 +56488,7 @@
               "olt",
               "home",
               "GPON · GEM Port-ID 312 · IPoE · BNG → home",
-              "IPv4 · 192.0.2.80 → 203.0.113.17 · TTL 63",
+              "IPv4 · 192.0.2.80 → 203.0.113.17 · TTL 57",
               "TCP 8883 → 61020 · ACK · seq 5115 · ack 3085 · 64 B",
               "TLS 1.3 · 64 B encrypted record",
               "GEM header error control · Ethernet FCS · TLS AES-GCM tag 16 B",
@@ -56453,7 +56498,7 @@
               "home",
               "plug",
               "802.11 · CCMP · From DS · gateway AP → plug",
-              "IPv4 · 192.0.2.80 → 192.168.10.52 · TTL 62",
+              "IPv4 · 192.0.2.80 → 192.168.10.52 · TTL 56",
               "TCP 8883 → 49620 · ACK · seq 5115 · ack 3085 · 64 B",
               "TLS 1.3 · 64 B encrypted record · Receiver decrypts MQTT 5 · PUBLISH · QoS 1 · ID 83 · flat/plug/set · {\"id\":42,\"power\":\"on\"}",
               "Wi-Fi CCMP MIC · frame FCS · TLS AES-GCM tag 16 B",
@@ -56500,17 +56545,17 @@
               "TCP 61020 → 8883 · ACK · seq 3085 · ack 5179 · 26 B",
               "TLS 1.3 · 26 B encrypted record",
               "Ethernet FCS · CRC-32 · TLS AES-GCM tag 16 B",
-              "The broadband gateway recognises the subscriber circuit and routes the translated packet onto the cloud edge network."
+              "The INEA gateway recognises the subscriber circuit and routes the packet from AS13110 towards Amazon AS16509."
             ],
             [
               "bng",
               "broker",
-              "Ethernet · BNG MAC → broker MAC · 0x0800",
-              "IPv4 · 203.0.113.17 → 192.0.2.80 · TTL 62",
+              "Last Ethernet link · previous router MAC → broker MAC · 0x0800",
+              "IPv4 · 203.0.113.17 → 192.0.2.80 · TTL 56",
               "TCP 61020 → 8883 · ACK · seq 3085 · ack 5179 · 26 B",
               "TLS 1.3 · 26 B encrypted record · Receiver decrypts MQTT 5 · PUBACK · ID 83 · success",
               "Ethernet FCS · CRC-32 · TLS AES-GCM tag 16 B",
-              "The broker retires publication 83 for this subscriber. It still needs an independent report from the plug to learn the relay position."
+              "The packet reaches Amazon AS16509. The broker retires publication 83 for this subscriber. It still needs an independent report from the plug to learn the relay position."
             ]
           ],
           "links": [
@@ -56553,17 +56598,17 @@
               "TCP 61020 → 8883 · ACK · seq 3111 · ack 5179 · 70 B",
               "TLS 1.3 · 70 B encrypted record",
               "Ethernet FCS · CRC-32 · TLS AES-GCM tag 16 B",
-              "The broadband gateway recognises the subscriber circuit and routes the translated packet onto the cloud edge network."
+              "The INEA gateway recognises the subscriber circuit and routes the packet from AS13110 towards Amazon AS16509."
             ],
             [
               "bng",
               "broker",
-              "Ethernet · BNG MAC → broker MAC · 0x0800",
-              "IPv4 · 203.0.113.17 → 192.0.2.80 · TTL 62",
+              "Last Ethernet link · previous router MAC → broker MAC · 0x0800",
+              "IPv4 · 203.0.113.17 → 192.0.2.80 · TTL 56",
               "TCP 61020 → 8883 · ACK · seq 3111 · ack 5179 · 70 B",
               "TLS 1.3 · 70 B encrypted record · Receiver decrypts MQTT 5 · PUBLISH · QoS 1 · ID 29 · flat/plug/state · {\"id\":42,\"relay\":\"closed\"}",
               "Ethernet FCS · CRC-32 · TLS AES-GCM tag 16 B",
-              "The broker verifies which device sent the report. It finds the phone’s subscription to the state topic."
+              "The packet reaches Amazon AS16509. The broker verifies which device sent the report. It finds the phone’s subscription to the state topic."
             ]
           ],
           "links": [
@@ -56581,18 +56626,18 @@
             [
               "broker",
               "bng",
-              "Ethernet · broker MAC → BNG MAC · 0x0800",
-              "IPv4 · 192.0.2.80 → 203.0.113.17 · TTL 64",
+              "Last Ethernet link · previous router MAC → BNG MAC · 0x0800",
+              "IPv4 · 192.0.2.80 → 203.0.113.17 · TTL 58",
               "TCP 8883 → 61020 · ACK · seq 5179 · ack 3181 · 26 B",
               "TLS 1.3 · 26 B encrypted record",
               "Ethernet FCS · CRC-32 · TLS AES-GCM tag 16 B",
-              "The broadband gateway looks up 203.0.113.17, selects the subscriber line and sends an Ethernet frame towards the home gateway."
+              "The reply from AWS reaches INEA AS13110. Its broadband gateway selects the subscriber line for 203.0.113.17 and forwards the frame towards the home router."
             ],
             [
               "bng",
               "olt",
               "802.1Q · VLAN 312 · BNG MAC → home MAC",
-              "IPv4 · 192.0.2.80 → 203.0.113.17 · TTL 63",
+              "IPv4 · 192.0.2.80 → 203.0.113.17 · TTL 57",
               "TCP 8883 → 61020 · ACK · seq 5179 · ack 3181 · 26 B",
               "TLS 1.3 · 26 B encrypted record",
               "Ethernet FCS · CRC-32 · TLS AES-GCM tag 16 B",
@@ -56602,7 +56647,7 @@
               "olt",
               "home",
               "GPON · GEM Port-ID 312 · IPoE · BNG → home",
-              "IPv4 · 192.0.2.80 → 203.0.113.17 · TTL 63",
+              "IPv4 · 192.0.2.80 → 203.0.113.17 · TTL 57",
               "TCP 8883 → 61020 · ACK · seq 5179 · ack 3181 · 26 B",
               "TLS 1.3 · 26 B encrypted record",
               "GEM header error control · Ethernet FCS · TLS AES-GCM tag 16 B",
@@ -56612,7 +56657,7 @@
               "home",
               "plug",
               "802.11 · CCMP · From DS · gateway AP → plug",
-              "IPv4 · 192.0.2.80 → 192.168.10.52 · TTL 62",
+              "IPv4 · 192.0.2.80 → 192.168.10.52 · TTL 56",
               "TCP 8883 → 49620 · ACK · seq 5179 · ack 3181 · 26 B",
               "TLS 1.3 · 26 B encrypted record · Receiver decrypts MQTT 5 · PUBACK · ID 29 · success",
               "Wi-Fi CCMP MIC · frame FCS · TLS AES-GCM tag 16 B",
@@ -56659,17 +56704,17 @@
               "TCP 61020 → 8883 · ACK · seq 3181 · ack 5205 · 0 B",
               "TCP acknowledgement only · no TLS record",
               "Ethernet FCS · CRC-32",
-              "The broadband gateway recognises the subscriber circuit and routes the translated packet onto the cloud edge network."
+              "The INEA gateway recognises the subscriber circuit and routes the packet from AS13110 towards Amazon AS16509."
             ],
             [
               "bng",
               "broker",
-              "Ethernet · BNG MAC → broker MAC · 0x0800",
-              "IPv4 · 203.0.113.17 → 192.0.2.80 · TTL 62",
+              "Last Ethernet link · previous router MAC → broker MAC · 0x0800",
+              "IPv4 · 203.0.113.17 → 192.0.2.80 · TTL 56",
               "TCP 61020 → 8883 · ACK · seq 3181 · ack 5205 · 0 B",
               "TCP acknowledgement only · no TLS record",
               "Ethernet FCS · CRC-32",
-              "The broker can discard the acknowledged bytes from this TCP send buffer."
+              "The packet reaches Amazon AS16509. The broker can discard the acknowledged bytes from this TCP send buffer."
             ]
           ],
           "links": [
@@ -56687,18 +56732,18 @@
             [
               "broker",
               "edge",
-              "Ethernet · broker MAC → edge router MAC · 0x0800",
-              "IPv4 · 192.0.2.80 → 198.51.100.10 · TTL 64",
+              "Last Ethernet link · previous router MAC → edge router MAC · 0x0800",
+              "IPv4 · 192.0.2.80 → 198.51.100.10 · TTL 58",
               "TCP 8883 → 44001 · ACK · seq 8227 · ack 4165 · 70 B",
               "TLS 1.3 · 70 B encrypted record",
               "Ethernet FCS · CRC-32 · TLS AES-GCM tag 16 B",
-              "The edge router directs the reply for 198.51.100.10 to the carrier’s address translator."
+              "The reply from AWS reaches Orange AS5617. Its edge router forwards the packet for 198.51.100.10 to the carrier’s address translator."
             ],
             [
               "edge",
               "cgn",
               "Ethernet · edge router MAC → CGN MAC · 0x0800",
-              "IPv4 · 192.0.2.80 → 198.51.100.10 · TTL 63",
+              "IPv4 · 192.0.2.80 → 198.51.100.10 · TTL 57",
               "TCP 8883 → 44001 · ACK · seq 8227 · ack 4165 · 70 B",
               "TLS 1.3 · 70 B encrypted record",
               "Ethernet FCS · CRC-32 · TLS AES-GCM tag 16 B",
@@ -56708,7 +56753,7 @@
               "cgn",
               "packet",
               "Ethernet · CGN MAC → P-GW MAC · 0x0800",
-              "IPv4 · 192.0.2.80 → 100.64.10.24 · TTL 62",
+              "IPv4 · 192.0.2.80 → 100.64.10.24 · TTL 56",
               "TCP 8883 → 51432 · ACK · seq 8227 · ack 4165 · 70 B",
               "TLS 1.3 · 70 B encrypted record",
               "Ethernet FCS · CRC-32 · TLS AES-GCM tag 16 B",
@@ -56718,7 +56763,7 @@
               "packet",
               "serving",
               "Ethernet · P-GW MAC → S-GW MAC · 0x0800",
-              "Outer IPv4 · 10.0.2.2 → 10.0.2.1 · TTL 64 · Inner IPv4 · 192.0.2.80 → 100.64.10.24 · TTL 61",
+              "Outer IPv4 · 10.0.2.2 → 10.0.2.1 · TTL 64 · Inner IPv4 · 192.0.2.80 → 100.64.10.24 · TTL 55",
               "S5-U · UDP 2152 → 2152 · GTP-U G-PDU · TEID 0x0022 · TCP 8883 → 51432 · ACK · seq 8227 · ack 4165 · 70 B",
               "TLS 1.3 · 70 B encrypted record",
               "Ethernet FCS · CRC-32 · TLS AES-GCM tag 16 B",
@@ -56728,7 +56773,7 @@
               "serving",
               "cell",
               "Ethernet · S-GW MAC → eNodeB MAC · 0x0800",
-              "Outer IPv4 · 10.0.1.2 → 10.0.1.1 · TTL 64 · Inner IPv4 · 192.0.2.80 → 100.64.10.24 · TTL 61",
+              "Outer IPv4 · 10.0.1.2 → 10.0.1.1 · TTL 64 · Inner IPv4 · 192.0.2.80 → 100.64.10.24 · TTL 55",
               "S1-U · UDP 2152 → 2152 · GTP-U G-PDU · TEID 0x0012 · TCP 8883 → 51432 · ACK · seq 8227 · ack 4165 · 70 B",
               "TLS 1.3 · 70 B encrypted record",
               "Ethernet FCS · CRC-32 · TLS AES-GCM tag 16 B",
@@ -56738,7 +56783,7 @@
               "cell",
               "phone",
               "LTE-Uu · DRB 3 · PDCP ciphering · RLC AM · downlink",
-              "IPv4 · 192.0.2.80 → 100.64.10.24 · TTL 61",
+              "IPv4 · 192.0.2.80 → 100.64.10.24 · TTL 55",
               "TCP 8883 → 51432 · ACK · seq 8227 · ack 4165 · 70 B",
               "TLS 1.3 · 70 B encrypted record · Receiver decrypts MQTT 5 · PUBLISH · QoS 1 · ID 94 · flat/plug/state · {\"id\":42,\"relay\":\"closed\"}",
               "LTE transport block CRC · TLS AES-GCM tag 16 B",
@@ -56807,17 +56852,17 @@
               "TCP 44001 → 8883 · ACK · seq 4165 · ack 8297 · 26 B",
               "TLS 1.3 · 26 B encrypted record",
               "Ethernet FCS · CRC-32 · TLS AES-GCM tag 16 B",
-              "The operator edge routes the translated packet to the broker’s network. The MQTT topic stays encrypted."
+              "Orange AS5617 routes the translated packet towards Amazon AS16509. The MQTT topic stays encrypted."
             ],
             [
               "edge",
               "broker",
-              "Ethernet · edge router MAC → broker MAC · 0x0800",
-              "IPv4 · 198.51.100.10 → 192.0.2.80 · TTL 61",
+              "Last Ethernet link · previous router MAC → broker MAC · 0x0800",
+              "IPv4 · 198.51.100.10 → 192.0.2.80 · TTL 55",
               "TCP 44001 → 8883 · ACK · seq 4165 · ack 8297 · 26 B",
               "TLS 1.3 · 26 B encrypted record · Receiver decrypts MQTT 5 · PUBACK · ID 94 · success",
               "Ethernet FCS · CRC-32 · TLS AES-GCM tag 16 B",
-              "The broker now knows this client accepted the state report. It can release MQTT packet identifier 94."
+              "The packet reaches Amazon AS16509. The broker now knows this client accepted the state report. It can release MQTT packet identifier 94."
             ]
           ],
           "links": [
@@ -56837,18 +56882,18 @@
             [
               "broker",
               "edge",
-              "Ethernet · broker MAC → edge router MAC · 0x0800",
-              "IPv4 · 192.0.2.80 → 198.51.100.10 · TTL 64",
+              "Last Ethernet link · previous router MAC → edge router MAC · 0x0800",
+              "IPv4 · 192.0.2.80 → 198.51.100.10 · TTL 58",
               "TCP 8883 → 44001 · ACK · seq 8297 · ack 4191 · 0 B",
               "TCP acknowledgement only · no TLS record",
               "Ethernet FCS · CRC-32",
-              "The edge router directs the reply for 198.51.100.10 to the carrier’s address translator."
+              "The reply from AWS reaches Orange AS5617. Its edge router forwards the packet for 198.51.100.10 to the carrier’s address translator."
             ],
             [
               "edge",
               "cgn",
               "Ethernet · edge router MAC → CGN MAC · 0x0800",
-              "IPv4 · 192.0.2.80 → 198.51.100.10 · TTL 63",
+              "IPv4 · 192.0.2.80 → 198.51.100.10 · TTL 57",
               "TCP 8883 → 44001 · ACK · seq 8297 · ack 4191 · 0 B",
               "TCP acknowledgement only · no TLS record",
               "Ethernet FCS · CRC-32",
@@ -56858,7 +56903,7 @@
               "cgn",
               "packet",
               "Ethernet · CGN MAC → P-GW MAC · 0x0800",
-              "IPv4 · 192.0.2.80 → 100.64.10.24 · TTL 62",
+              "IPv4 · 192.0.2.80 → 100.64.10.24 · TTL 56",
               "TCP 8883 → 51432 · ACK · seq 8297 · ack 4191 · 0 B",
               "TCP acknowledgement only · no TLS record",
               "Ethernet FCS · CRC-32",
@@ -56868,7 +56913,7 @@
               "packet",
               "serving",
               "Ethernet · P-GW MAC → S-GW MAC · 0x0800",
-              "Outer IPv4 · 10.0.2.2 → 10.0.2.1 · TTL 64 · Inner IPv4 · 192.0.2.80 → 100.64.10.24 · TTL 61",
+              "Outer IPv4 · 10.0.2.2 → 10.0.2.1 · TTL 64 · Inner IPv4 · 192.0.2.80 → 100.64.10.24 · TTL 55",
               "S5-U · UDP 2152 → 2152 · GTP-U G-PDU · TEID 0x0022 · TCP 8883 → 51432 · ACK · seq 8297 · ack 4191 · 0 B",
               "TCP acknowledgement only · no TLS record",
               "Ethernet FCS · CRC-32",
@@ -56878,7 +56923,7 @@
               "serving",
               "cell",
               "Ethernet · S-GW MAC → eNodeB MAC · 0x0800",
-              "Outer IPv4 · 10.0.1.2 → 10.0.1.1 · TTL 64 · Inner IPv4 · 192.0.2.80 → 100.64.10.24 · TTL 61",
+              "Outer IPv4 · 10.0.1.2 → 10.0.1.1 · TTL 64 · Inner IPv4 · 192.0.2.80 → 100.64.10.24 · TTL 55",
               "S1-U · UDP 2152 → 2152 · GTP-U G-PDU · TEID 0x0012 · TCP 8883 → 51432 · ACK · seq 8297 · ack 4191 · 0 B",
               "TCP acknowledgement only · no TLS record",
               "Ethernet FCS · CRC-32",
@@ -56888,7 +56933,7 @@
               "cell",
               "phone",
               "LTE-Uu · DRB 3 · PDCP ciphering · RLC AM · downlink",
-              "IPv4 · 192.0.2.80 → 100.64.10.24 · TTL 61",
+              "IPv4 · 192.0.2.80 → 100.64.10.24 · TTL 55",
               "TCP 8883 → 51432 · ACK · seq 8297 · ack 4191 · 0 B",
               "TCP acknowledgement only · no TLS record",
               "LTE transport block CRC",
@@ -56904,14 +56949,30 @@
             315
           ]
         }
-      ]
+      ],
+      "routing": {
+        "kind": "condensed",
+        "note": "Two connections to one broker",
+        "extra": [
+          {
+            "asn": 13110,
+            "name": "INEA",
+            "ink": "#006f7f"
+          }
+        ]
+      },
+      "asns": {
+        "edge": 5617,
+        "broker": 16509,
+        "bng": 13110
+      }
     },
     {
       "id": "lg-iptv",
       "title": "Watch live IPTV on an LG TV",
       "category": "Video",
       "intro": "You tune to a live channel on an LG Smart TV connected by HDMI to a fibre provider’s set-top box. How does one stream serve many homes?",
-      "assumptions": "Example managed service. The box has an IPv4 lease, a gateway MAC and a secure guide session. Its TV port bridges VLAN 420. The router already sees the clear feed on another interface. This box is the sole listener on its TV subnet. Repeat reports, routine queries, RTCP and repeated media packets are condensed.",
+      "assumptions": "The provider keeps the guide and multicast group 239.42.0.7 inside its managed TV service. No public AS handoff occurs. The box has an IPv4 lease, a gateway MAC and a secure guide session. Its TV port bridges the example VLAN 420. The router already receives the clear feed. This box is the sole listener on its subnet. Repeat reports, routine queries, RTCP and repeated media packets are condensed.",
       "outcome": "The box received the multicast stream and supplied the picture over HDMI. Leaving the group freed capacity on this branch without stopping the headend.",
       "sources": [
         [
@@ -56921,6 +56982,10 @@
         [
           "ITU-T · XGS-PON and multicast",
           "https://www.itu.int/epublications/publication/itu-t-g-9807-1-2023-amd-1-2025-05"
+        ],
+        [
+          "Administrative multicast boundaries · RFC 2365",
+          "https://www.rfc-editor.org/rfc/rfc2365.html"
         ],
         [
           "IGMPv3 membership and queries · RFC 9776",
@@ -57660,14 +57725,19 @@
             -1
           ]
         }
-      ]
+      ],
+      "routing": {
+        "kind": "private",
+        "note": "Managed IPTV · private multicast",
+        "extra": []
+      }
     },
     {
       "id": "fibre-https",
       "title": "Open a web page over fibre",
       "category": "Web",
       "intro": "You open the report on your laptop. Both caches are empty. Watch the browser, two proxies and the origin cooperate to fetch one small page.",
-      "assumptions": "The fibre session, DNS result and neighbour entries are ready. Laptop TCP and TLS are roles on the same device. Setup and ACKs show the sender’s link. The GET and reply expand the IPv6 route. We model native IP, a private test site and a symmetric path. Real return routes can differ. The CDN topology, segment sizes and identifiers are illustrative. Orange TPNET hands the request to MIX2. TPIX switches frames between MIX2 and Cloudflare. A cache miss opens a separate connection to Hetzner.",
+      "assumptions": "The fibre session and DNS lookup are complete. TCP and TLS run on the same laptop. The GET and reply expand the IPv6 route. Shorter views show the first frame of each span and both AS changes. Orange documents the MIX2 interconnect. The selected path, private origin link, return route and test site are illustrative. Orange TPNET hands the request to MIX2. TPIX switches frames between MIX2 and Cloudflare. A cache miss opens a separate connection to Hetzner.",
       "outcome": "The report appears in the browser. Both caches can reuse it while fresh, and the browser has learned that the edge also supports HTTP/3.",
       "nodes": {
         "pc": [
@@ -57719,11 +57789,11 @@
           "o_ktw"
         ],
         "peer": [
-          "ISP interconnect",
+          "Orange border",
           "o_peer"
         ],
         "border": [
-          "Transit border",
+          "MIX2 border",
           "o_mix"
         ],
         "mix": [
@@ -57751,7 +57821,7 @@
           "hosting_cf"
         ],
         "edge": [
-          "Warsaw edge",
+          "Cloudflare edge",
           "hosting_cdn"
         ],
         "tcp": [
@@ -57787,17 +57857,39 @@
           "hops": [
             [
               "tcp",
-              "edge",
+              "peer",
               "Ethernet · MAC pc → home · 0x86DD · sender side",
-              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 6 · initial hop limit 64",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 6 · hop limit 64",
               "TCP 52144 → 443 · SYN · seq 11000 · 0 B · MSS 1432",
               "No data · synchronize sequence numbers",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
+              "Orange selects a route through MIX2 AS29535 and forwards to its border over their direct link."
+            ],
+            [
+              "peer",
+              "border",
+              "Ethernet · MAC peer → border · 0x86DD · sender side",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 6 · hop limit 57",
+              "TCP 52144 → 443 · SYN · seq 11000 · 0 B · MSS 1432",
+              "No data · synchronize sequence numbers",
+              "Ethernet FCS · CRC-32 · TCP checksum",
+              "The MIX2 border selects its TPIX-facing router for the Cloudflare prefix. The next frame is addressed to that router."
+            ],
+            [
+              "border",
+              "edge",
+              "Ethernet · MAC border → ix · 0x86DD · sender side",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 6 · hop limit 56",
+              "TCP 52144 → 443 · SYN · seq 11000 · 0 B · MSS 1432",
+              "No data · synchronize sequence numbers",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "The listener allocates connection state and chooses its own starting sequence number."
             ]
           ],
           "links": [
-            505
+            -1,
+            151,
+            -1
           ]
         },
         {
@@ -57807,17 +57899,39 @@
           "hops": [
             [
               "edge",
-              "tcp",
+              "border",
               "Ethernet · MAC edge → ingress · 0x86DD · sender side",
-              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 6 · initial hop limit 64",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 6 · hop limit 64",
               "TCP 443 → 52144 · SYN, ACK · seq 72000 · ack 11001 · 0 B · MSS 1432",
               "No data · acknowledge the client SYN",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
+              "The MIX2 border forwards the response across the direct interconnect to Orange."
+            ],
+            [
+              "border",
+              "peer",
+              "Ethernet · MAC border → peer · 0x86DD · sender side",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 6 · hop limit 60",
+              "TCP 443 → 52144 · SYN, ACK · seq 72000 · ack 11001 · 0 B · MSS 1432",
+              "No data · acknowledge the client SYN",
+              "Ethernet FCS · CRC-32 · TCP checksum",
+              "The packet re-enters Orange AS5617. Its border router follows the internal route to the subscriber prefix."
+            ],
+            [
+              "peer",
+              "tcp",
+              "Ethernet · MAC peer → ktw · 0x86DD · sender side",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 6 · hop limit 59",
+              "TCP 443 → 52144 · SYN, ACK · seq 72000 · ack 11001 · 0 B · MSS 1432",
+              "No data · acknowledge the client SYN",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "The client checks the acknowledgement and records the server’s starting number."
             ]
           ],
           "links": [
-            505
+            -1,
+            151,
+            -1
           ]
         },
         {
@@ -57827,17 +57941,39 @@
           "hops": [
             [
               "tcp",
-              "edge",
+              "peer",
               "Ethernet · MAC pc → home · 0x86DD · sender side",
-              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 6 · initial hop limit 64",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 6 · hop limit 64",
               "TCP 52144 → 443 · ACK · seq 11001 · ack 72001 · 0 B",
               "No data · final handshake ACK",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
+              "Orange selects a route through MIX2 AS29535 and forwards to its border over their direct link."
+            ],
+            [
+              "peer",
+              "border",
+              "Ethernet · MAC peer → border · 0x86DD · sender side",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 6 · hop limit 57",
+              "TCP 52144 → 443 · ACK · seq 11001 · ack 72001 · 0 B",
+              "No data · final handshake ACK",
+              "Ethernet FCS · CRC-32 · TCP checksum",
+              "The MIX2 border selects its TPIX-facing router for the Cloudflare prefix. The next frame is addressed to that router."
+            ],
+            [
+              "border",
+              "edge",
+              "Ethernet · MAC border → ix · 0x86DD · sender side",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 6 · hop limit 56",
+              "TCP 52144 → 443 · ACK · seq 11001 · ack 72001 · 0 B",
+              "No data · final handshake ACK",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "The server accepts the acknowledgement and enters the established state. It still needs a TLS handshake."
             ]
           ],
           "links": [
-            505
+            -1,
+            151,
+            -1
           ]
         },
         {
@@ -57847,17 +57983,39 @@
           "hops": [
             [
               "tls",
-              "edge",
+              "peer",
               "Ethernet · MAC pc → home · 0x86DD · sender side",
-              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 6 · initial hop limit 64",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 6 · hop limit 64",
               "TCP 52144 → 443 · ACK · seq 11001 · ack 72001 · 320 B",
               "ClientHello · SNI www.atlas.example · X25519 share · ALPN h2",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
+              "Orange selects a route through MIX2 AS29535 and forwards to its border over their direct link."
+            ],
+            [
+              "peer",
+              "border",
+              "Ethernet · MAC peer → border · 0x86DD · sender side",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 6 · hop limit 57",
+              "TCP 52144 → 443 · ACK · seq 11001 · ack 72001 · 320 B",
+              "ClientHello · SNI www.atlas.example · X25519 share · ALPN h2",
+              "Ethernet FCS · CRC-32 · TCP checksum",
+              "The MIX2 border selects its TPIX-facing router for the Cloudflare prefix. The next frame is addressed to that router."
+            ],
+            [
+              "border",
+              "edge",
+              "Ethernet · MAC border → ix · 0x86DD · sender side",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 6 · hop limit 56",
+              "TCP 52144 → 443 · ACK · seq 11001 · ack 72001 · 320 B",
+              "ClientHello · SNI www.atlas.example · X25519 share · ALPN h2",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "The server selects a matching certificate, a key share and compatible TLS parameters."
             ]
           ],
           "links": [
-            507
+            -1,
+            151,
+            -1
           ]
         },
         {
@@ -57867,17 +58025,39 @@
           "hops": [
             [
               "edge",
-              "tls",
+              "border",
               "Ethernet · MAC edge → ingress · 0x86DD · sender side",
-              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 6 · initial hop limit 64",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 6 · hop limit 64",
               "TCP 443 → 52144 · ACK · seq 72001 · ack 11321 · 127 B",
               "ServerHello · TLS 1.3 · X25519 · TLS_AES_128_GCM_SHA256",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
+              "The MIX2 border forwards the response across the direct interconnect to Orange."
+            ],
+            [
+              "border",
+              "peer",
+              "Ethernet · MAC border → peer · 0x86DD · sender side",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 6 · hop limit 60",
+              "TCP 443 → 52144 · ACK · seq 72001 · ack 11321 · 127 B",
+              "ServerHello · TLS 1.3 · X25519 · TLS_AES_128_GCM_SHA256",
+              "Ethernet FCS · CRC-32 · TCP checksum",
+              "The packet re-enters Orange AS5617. Its border router follows the internal route to the subscriber prefix."
+            ],
+            [
+              "peer",
+              "tls",
+              "Ethernet · MAC peer → ktw · 0x86DD · sender side",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 6 · hop limit 59",
+              "TCP 443 → 52144 · ACK · seq 72001 · ack 11321 · 127 B",
+              "ServerHello · TLS 1.3 · X25519 · TLS_AES_128_GCM_SHA256",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "The client derives handshake keys. It still has to verify who is at the other end."
             ]
           ],
           "links": [
-            507
+            -1,
+            151,
+            -1
           ]
         },
         {
@@ -57887,9 +58067,29 @@
           "hops": [
             [
               "edge",
-              "tls",
+              "border",
               "Ethernet · MAC edge → ingress · 0x86DD · sender side",
-              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 6 · initial hop limit 64",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 6 · hop limit 64",
+              "TCP 443 → 52144 · ACK · seq 72128 · ack 11321 · 960 B",
+              "TLS ciphertext · endpoints decode EncryptedExtensions (h2), Certificate, CertificateVerify, Finished",
+              "Ethernet FCS · CRC-32 · TLS record · 16-byte authentication tag",
+              "The MIX2 border forwards the response across the direct interconnect to Orange."
+            ],
+            [
+              "border",
+              "peer",
+              "Ethernet · MAC border → peer · 0x86DD · sender side",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 6 · hop limit 60",
+              "TCP 443 → 52144 · ACK · seq 72128 · ack 11321 · 960 B",
+              "TLS ciphertext · endpoints decode EncryptedExtensions (h2), Certificate, CertificateVerify, Finished",
+              "Ethernet FCS · CRC-32 · TLS record · 16-byte authentication tag",
+              "The packet re-enters Orange AS5617. Its border router follows the internal route to the subscriber prefix."
+            ],
+            [
+              "peer",
+              "tls",
+              "Ethernet · MAC peer → ktw · 0x86DD · sender side",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 6 · hop limit 59",
               "TCP 443 → 52144 · ACK · seq 72128 · ack 11321 · 960 B",
               "TLS ciphertext · endpoints decode EncryptedExtensions (h2), Certificate, CertificateVerify, Finished",
               "Ethernet FCS · CRC-32 · TLS record · 16-byte authentication tag",
@@ -57897,7 +58097,9 @@
             ]
           ],
           "links": [
-            507
+            -1,
+            151,
+            -1
           ]
         },
         {
@@ -57907,9 +58109,29 @@
           "hops": [
             [
               "tls",
-              "edge",
+              "peer",
               "Ethernet · MAC pc → home · 0x86DD · sender side",
-              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 6 · initial hop limit 64",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 6 · hop limit 64",
+              "TCP 52144 → 443 · ACK · seq 11321 · ack 73088 · 58 B",
+              "TLS ciphertext · endpoints decode Client Finished · handshake keys",
+              "Ethernet FCS · CRC-32 · TLS record · 16-byte authentication tag",
+              "Orange selects a route through MIX2 AS29535 and forwards to its border over their direct link."
+            ],
+            [
+              "peer",
+              "border",
+              "Ethernet · MAC peer → border · 0x86DD · sender side",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 6 · hop limit 57",
+              "TCP 52144 → 443 · ACK · seq 11321 · ack 73088 · 58 B",
+              "TLS ciphertext · endpoints decode Client Finished · handshake keys",
+              "Ethernet FCS · CRC-32 · TLS record · 16-byte authentication tag",
+              "The MIX2 border selects its TPIX-facing router for the Cloudflare prefix. The next frame is addressed to that router."
+            ],
+            [
+              "border",
+              "edge",
+              "Ethernet · MAC border → ix · 0x86DD · sender side",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 6 · hop limit 56",
               "TCP 52144 → 443 · ACK · seq 11321 · ack 73088 · 58 B",
               "TLS ciphertext · endpoints decode Client Finished · handshake keys",
               "Ethernet FCS · CRC-32 · TLS record · 16-byte authentication tag",
@@ -57917,7 +58139,9 @@
             ]
           ],
           "links": [
-            507
+            -1,
+            151,
+            -1
           ]
         },
         {
@@ -57927,9 +58151,29 @@
           "hops": [
             [
               "tls",
-              "edge",
+              "peer",
               "Ethernet · MAC pc → home · 0x86DD · sender side",
-              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 6 · initial hop limit 64",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 6 · hop limit 64",
+              "TCP 52144 → 443 · ACK · seq 11379 · ack 73088 · 55 B",
+              "TLS ciphertext · endpoints decode HTTP/2 client preface · SETTINGS on stream 0 · empty settings list",
+              "Ethernet FCS · CRC-32 · TLS record · 16-byte authentication tag",
+              "Orange selects a route through MIX2 AS29535 and forwards to its border over their direct link."
+            ],
+            [
+              "peer",
+              "border",
+              "Ethernet · MAC peer → border · 0x86DD · sender side",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 6 · hop limit 57",
+              "TCP 52144 → 443 · ACK · seq 11379 · ack 73088 · 55 B",
+              "TLS ciphertext · endpoints decode HTTP/2 client preface · SETTINGS on stream 0 · empty settings list",
+              "Ethernet FCS · CRC-32 · TLS record · 16-byte authentication tag",
+              "The MIX2 border selects its TPIX-facing router for the Cloudflare prefix. The next frame is addressed to that router."
+            ],
+            [
+              "border",
+              "edge",
+              "Ethernet · MAC border → ix · 0x86DD · sender side",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 6 · hop limit 56",
               "TCP 52144 → 443 · ACK · seq 11379 · ack 73088 · 55 B",
               "TLS ciphertext · endpoints decode HTTP/2 client preface · SETTINGS on stream 0 · empty settings list",
               "Ethernet FCS · CRC-32 · TLS record · 16-byte authentication tag",
@@ -57937,7 +58181,9 @@
             ]
           ],
           "links": [
-            507
+            -1,
+            151,
+            -1
           ]
         },
         {
@@ -57947,9 +58193,29 @@
           "hops": [
             [
               "edge",
-              "tls",
+              "border",
               "Ethernet · MAC edge → ingress · 0x86DD · sender side",
-              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 6 · initial hop limit 64",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 6 · hop limit 64",
+              "TCP 443 → 52144 · ACK · seq 73088 · ack 11434 · 40 B",
+              "TLS ciphertext · endpoints decode HTTP/2 stream 0 · SETTINGS followed by SETTINGS ACK",
+              "Ethernet FCS · CRC-32 · TLS record · 16-byte authentication tag",
+              "The MIX2 border forwards the response across the direct interconnect to Orange."
+            ],
+            [
+              "border",
+              "peer",
+              "Ethernet · MAC border → peer · 0x86DD · sender side",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 6 · hop limit 60",
+              "TCP 443 → 52144 · ACK · seq 73088 · ack 11434 · 40 B",
+              "TLS ciphertext · endpoints decode HTTP/2 stream 0 · SETTINGS followed by SETTINGS ACK",
+              "Ethernet FCS · CRC-32 · TLS record · 16-byte authentication tag",
+              "The packet re-enters Orange AS5617. Its border router follows the internal route to the subscriber prefix."
+            ],
+            [
+              "peer",
+              "tls",
+              "Ethernet · MAC peer → ktw · 0x86DD · sender side",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 6 · hop limit 59",
               "TCP 443 → 52144 · ACK · seq 73088 · ack 11434 · 40 B",
               "TLS ciphertext · endpoints decode HTTP/2 stream 0 · SETTINGS followed by SETTINGS ACK",
               "Ethernet FCS · CRC-32 · TLS record · 16-byte authentication tag",
@@ -57957,7 +58223,9 @@
             ]
           ],
           "links": [
-            507
+            -1,
+            151,
+            -1
           ]
         },
         {
@@ -58083,7 +58351,7 @@
               "TCP 52144 → 443 · ACK · seq 11434 · ack 73128 · 106 B",
               "TLS ciphertext · endpoints decode SETTINGS ACK · HEADERS stream 1 · GET https://www.atlas.example/report · END_HEADERS, END_STREAM",
               "Ethernet FCS · CRC-32 · TLS record · 16-byte authentication tag",
-              "The ISP has selected a route through AS29535. The interconnect router forwards to the transit border over their direct link."
+              "Orange selects a route through MIX2 AS29535 and forwards to its border over their direct link."
             ],
             [
               "peer",
@@ -58093,7 +58361,7 @@
               "TCP 52144 → 443 · ACK · seq 11434 · ack 73128 · 106 B",
               "TLS ciphertext · endpoints decode SETTINGS ACK · HEADERS stream 1 · GET https://www.atlas.example/report · END_HEADERS, END_STREAM",
               "Ethernet FCS · CRC-32 · TLS record · 16-byte authentication tag",
-              "The transit border selects the exchange-facing router for the CDN prefix. The next frame is addressed to that router."
+              "The MIX2 border selects its TPIX-facing router for the Cloudflare prefix. The next frame is addressed to that router."
             ],
             [
               "border",
@@ -58196,17 +58464,39 @@
           "hops": [
             [
               "edge",
-              "tcp",
+              "border",
               "Ethernet · MAC edge → ingress · 0x86DD · sender side",
-              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 6 · initial hop limit 64",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 6 · hop limit 64",
               "TCP 443 → 52144 · ACK · seq 73128 · ack 11540 · 0 B",
               "No data · cumulative TCP ACK",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
+              "The MIX2 border forwards the response across the direct interconnect to Orange."
+            ],
+            [
+              "border",
+              "peer",
+              "Ethernet · MAC border → peer · 0x86DD · sender side",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 6 · hop limit 60",
+              "TCP 443 → 52144 · ACK · seq 73128 · ack 11540 · 0 B",
+              "No data · cumulative TCP ACK",
+              "Ethernet FCS · CRC-32 · TCP checksum",
+              "The packet re-enters Orange AS5617. Its border router follows the internal route to the subscriber prefix."
+            ],
+            [
+              "peer",
+              "tcp",
+              "Ethernet · MAC peer → ktw · 0x86DD · sender side",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 6 · hop limit 59",
+              "TCP 443 → 52144 · ACK · seq 73128 · ack 11540 · 0 B",
+              "No data · cumulative TCP ACK",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "The laptop can retire the transmitted bytes. Stream 1 still needs a response."
             ]
           ],
           "links": [
-            505
+            -1,
+            151,
+            -1
           ]
         },
         {
@@ -58241,7 +58531,7 @@
               "IPv6 · 2001:db8:30::80 → 2001:db8:21::80 · NH 6 · initial hop limit 64",
               "TCP 443 → 54321 · ACK · seq 13020 · ack 9127 · 0 B",
               "No data · cumulative TCP ACK",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "The edge keeps the link between upstream stream 7 and browser stream 1."
             ]
           ],
@@ -58261,7 +58551,7 @@
               "IPv6 · 2001:db8:31::80 → 2001:db8:40::10 · NH 6 · hop limit 64",
               "TCP 55012 → 443 · SYN · seq 3000 · 0 B · MSS 1432",
               "No data · synchronize sequence numbers",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "The CDN border forwards this new flow over private peering to the hosting network."
             ],
             [
@@ -58271,7 +58561,7 @@
               "IPv6 · 2001:db8:31::80 → 2001:db8:40::10 · NH 6 · hop limit 63",
               "TCP 55012 → 443 · SYN · seq 3000 · 0 B · MSS 1432",
               "No data · synchronize sequence numbers",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "The hosting border routes the packet towards NGINX. Its internal backbone is condensed to a single link here."
             ],
             [
@@ -58281,7 +58571,7 @@
               "IPv6 · 2001:db8:31::80 → 2001:db8:40::10 · NH 6 · hop limit 62",
               "TCP 55012 → 443 · SYN · seq 3000 · 0 B · MSS 1432",
               "No data · synchronize sequence numbers",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "The listener allocates connection state and chooses its own starting sequence number."
             ]
           ],
@@ -58303,7 +58593,7 @@
               "IPv6 · 2001:db8:40::10 → 2001:db8:31::80 · NH 6 · hop limit 64",
               "TCP 443 → 55012 · SYN, ACK · seq 44000 · ack 3001 · 0 B · MSS 1432",
               "No data · acknowledge the client SYN",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "The hosting border looks up the route to the upper cache and sends the reply across the private link."
             ],
             [
@@ -58313,7 +58603,7 @@
               "IPv6 · 2001:db8:40::10 → 2001:db8:31::80 · NH 6 · hop limit 63",
               "TCP 443 → 55012 · SYN, ACK · seq 44000 · ack 3001 · 0 B · MSS 1432",
               "No data · acknowledge the client SYN",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "The CDN border routes the reply back to the upper cache using its internal prefix."
             ],
             [
@@ -58323,7 +58613,7 @@
               "IPv6 · 2001:db8:40::10 → 2001:db8:31::80 · NH 6 · hop limit 62",
               "TCP 443 → 55012 · SYN, ACK · seq 44000 · ack 3001 · 0 B · MSS 1432",
               "No data · acknowledge the client SYN",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "The client checks the acknowledgement and records the server’s starting number."
             ]
           ],
@@ -58345,7 +58635,7 @@
               "IPv6 · 2001:db8:31::80 → 2001:db8:40::10 · NH 6 · hop limit 64",
               "TCP 55012 → 443 · ACK · seq 3001 · ack 44001 · 0 B",
               "No data · final handshake ACK",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "The CDN border forwards this new flow over private peering to the hosting network."
             ],
             [
@@ -58355,7 +58645,7 @@
               "IPv6 · 2001:db8:31::80 → 2001:db8:40::10 · NH 6 · hop limit 63",
               "TCP 55012 → 443 · ACK · seq 3001 · ack 44001 · 0 B",
               "No data · final handshake ACK",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "The hosting border routes the packet towards NGINX. Its internal backbone is condensed to a single link here."
             ],
             [
@@ -58365,7 +58655,7 @@
               "IPv6 · 2001:db8:31::80 → 2001:db8:40::10 · NH 6 · hop limit 62",
               "TCP 55012 → 443 · ACK · seq 3001 · ack 44001 · 0 B",
               "No data · final handshake ACK",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "The server accepts the acknowledgement and enters the established state. It still needs a TLS handshake."
             ]
           ],
@@ -58387,7 +58677,7 @@
               "IPv6 · 2001:db8:31::80 → 2001:db8:40::10 · NH 6 · hop limit 64",
               "TCP 55012 → 443 · ACK · seq 3001 · ack 44001 · 320 B",
               "ClientHello · SNI origin.atlas.example · X25519 share · ALPN http/1.1",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "The CDN border forwards this new flow over private peering to the hosting network."
             ],
             [
@@ -58397,7 +58687,7 @@
               "IPv6 · 2001:db8:31::80 → 2001:db8:40::10 · NH 6 · hop limit 63",
               "TCP 55012 → 443 · ACK · seq 3001 · ack 44001 · 320 B",
               "ClientHello · SNI origin.atlas.example · X25519 share · ALPN http/1.1",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "The hosting border routes the packet towards NGINX. Its internal backbone is condensed to a single link here."
             ],
             [
@@ -58407,7 +58697,7 @@
               "IPv6 · 2001:db8:31::80 → 2001:db8:40::10 · NH 6 · hop limit 62",
               "TCP 55012 → 443 · ACK · seq 3001 · ack 44001 · 320 B",
               "ClientHello · SNI origin.atlas.example · X25519 share · ALPN http/1.1",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "The server selects a matching certificate, a key share and compatible TLS parameters."
             ]
           ],
@@ -58429,7 +58719,7 @@
               "IPv6 · 2001:db8:40::10 → 2001:db8:31::80 · NH 6 · hop limit 64",
               "TCP 443 → 55012 · ACK · seq 44001 · ack 3321 · 127 B",
               "ServerHello · TLS 1.3 · X25519 · TLS_AES_128_GCM_SHA256",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "The hosting border looks up the route to the upper cache and sends the reply across the private link."
             ],
             [
@@ -58439,7 +58729,7 @@
               "IPv6 · 2001:db8:40::10 → 2001:db8:31::80 · NH 6 · hop limit 63",
               "TCP 443 → 55012 · ACK · seq 44001 · ack 3321 · 127 B",
               "ServerHello · TLS 1.3 · X25519 · TLS_AES_128_GCM_SHA256",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "The CDN border routes the reply back to the upper cache using its internal prefix."
             ],
             [
@@ -58449,7 +58739,7 @@
               "IPv6 · 2001:db8:40::10 → 2001:db8:31::80 · NH 6 · hop limit 62",
               "TCP 443 → 55012 · ACK · seq 44001 · ack 3321 · 127 B",
               "ServerHello · TLS 1.3 · X25519 · TLS_AES_128_GCM_SHA256",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "The client derives handshake keys. It still has to verify who is at the other end."
             ]
           ],
@@ -58639,7 +58929,7 @@
               "IPv6 · 2001:db8:31::80 → 2001:db8:40::10 · NH 6 · hop limit 64",
               "TCP 55012 → 443 · ACK · seq 3491 · ack 45496 · 0 B",
               "No data · cumulative TCP ACK",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "The CDN border forwards this new flow over private peering to the hosting network."
             ],
             [
@@ -58649,7 +58939,7 @@
               "IPv6 · 2001:db8:31::80 → 2001:db8:40::10 · NH 6 · hop limit 63",
               "TCP 55012 → 443 · ACK · seq 3491 · ack 45496 · 0 B",
               "No data · cumulative TCP ACK",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "The hosting border routes the packet towards NGINX. Its internal backbone is condensed to a single link here."
             ],
             [
@@ -58659,7 +58949,7 @@
               "IPv6 · 2001:db8:31::80 → 2001:db8:40::10 · NH 6 · hop limit 62",
               "TCP 55012 → 443 · ACK · seq 3491 · ack 45496 · 0 B",
               "No data · cumulative TCP ACK",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "NGINX can release the acknowledged TCP bytes. It has no connection to the original browser."
             ]
           ],
@@ -58701,7 +58991,7 @@
               "IPv6 · 2001:db8:21::80 → 2001:db8:30::80 · NH 6 · initial hop limit 64",
               "TCP 54321 → 443 · ACK · seq 9127 · ack 13304 · 0 B",
               "No data · cumulative TCP ACK",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "The upper cache retires the acknowledged bytes. Its copy stays available until it becomes stale."
             ]
           ],
@@ -58782,7 +59072,7 @@
               "TCP 443 → 52144 · ACK · seq 73128 · ack 11540 · 316 B",
               "TLS ciphertext · endpoints decode Stream 1 · HEADERS status 200 · max-age=60 · ETag \"r7\" · Alt-Svc h3=\":443\" · DATA 184 B · END_STREAM",
               "Ethernet FCS · CRC-32 · TLS record · 16-byte authentication tag",
-              "The transit border forwards the response across the direct interconnect to the subscriber’s ISP."
+              "The MIX2 border forwards the response across the direct interconnect to Orange."
             ],
             [
               "border",
@@ -58792,7 +59082,7 @@
               "TCP 443 → 52144 · ACK · seq 73128 · ack 11540 · 316 B",
               "TLS ciphertext · endpoints decode Stream 1 · HEADERS status 200 · max-age=60 · ETag \"r7\" · Alt-Svc h3=\":443\" · DATA 184 B · END_STREAM",
               "Ethernet FCS · CRC-32 · TLS record · 16-byte authentication tag",
-              "The packet re-enters the access provider. The interconnect router follows its internal route to the subscriber prefix."
+              "The packet re-enters Orange AS5617. Its border router follows the internal route to the subscriber prefix."
             ],
             [
               "peer",
@@ -58945,21 +59235,47 @@
           "hops": [
             [
               "tcp",
-              "edge",
+              "peer",
               "Ethernet · MAC pc → home · 0x86DD · sender side",
-              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 6 · initial hop limit 64",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 6 · hop limit 64",
               "TCP 52144 → 443 · ACK · seq 11540 · ack 73444 · 0 B",
               "No data · cumulative TCP ACK",
-              "Ethernet FCS · CRC-32",
+              "Ethernet FCS · CRC-32 · TCP checksum",
+              "Orange selects a route through MIX2 AS29535 and forwards to its border over their direct link."
+            ],
+            [
+              "peer",
+              "border",
+              "Ethernet · MAC peer → border · 0x86DD · sender side",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 6 · hop limit 57",
+              "TCP 52144 → 443 · ACK · seq 11540 · ack 73444 · 0 B",
+              "No data · cumulative TCP ACK",
+              "Ethernet FCS · CRC-32 · TCP checksum",
+              "The MIX2 border selects its TPIX-facing router for the Cloudflare prefix. The next frame is addressed to that router."
+            ],
+            [
+              "border",
+              "edge",
+              "Ethernet · MAC border → ix · 0x86DD · sender side",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 6 · hop limit 56",
+              "TCP 52144 → 443 · ACK · seq 11540 · ack 73444 · 0 B",
+              "No data · cumulative TCP ACK",
+              "Ethernet FCS · CRC-32 · TCP checksum",
               "The edge retires the acknowledged bytes. The browser may reuse this connection for another request."
             ]
           ],
           "links": [
-            505
+            -1,
+            151,
+            -1
           ]
         }
       ],
       "sources": [
+        [
+          "Orange · AS5617 to MIX2 and Cloudflare at TPIX",
+          "https://hurt-orange.pl/tpix/informacje-techniczne/konfiguracja-uslug/"
+        ],
         [
           "TCP · RFC 9293",
           "https://www.rfc-editor.org/rfc/rfc9293.html"
@@ -59013,6 +59329,11 @@
           "https://docs.hetzner.com/general/infrastructure-and-availability/data-centers-and-connection/"
         ]
       ],
+      "routing": {
+        "kind": "public",
+        "note": "TPIX switches frames between networks",
+        "extra": []
+      },
       "asns": {
         "bng": 5617,
         "metro": 5617,
@@ -59041,7 +59362,7 @@
       "title": "Plug in an office PC",
       "category": "Access",
       "intro": "You connect a PC by Ethernet. It has no IPv4 address yet. How does it find and reach its first router?",
-      "assumptions": "Example campus with a wired staff port in VLAN 10. The link is up and the port is authorised. Kea runs on a separate server subnet with working neighbour entries. The relay preserves the server IP in client-facing replies.",
+      "assumptions": "The authorised staff port is in VLAN 10. The relay reaches Kea on another campus subnet and preserves the server IP in replies. Crossing this subnet boundary stays inside the office network. There is no AS handoff.",
       "outcome": "The PC holds 10.20.10.42/24 and the gateway answers. Internet access and the configured DNS service still need their own tests.",
       "sources": [
         [
@@ -59474,14 +59795,19 @@
             -1
           ]
         }
-      ]
+      ],
+      "routing": {
+        "kind": "local",
+        "note": "Campus LAN · DHCP relay",
+        "extra": []
+      }
     },
     {
       "id": "send-email",
       "title": "Send email across providers",
       "category": "Messaging",
-      "intro": "You send Leo an email asking “Noon?”. Your provider queues the note, another provider delivers it and Leo’s mail app fetches a copy.",
-      "assumptions": "Gmail and Fastmail illustrate submission and retrieval roles. The domains, provider internals and routes are examples. Submission, queue, LMTP and IMAP sessions are already secure and authenticated. Leo has selected Inbox. DNS answers are cached. Long arrows show the last Ethernet hop. TLS flights and mail headers are shortened. Routine TCP ACKs and connection closure are omitted. Google AS15169 represents Gmail in this example. The path between mail providers is condensed and their internal routing is private.",
+      "intro": "You send “Noon?” through Gmail. Follow the SMTP transfer into Fastmail and the separate IMAP connection to Leo’s inbox.",
+      "assumptions": "You use Orange and Leo uses INEA. Client labels identify access networks. Google’s queue uses an internal resolver with cached answers. Submission, queue, LMTP and IMAP sessions are already secure and authenticated. Leo has selected Inbox.\n\nOn 21 Dec 2026, smtp.gmail.com resolved into 142.251.127.0/24 (Google AS15169). A Fastmail MX and imap.fastmail.com returned addresses in 103.168.172.0/24 (Fastmail AS151847). On 19 Dec at 08:00 UTC, 359 of 372 RIS paths for the latter prefix ended in AS13335 → AS151847. Fastmail documented inbound Cloudflare Magic Transit in 2023.\n\nWe infer this ingress for SMTP and IMAP. Actual paths, including replies, can differ. Long arrows condense transit and show the final Ethernet frame. The addresses, domains and internal links are examples. Tunnel headers, routine ACKs and parts of TLS and mail headers are omitted.",
       "outcome": "Leo’s app has the message. Each provider could process its own copy. The separate TLS sessions protected each transfer without providing end-to-end message encryption.",
       "sources": [
         [
@@ -59495,6 +59821,38 @@
         [
           "Fastmail · IMAP settings",
           "https://www.fastmail.com/help/articles/1500000278342/"
+        ],
+        [
+          "Fastmail · How inbound Magic Transit works",
+          "https://www.fastmail.com/blog/partial-outage-on-30-june-2023/"
+        ],
+        [
+          "Google Public DNS · smtp.gmail.com (current IPv4)",
+          "https://dns.google/resolve?name=smtp.gmail.com&type=A"
+        ],
+        [
+          "Google Public DNS · in1-smtp.messagingengine.com (current IPv4)",
+          "https://dns.google/resolve?name=in1-smtp.messagingengine.com&type=A"
+        ],
+        [
+          "Google Public DNS · imap.fastmail.com (current IPv4)",
+          "https://dns.google/resolve?name=imap.fastmail.com&type=A"
+        ],
+        [
+          "RIPE RIS · 142.251.127.0/24 on 19 Dec 2026",
+          "https://stat.ripe.net/data/bgp-state/data.json?resource=142.251.127.0/24&timestamp=2026-12-19T08:00:00"
+        ],
+        [
+          "RIPE RIS · 103.168.172.0/24 on 19 Dec 2026",
+          "https://stat.ripe.net/data/bgp-state/data.json?resource=103.168.172.0/24&timestamp=2026-12-19T08:00:00"
+        ],
+        [
+          "RIPEstat · Orange Polska AS5617",
+          "https://stat.ripe.net/data/as-overview/data.json?resource=AS5617"
+        ],
+        [
+          "RIPE Database · INEA AS13110 and AS5617 policy",
+          "https://rest.db.ripe.net/ripe/aut-num/AS13110.json"
         ],
         [
           "SMTP and MX selection · RFC 5321",
@@ -59523,10 +59881,6 @@
         [
           "TLS 1.3 · RFC 8446",
           "https://datatracker.ietf.org/doc/html/rfc8446"
-        ],
-        [
-          "TPIX · Google AS15169",
-          "https://hurt-orange.pl/tpix/uczestnicy-tpix/"
         ]
       ],
       "nodes": {
@@ -59535,19 +59889,23 @@
           "access_home"
         ],
         "send": [
-          "Submission server",
+          "Gmail submission",
           "hosting_submit"
         ],
         "mta": [
-          "Outgoing mail queue",
+          "Gmail queue",
           "hosting_mta"
         ],
         "dns": [
-          "DNS resolver",
-          "dns_public"
+          "Internal resolver",
+          ""
+        ],
+        "shield": [
+          "Cloudflare transit",
+          ""
         ],
         "mx": [
-          "Recipient mail exchanger",
+          "Fastmail MX",
           "hosting_mx"
         ],
         "store": [
@@ -59555,7 +59913,7 @@
           "hosting_store"
         ],
         "imap": [
-          "IMAP frontend",
+          "Fastmail IMAP",
           "hosting_imap"
         ],
         "reader": [
@@ -59572,7 +59930,7 @@
             [
               "pc",
               "send",
-              "Ethernet · Last router MAC → Submission server MAC · 0x0800",
+              "Ethernet · Last router MAC → Gmail submission MAC · 0x0800",
               "IPv4 · 192.0.2.10 → 192.0.2.20 · TTL 53",
               "TCP · 52100 → 465 · ACK · seq 20001 · ack 90001 · 54 B",
               "TLS application ciphertext · endpoint decodes MAIL FROM:<ana@sender.example>",
@@ -59612,7 +59970,7 @@
             [
               "pc",
               "send",
-              "Ethernet · Last router MAC → Submission server MAC · 0x0800",
+              "Ethernet · Last router MAC → Gmail submission MAC · 0x0800",
               "IPv4 · 192.0.2.10 → 192.0.2.20 · TTL 53",
               "TCP · 52100 → 465 · ACK · seq 20055 · ack 90037 · 52 B",
               "TLS application ciphertext · endpoint decodes RCPT TO:<leo@reader.example>",
@@ -59652,7 +60010,7 @@
             [
               "pc",
               "send",
-              "Ethernet · Last router MAC → Submission server MAC · 0x0800",
+              "Ethernet · Last router MAC → Gmail submission MAC · 0x0800",
               "IPv4 · 192.0.2.10 → 192.0.2.20 · TTL 53",
               "TCP · 52100 → 465 · ACK · seq 20107 · ack 90073 · 28 B",
               "TLS application ciphertext · endpoint decodes DATA",
@@ -59692,7 +60050,7 @@
             [
               "pc",
               "send",
-              "Ethernet · Last router MAC → Submission server MAC · 0x0800",
+              "Ethernet · Last router MAC → Gmail submission MAC · 0x0800",
               "IPv4 · 192.0.2.10 → 192.0.2.20 · TTL 53",
               "TCP · 52100 → 465 · ACK · seq 20135 · ack 90131 · 171 B",
               "TLS application ciphertext · endpoint decodes Subject: Lunch · body “Noon?” · terminating dot",
@@ -59712,7 +60070,7 @@
             [
               "send",
               "mta",
-              "Ethernet · Submission server MAC → Outgoing mail queue MAC · 0x0800",
+              "Ethernet · Gmail submission MAC → Gmail queue MAC · 0x0800",
               "IPv4 · 192.0.2.20 → 192.0.2.25 · TTL 64",
               "TCP · 51101 → 8443 · ACK · seq 20001 · ack 90001 · 387 B",
               "TLS application ciphertext · endpoint decodes Internal enqueue · job 72 · envelope and message",
@@ -59732,7 +60090,7 @@
             [
               "mta",
               "send",
-              "Ethernet · Outgoing mail queue MAC → Submission server MAC · 0x0800",
+              "Ethernet · Gmail queue MAC → Gmail submission MAC · 0x0800",
               "IPv4 · 192.0.2.25 → 192.0.2.20 · TTL 64",
               "TCP · 8443 → 51101 · ACK · seq 90001 · ack 20388 · 37 B",
               "TLS application ciphertext · endpoint decodes Job 72 stored",
@@ -59772,8 +60130,8 @@
             [
               "mta",
               "dns",
-              "Ethernet · Last router MAC → DNS resolver MAC · 0x0800",
-              "IPv4 · 192.0.2.25 → 192.0.2.53 · TTL 53",
+              "Ethernet · Gmail queue MAC → Internal resolver MAC · 0x0800",
+              "IPv4 · 192.0.2.25 → 192.0.2.53 · TTL 64",
               "UDP · 53133 → 53",
               "DNS · ID 0xb712 · RD=1 · MX reader.example.",
               "Ethernet FCS · CRC-32",
@@ -59792,8 +60150,8 @@
             [
               "dns",
               "mta",
-              "Ethernet · Last router MAC → Outgoing mail queue MAC · 0x0800",
-              "IPv4 · 192.0.2.53 → 192.0.2.25 · TTL 54",
+              "Ethernet · Internal resolver MAC → Gmail queue MAC · 0x0800",
+              "IPv4 · 192.0.2.53 → 192.0.2.25 · TTL 64",
               "UDP · 53 → 53133",
               "DNS · ID 0xb712 · QR=1 · RD=1 · RA=1 · NOERROR · MX 10 mx1.reader.example. · MX 20 mx2.reader.example. · TTL 300 s",
               "Ethernet FCS · CRC-32",
@@ -59812,8 +60170,8 @@
             [
               "mta",
               "dns",
-              "Ethernet · Last router MAC → DNS resolver MAC · 0x0800",
-              "IPv4 · 192.0.2.25 → 192.0.2.53 · TTL 53",
+              "Ethernet · Gmail queue MAC → Internal resolver MAC · 0x0800",
+              "IPv4 · 192.0.2.25 → 192.0.2.53 · TTL 64",
               "UDP · 53134 → 53",
               "DNS · ID 0xf114 · RD=1 · A mx1.reader.example.",
               "Ethernet FCS · CRC-32",
@@ -59832,8 +60190,8 @@
             [
               "dns",
               "mta",
-              "Ethernet · Last router MAC → Outgoing mail queue MAC · 0x0800",
-              "IPv4 · 192.0.2.53 → 192.0.2.25 · TTL 54",
+              "Ethernet · Internal resolver MAC → Gmail queue MAC · 0x0800",
+              "IPv4 · 192.0.2.53 → 192.0.2.25 · TTL 64",
               "UDP · 53 → 53134",
               "DNS · ID 0xf114 · QR=1 · RD=1 · RA=1 · NOERROR · A 198.51.100.25 · TTL 300 s",
               "Ethernet FCS · CRC-32",
@@ -59847,12 +60205,22 @@
         {
           "phase": "Open an SMTP relay",
           "name": "Open TCP port 25",
-          "story": "The separate server-to-server connection begins.",
+          "story": "Gmail starts a new connection to Fastmail’s MX. In this example the SYN enters Cloudflare’s Magic Transit network first.",
           "hops": [
             [
               "mta",
+              "shield",
+              "Ethernet · Upstream router MAC → Cloudflare transit MAC · 0x0800",
+              "IPv4 · 192.0.2.25 → 198.51.100.25 · TTL 54",
+              "TCP · 54022 → 25 · SYN · seq 44100 · 0 B",
+              "No application bytes",
+              "Ethernet FCS · CRC-32",
+              "Cloudflare filters traffic for Fastmail’s prefix and forwards this IP packet. The TCP connection still ends at Fastmail."
+            ],
+            [
+              "shield",
               "mx",
-              "Ethernet · Last router MAC → Recipient mail exchanger MAC · 0x0800",
+              "Ethernet · Fastmail router MAC → Fastmail MX MAC · 0x0800",
               "IPv4 · 192.0.2.25 → 198.51.100.25 · TTL 53",
               "TCP · 54022 → 25 · SYN · seq 44100 · 0 B",
               "No application bytes",
@@ -59861,18 +60229,19 @@
             ]
           ],
           "links": [
-            437
+            -1,
+            -1
           ]
         },
         {
           "phase": "Open an SMTP relay",
           "name": "Answer the connection",
-          "story": "The receiving system acknowledges the sender’s SYN.",
+          "story": "Fastmail acknowledges the SYN. The return route to Google is unknown and shown as one span.",
           "hops": [
             [
               "mx",
               "mta",
-              "Ethernet · Last router MAC → Outgoing mail queue MAC · 0x0800",
+              "Ethernet · Last router MAC → Gmail queue MAC · 0x0800",
               "IPv4 · 198.51.100.25 → 192.0.2.25 · TTL 54",
               "TCP · 25 → 54022 · SYN, ACK · seq 76200 · ack 44101 · 0 B",
               "No application bytes",
@@ -59891,8 +60260,18 @@
           "hops": [
             [
               "mta",
+              "shield",
+              "Ethernet · Upstream router MAC → Cloudflare transit MAC · 0x0800",
+              "IPv4 · 192.0.2.25 → 198.51.100.25 · TTL 54",
+              "TCP · 54022 → 25 · ACK · seq 44101 · ack 76201 · 0 B",
+              "No application bytes",
+              "Ethernet FCS · CRC-32",
+              "Cloudflare filters traffic for Fastmail’s prefix and forwards this IP packet. The TCP connection still ends at Fastmail."
+            ],
+            [
+              "shield",
               "mx",
-              "Ethernet · Last router MAC → Recipient mail exchanger MAC · 0x0800",
+              "Ethernet · Fastmail router MAC → Fastmail MX MAC · 0x0800",
               "IPv4 · 192.0.2.25 → 198.51.100.25 · TTL 53",
               "TCP · 54022 → 25 · ACK · seq 44101 · ack 76201 · 0 B",
               "No application bytes",
@@ -59901,7 +60280,8 @@
             ]
           ],
           "links": [
-            437
+            -1,
+            -1
           ]
         },
         {
@@ -59912,7 +60292,7 @@
             [
               "mx",
               "mta",
-              "Ethernet · Last router MAC → Outgoing mail queue MAC · 0x0800",
+              "Ethernet · Last router MAC → Gmail queue MAC · 0x0800",
               "IPv4 · 198.51.100.25 → 192.0.2.25 · TTL 54",
               "TCP · 25 → 54022 · ACK · seq 76201 · ack 44101 · 30 B",
               "220 mx1.reader.example ESMTP",
@@ -59931,8 +60311,18 @@
           "hops": [
             [
               "mta",
+              "shield",
+              "Ethernet · Upstream router MAC → Cloudflare transit MAC · 0x0800",
+              "IPv4 · 192.0.2.25 → 198.51.100.25 · TTL 54",
+              "TCP · 54022 → 25 · ACK · seq 44101 · ack 76231 · 25 B",
+              "EHLO out.sender.example",
+              "Ethernet FCS · CRC-32",
+              "Cloudflare filters traffic for Fastmail’s prefix and forwards this IP packet. The TCP connection still ends at Fastmail."
+            ],
+            [
+              "shield",
               "mx",
-              "Ethernet · Last router MAC → Recipient mail exchanger MAC · 0x0800",
+              "Ethernet · Fastmail router MAC → Fastmail MX MAC · 0x0800",
               "IPv4 · 192.0.2.25 → 198.51.100.25 · TTL 53",
               "TCP · 54022 → 25 · ACK · seq 44101 · ack 76231 · 25 B",
               "EHLO out.sender.example",
@@ -59941,7 +60331,8 @@
             ]
           ],
           "links": [
-            437
+            -1,
+            -1
           ]
         },
         {
@@ -59952,7 +60343,7 @@
             [
               "mx",
               "mta",
-              "Ethernet · Last router MAC → Outgoing mail queue MAC · 0x0800",
+              "Ethernet · Last router MAC → Gmail queue MAC · 0x0800",
               "IPv4 · 198.51.100.25 → 192.0.2.25 · TTL 54",
               "TCP · 25 → 54022 · ACK · seq 76231 · ack 44126 · 38 B",
               "250-mx1.reader.example · 250 STARTTLS",
@@ -59971,8 +60362,18 @@
           "hops": [
             [
               "mta",
+              "shield",
+              "Ethernet · Upstream router MAC → Cloudflare transit MAC · 0x0800",
+              "IPv4 · 192.0.2.25 → 198.51.100.25 · TTL 54",
+              "TCP · 54022 → 25 · ACK · seq 44126 · ack 76269 · 10 B",
+              "STARTTLS",
+              "Ethernet FCS · CRC-32",
+              "Cloudflare filters traffic for Fastmail’s prefix and forwards this IP packet. The TCP connection still ends at Fastmail."
+            ],
+            [
+              "shield",
               "mx",
-              "Ethernet · Last router MAC → Recipient mail exchanger MAC · 0x0800",
+              "Ethernet · Fastmail router MAC → Fastmail MX MAC · 0x0800",
               "IPv4 · 192.0.2.25 → 198.51.100.25 · TTL 53",
               "TCP · 54022 → 25 · ACK · seq 44126 · ack 76269 · 10 B",
               "STARTTLS",
@@ -59981,7 +60382,8 @@
             ]
           ],
           "links": [
-            437
+            -1,
+            -1
           ]
         },
         {
@@ -59992,7 +60394,7 @@
             [
               "mx",
               "mta",
-              "Ethernet · Last router MAC → Outgoing mail queue MAC · 0x0800",
+              "Ethernet · Last router MAC → Gmail queue MAC · 0x0800",
               "IPv4 · 198.51.100.25 → 192.0.2.25 · TTL 54",
               "TCP · 25 → 54022 · ACK · seq 76269 · ack 44136 · 24 B",
               "220 Ready to start TLS",
@@ -60011,8 +60413,18 @@
           "hops": [
             [
               "mta",
+              "shield",
+              "Ethernet · Upstream router MAC → Cloudflare transit MAC · 0x0800",
+              "IPv4 · 192.0.2.25 → 198.51.100.25 · TTL 54",
+              "TCP · 54022 → 25 · ACK · seq 44136 · ack 76293 · 302 B",
+              "ClientHello · SNI mx1.reader.example · TLS 1.3 · key share",
+              "Ethernet FCS · CRC-32",
+              "Cloudflare filters traffic for Fastmail’s prefix and forwards this IP packet. The TCP connection still ends at Fastmail."
+            ],
+            [
+              "shield",
               "mx",
-              "Ethernet · Last router MAC → Recipient mail exchanger MAC · 0x0800",
+              "Ethernet · Fastmail router MAC → Fastmail MX MAC · 0x0800",
               "IPv4 · 192.0.2.25 → 198.51.100.25 · TTL 53",
               "TCP · 54022 → 25 · ACK · seq 44136 · ack 76293 · 302 B",
               "ClientHello · SNI mx1.reader.example · TLS 1.3 · key share",
@@ -60021,7 +60433,8 @@
             ]
           ],
           "links": [
-            437
+            -1,
+            -1
           ]
         },
         {
@@ -60032,7 +60445,7 @@
             [
               "mx",
               "mta",
-              "Ethernet · Last router MAC → Outgoing mail queue MAC · 0x0800",
+              "Ethernet · Last router MAC → Gmail queue MAC · 0x0800",
               "IPv4 · 198.51.100.25 → 192.0.2.25 · TTL 54",
               "TCP · 25 → 54022 · ACK · seq 76293 · ack 44438 · 1296 B",
               "ServerHello · encrypted extensions, Certificate, CertificateVerify and Finished · protected records carry AEAD tags",
@@ -60051,8 +60464,18 @@
           "hops": [
             [
               "mta",
+              "shield",
+              "Ethernet · Upstream router MAC → Cloudflare transit MAC · 0x0800",
+              "IPv4 · 192.0.2.25 → 198.51.100.25 · TTL 54",
+              "TCP · 54022 → 25 · ACK · seq 44438 · ack 77589 · 58 B",
+              "TLS 1.3 · encrypted Finished · 16 B record tag",
+              "Ethernet FCS · CRC-32",
+              "Cloudflare filters traffic for Fastmail’s prefix and forwards this IP packet. The TCP connection still ends at Fastmail."
+            ],
+            [
+              "shield",
               "mx",
-              "Ethernet · Last router MAC → Recipient mail exchanger MAC · 0x0800",
+              "Ethernet · Fastmail router MAC → Fastmail MX MAC · 0x0800",
               "IPv4 · 192.0.2.25 → 198.51.100.25 · TTL 53",
               "TCP · 54022 → 25 · ACK · seq 44438 · ack 77589 · 58 B",
               "TLS 1.3 · encrypted Finished · 16 B record tag",
@@ -60061,7 +60484,8 @@
             ]
           ],
           "links": [
-            437
+            -1,
+            -1
           ]
         },
         {
@@ -60071,8 +60495,18 @@
           "hops": [
             [
               "mta",
+              "shield",
+              "Ethernet · Upstream router MAC → Cloudflare transit MAC · 0x0800",
+              "IPv4 · 192.0.2.25 → 198.51.100.25 · TTL 54",
+              "TCP · 54022 → 25 · ACK · seq 44496 · ack 77589 · 47 B",
+              "TLS application ciphertext · endpoint decodes EHLO out.sender.example",
+              "TLS 1.3 · 16 B AEAD tag · Ethernet FCS · CRC-32",
+              "Cloudflare filters traffic for Fastmail’s prefix and forwards this IP packet. The TCP connection still ends at Fastmail."
+            ],
+            [
+              "shield",
               "mx",
-              "Ethernet · Last router MAC → Recipient mail exchanger MAC · 0x0800",
+              "Ethernet · Fastmail router MAC → Fastmail MX MAC · 0x0800",
               "IPv4 · 192.0.2.25 → 198.51.100.25 · TTL 53",
               "TCP · 54022 → 25 · ACK · seq 44496 · ack 77589 · 47 B",
               "TLS application ciphertext · endpoint decodes EHLO out.sender.example",
@@ -60081,7 +60515,8 @@
             ]
           ],
           "links": [
-            437
+            -1,
+            -1
           ]
         },
         {
@@ -60092,7 +60527,7 @@
             [
               "mx",
               "mta",
-              "Ethernet · Last router MAC → Outgoing mail queue MAC · 0x0800",
+              "Ethernet · Last router MAC → Gmail queue MAC · 0x0800",
               "IPv4 · 198.51.100.25 → 192.0.2.25 · TTL 54",
               "TCP · 25 → 54022 · ACK · seq 77589 · ack 44543 · 71 B",
               "TLS application ciphertext · endpoint decodes 250-mx1.reader.example · 250 ENHANCEDSTATUSCODES",
@@ -60111,8 +60546,18 @@
           "hops": [
             [
               "mta",
+              "shield",
+              "Ethernet · Upstream router MAC → Cloudflare transit MAC · 0x0800",
+              "IPv4 · 192.0.2.25 → 198.51.100.25 · TTL 54",
+              "TCP · 54022 → 25 · ACK · seq 44543 · ack 77660 · 54 B",
+              "TLS application ciphertext · endpoint decodes MAIL FROM:<ana@sender.example>",
+              "TLS 1.3 · 16 B AEAD tag · Ethernet FCS · CRC-32",
+              "Cloudflare filters traffic for Fastmail’s prefix and forwards this IP packet. The TCP connection still ends at Fastmail."
+            ],
+            [
+              "shield",
               "mx",
-              "Ethernet · Last router MAC → Recipient mail exchanger MAC · 0x0800",
+              "Ethernet · Fastmail router MAC → Fastmail MX MAC · 0x0800",
               "IPv4 · 192.0.2.25 → 198.51.100.25 · TTL 53",
               "TCP · 54022 → 25 · ACK · seq 44543 · ack 77660 · 54 B",
               "TLS application ciphertext · endpoint decodes MAIL FROM:<ana@sender.example>",
@@ -60121,7 +60566,8 @@
             ]
           ],
           "links": [
-            437
+            -1,
+            -1
           ]
         },
         {
@@ -60132,7 +60578,7 @@
             [
               "mx",
               "mta",
-              "Ethernet · Last router MAC → Outgoing mail queue MAC · 0x0800",
+              "Ethernet · Last router MAC → Gmail queue MAC · 0x0800",
               "IPv4 · 198.51.100.25 → 192.0.2.25 · TTL 54",
               "TCP · 25 → 54022 · ACK · seq 77660 · ack 44597 · 36 B",
               "TLS application ciphertext · endpoint decodes 250 2.1.0 OK",
@@ -60151,8 +60597,18 @@
           "hops": [
             [
               "mta",
+              "shield",
+              "Ethernet · Upstream router MAC → Cloudflare transit MAC · 0x0800",
+              "IPv4 · 192.0.2.25 → 198.51.100.25 · TTL 54",
+              "TCP · 54022 → 25 · ACK · seq 44597 · ack 77696 · 52 B",
+              "TLS application ciphertext · endpoint decodes RCPT TO:<leo@reader.example>",
+              "TLS 1.3 · 16 B AEAD tag · Ethernet FCS · CRC-32",
+              "Cloudflare filters traffic for Fastmail’s prefix and forwards this IP packet. The TCP connection still ends at Fastmail."
+            ],
+            [
+              "shield",
               "mx",
-              "Ethernet · Last router MAC → Recipient mail exchanger MAC · 0x0800",
+              "Ethernet · Fastmail router MAC → Fastmail MX MAC · 0x0800",
               "IPv4 · 192.0.2.25 → 198.51.100.25 · TTL 53",
               "TCP · 54022 → 25 · ACK · seq 44597 · ack 77696 · 52 B",
               "TLS application ciphertext · endpoint decodes RCPT TO:<leo@reader.example>",
@@ -60161,7 +60617,8 @@
             ]
           ],
           "links": [
-            437
+            -1,
+            -1
           ]
         },
         {
@@ -60172,7 +60629,7 @@
             [
               "mx",
               "mta",
-              "Ethernet · Last router MAC → Outgoing mail queue MAC · 0x0800",
+              "Ethernet · Last router MAC → Gmail queue MAC · 0x0800",
               "IPv4 · 198.51.100.25 → 192.0.2.25 · TTL 54",
               "TCP · 25 → 54022 · ACK · seq 77696 · ack 44649 · 36 B",
               "TLS application ciphertext · endpoint decodes 250 2.1.5 OK",
@@ -60191,8 +60648,18 @@
           "hops": [
             [
               "mta",
+              "shield",
+              "Ethernet · Upstream router MAC → Cloudflare transit MAC · 0x0800",
+              "IPv4 · 192.0.2.25 → 198.51.100.25 · TTL 54",
+              "TCP · 54022 → 25 · ACK · seq 44649 · ack 77732 · 28 B",
+              "TLS application ciphertext · endpoint decodes DATA",
+              "TLS 1.3 · 16 B AEAD tag · Ethernet FCS · CRC-32",
+              "Cloudflare filters traffic for Fastmail’s prefix and forwards this IP packet. The TCP connection still ends at Fastmail."
+            ],
+            [
+              "shield",
               "mx",
-              "Ethernet · Last router MAC → Recipient mail exchanger MAC · 0x0800",
+              "Ethernet · Fastmail router MAC → Fastmail MX MAC · 0x0800",
               "IPv4 · 192.0.2.25 → 198.51.100.25 · TTL 53",
               "TCP · 54022 → 25 · ACK · seq 44649 · ack 77732 · 28 B",
               "TLS application ciphertext · endpoint decodes DATA",
@@ -60201,7 +60668,8 @@
             ]
           ],
           "links": [
-            437
+            -1,
+            -1
           ]
         },
         {
@@ -60212,7 +60680,7 @@
             [
               "mx",
               "mta",
-              "Ethernet · Last router MAC → Outgoing mail queue MAC · 0x0800",
+              "Ethernet · Last router MAC → Gmail queue MAC · 0x0800",
               "IPv4 · 198.51.100.25 → 192.0.2.25 · TTL 54",
               "TCP · 25 → 54022 · ACK · seq 77732 · ack 44677 · 58 B",
               "TLS application ciphertext · endpoint decodes 354 End with a dot on its own line",
@@ -60231,8 +60699,18 @@
           "hops": [
             [
               "mta",
+              "shield",
+              "Ethernet · Upstream router MAC → Cloudflare transit MAC · 0x0800",
+              "IPv4 · 192.0.2.25 → 198.51.100.25 · TTL 54",
+              "TCP · 54022 → 25 · ACK · seq 44677 · ack 77790 · 294 B",
+              "TLS application ciphertext · endpoint decodes Message-ID <42@sender.example> · body “Noon?” · terminating dot",
+              "TLS 1.3 · 16 B AEAD tag · Ethernet FCS · CRC-32",
+              "Cloudflare filters traffic for Fastmail’s prefix and forwards this IP packet. The TCP connection still ends at Fastmail."
+            ],
+            [
+              "shield",
               "mx",
-              "Ethernet · Last router MAC → Recipient mail exchanger MAC · 0x0800",
+              "Ethernet · Fastmail router MAC → Fastmail MX MAC · 0x0800",
               "IPv4 · 192.0.2.25 → 198.51.100.25 · TTL 53",
               "TCP · 54022 → 25 · ACK · seq 44677 · ack 77790 · 294 B",
               "TLS application ciphertext · endpoint decodes Message-ID <42@sender.example> · body “Noon?” · terminating dot",
@@ -60241,7 +60719,8 @@
             ]
           ],
           "links": [
-            437
+            -1,
+            -1
           ]
         },
         {
@@ -60252,7 +60731,7 @@
             [
               "mx",
               "mta",
-              "Ethernet · Last router MAC → Outgoing mail queue MAC · 0x0800",
+              "Ethernet · Last router MAC → Gmail queue MAC · 0x0800",
               "IPv4 · 198.51.100.25 → 192.0.2.25 · TTL 54",
               "TCP · 25 → 54022 · ACK · seq 77790 · ack 44971 · 42 B",
               "TLS application ciphertext · endpoint decodes 250 2.0.0 Accepted",
@@ -60272,7 +60751,7 @@
             [
               "mx",
               "store",
-              "Ethernet · Recipient mail exchanger MAC → Mailbox store MAC · 0x0800",
+              "Ethernet · Fastmail MX MAC → Mailbox store MAC · 0x0800",
               "IPv4 · 198.51.100.25 → 198.51.100.40 · TTL 64",
               "TCP · 50331 → 2003 · ACK · seq 20001 · ack 90001 · 54 B",
               "TLS application ciphertext · endpoint decodes MAIL FROM:<ana@sender.example>",
@@ -60292,7 +60771,7 @@
             [
               "store",
               "mx",
-              "Ethernet · Mailbox store MAC → Recipient mail exchanger MAC · 0x0800",
+              "Ethernet · Mailbox store MAC → Fastmail MX MAC · 0x0800",
               "IPv4 · 198.51.100.40 → 198.51.100.25 · TTL 64",
               "TCP · 2003 → 50331 · ACK · seq 90001 · ack 20055 · 36 B",
               "TLS application ciphertext · endpoint decodes 250 2.1.0 OK",
@@ -60312,7 +60791,7 @@
             [
               "mx",
               "store",
-              "Ethernet · Recipient mail exchanger MAC → Mailbox store MAC · 0x0800",
+              "Ethernet · Fastmail MX MAC → Mailbox store MAC · 0x0800",
               "IPv4 · 198.51.100.25 → 198.51.100.40 · TTL 64",
               "TCP · 50331 → 2003 · ACK · seq 20055 · ack 90037 · 52 B",
               "TLS application ciphertext · endpoint decodes RCPT TO:<leo@reader.example>",
@@ -60332,7 +60811,7 @@
             [
               "store",
               "mx",
-              "Ethernet · Mailbox store MAC → Recipient mail exchanger MAC · 0x0800",
+              "Ethernet · Mailbox store MAC → Fastmail MX MAC · 0x0800",
               "IPv4 · 198.51.100.40 → 198.51.100.25 · TTL 64",
               "TCP · 2003 → 50331 · ACK · seq 90037 · ack 20107 · 36 B",
               "TLS application ciphertext · endpoint decodes 250 2.1.5 OK",
@@ -60352,7 +60831,7 @@
             [
               "mx",
               "store",
-              "Ethernet · Recipient mail exchanger MAC → Mailbox store MAC · 0x0800",
+              "Ethernet · Fastmail MX MAC → Mailbox store MAC · 0x0800",
               "IPv4 · 198.51.100.25 → 198.51.100.40 · TTL 64",
               "TCP · 50331 → 2003 · ACK · seq 20107 · ack 90073 · 28 B",
               "TLS application ciphertext · endpoint decodes DATA",
@@ -60372,7 +60851,7 @@
             [
               "store",
               "mx",
-              "Ethernet · Mailbox store MAC → Recipient mail exchanger MAC · 0x0800",
+              "Ethernet · Mailbox store MAC → Fastmail MX MAC · 0x0800",
               "IPv4 · 198.51.100.40 → 198.51.100.25 · TTL 64",
               "TCP · 2003 → 50331 · ACK · seq 90073 · ack 20135 · 58 B",
               "TLS application ciphertext · endpoint decodes 354 End with a dot on its own line",
@@ -60392,7 +60871,7 @@
             [
               "mx",
               "store",
-              "Ethernet · Recipient mail exchanger MAC → Mailbox store MAC · 0x0800",
+              "Ethernet · Fastmail MX MAC → Mailbox store MAC · 0x0800",
               "IPv4 · 198.51.100.25 → 198.51.100.40 · TTL 64",
               "TCP · 50331 → 2003 · ACK · seq 20135 · ack 90131 · 410 B",
               "TLS application ciphertext · endpoint decodes LMTP · Received header, message and terminating dot",
@@ -60412,7 +60891,7 @@
             [
               "store",
               "mx",
-              "Ethernet · Mailbox store MAC → Recipient mail exchanger MAC · 0x0800",
+              "Ethernet · Mailbox store MAC → Fastmail MX MAC · 0x0800",
               "IPv4 · 198.51.100.40 → 198.51.100.25 · TTL 64",
               "TCP · 2003 → 50331 · ACK · seq 90131 · ack 20545 · 43 B",
               "TLS application ciphertext · endpoint decodes 250 2.1.5 Delivered",
@@ -60432,7 +60911,7 @@
             [
               "store",
               "imap",
-              "Ethernet · Mailbox store MAC → IMAP frontend MAC · 0x0800",
+              "Ethernet · Mailbox store MAC → Fastmail IMAP MAC · 0x0800",
               "IPv4 · 198.51.100.40 → 198.51.100.41 · TTL 64",
               "TCP · 993 → 50821 · ACK · seq 90001 · ack 20001 · 35 B",
               "TLS application ciphertext · endpoint decodes * 18 EXISTS",
@@ -60471,8 +60950,18 @@
           "hops": [
             [
               "reader",
+              "shield",
+              "Ethernet · Upstream router MAC → Cloudflare transit MAC · 0x0800",
+              "IPv4 · 203.0.113.8 → 198.51.100.41 · TTL 54",
+              "TCP · 57400 → 993 · ACK · seq 20001 · ack 90036 · 53 B",
+              "TLS application ciphertext · endpoint decodes A7 FETCH 18 (UID BODY.PEEK[])",
+              "TLS 1.3 · 16 B AEAD tag · Ethernet FCS · CRC-32",
+              "Cloudflare filters traffic for Fastmail’s prefix and forwards this IP packet. The TCP connection still ends at Fastmail."
+            ],
+            [
+              "shield",
               "imap",
-              "Ethernet · Last router MAC → IMAP frontend MAC · 0x0800",
+              "Ethernet · Fastmail router MAC → Fastmail IMAP MAC · 0x0800",
               "IPv4 · 203.0.113.8 → 198.51.100.41 · TTL 53",
               "TCP · 57400 → 993 · ACK · seq 20001 · ack 90036 · 53 B",
               "TLS application ciphertext · endpoint decodes A7 FETCH 18 (UID BODY.PEEK[])",
@@ -60481,7 +60970,8 @@
             ]
           ],
           "links": [
-            440
+            -1,
+            -1
           ]
         },
         {
@@ -60492,7 +60982,7 @@
             [
               "imap",
               "store",
-              "Ethernet · IMAP frontend MAC → Mailbox store MAC · 0x0800",
+              "Ethernet · Fastmail IMAP MAC → Mailbox store MAC · 0x0800",
               "IPv4 · 198.51.100.41 → 198.51.100.40 · TTL 64",
               "TCP · 50821 → 993 · ACK · seq 20001 · ack 90036 · 53 B",
               "TLS application ciphertext · endpoint decodes A7 FETCH 18 (UID BODY.PEEK[])",
@@ -60512,7 +61002,7 @@
             [
               "store",
               "imap",
-              "Ethernet · Mailbox store MAC → IMAP frontend MAC · 0x0800",
+              "Ethernet · Mailbox store MAC → Fastmail IMAP MAC · 0x0800",
               "IPv4 · 198.51.100.40 → 198.51.100.41 · TTL 64",
               "TCP · 993 → 50821 · ACK · seq 90036 · ack 20054 · 491 B",
               "TLS application ciphertext · endpoint decodes * 18 FETCH · UID 901 · BODY[] literal 420 B · A7 OK",
@@ -60551,8 +61041,18 @@
           "hops": [
             [
               "reader",
+              "shield",
+              "Ethernet · Upstream router MAC → Cloudflare transit MAC · 0x0800",
+              "IPv4 · 203.0.113.8 → 198.51.100.41 · TTL 54",
+              "TCP · 57400 → 993 · ACK · seq 20054 · ack 90527 · 0 B",
+              "No application bytes",
+              "Ethernet FCS · CRC-32",
+              "Cloudflare filters traffic for Fastmail’s prefix and forwards this IP packet. The TCP connection still ends at Fastmail."
+            ],
+            [
+              "shield",
               "imap",
-              "Ethernet · Last router MAC → IMAP frontend MAC · 0x0800",
+              "Ethernet · Fastmail router MAC → Fastmail IMAP MAC · 0x0800",
               "IPv4 · 203.0.113.8 → 198.51.100.41 · TTL 53",
               "TCP · 57400 → 993 · ACK · seq 20054 · ack 90527 · 0 B",
               "No application bytes",
@@ -60561,13 +61061,37 @@
             ]
           ],
           "links": [
-            440
+            -1,
+            -1
           ]
         }
       ],
+      "routing": {
+        "kind": "condensed",
+        "note": "Cloudflare on the inbound Fastmail path",
+        "extra": [
+          {
+            "asn": 151847,
+            "name": "Fastmail",
+            "ink": "#074aae"
+          },
+          {
+            "asn": 13110,
+            "name": "INEA",
+            "ink": "#006f7f"
+          }
+        ]
+      },
       "asns": {
+        "pc": 5617,
         "send": 15169,
-        "mta": 15169
+        "mta": 15169,
+        "dns": 15169,
+        "shield": 13335,
+        "mx": 151847,
+        "store": 151847,
+        "imap": 151847,
+        "reader": 13110
       }
     },
     {
@@ -60575,9 +61099,13 @@
       "title": "Trace a route to Katowice",
       "category": "Operations",
       "intro": "You run UDP traceroute from the enterprise edge. Which routers reply, and can you tell how their answers got back?",
-      "assumptions": "Illustrative IPv4 routing on the Atlas backbone, with known neighbour addresses and no MPLS labels. Each TTL gets one probe. The routes, addresses and times are examples.",
+      "assumptions": "The outward and return routes stay inside Orange AS5617 in this IPv4 example, with known neighbour addresses and no MPLS labels. Each TTL gets one probe. The routes, addresses and times are examples.",
       "outcome": "The four rows show Łódź, Warsaw, Kraków and Katowice. The last two replies passed through Poznań on the way back. Each time measures the whole round trip. Traceroute alone cannot reveal that return path.",
       "sources": [
+        [
+          "Orange Polska · TPNET AS5617",
+          "https://hurt-orange.pl/operatorzy-krajowi/uslugi/dostep-do-internetu/internet-tpnet/"
+        ],
         [
           "UDP probe behaviour · Linux traceroute",
           "https://man7.org/linux/man-pages/man8/traceroute.8.html"
@@ -60911,6 +61439,11 @@
           ]
         }
       ],
+      "routing": {
+        "kind": "single",
+        "note": "Within the Orange backbone",
+        "extra": []
+      },
       "asns": {
         "edge": 5617,
         "lodz": 5617,
@@ -60925,7 +61458,7 @@
       "title": "Reconnect to 5G after airplane mode",
       "category": "Mobile",
       "intro": "You switch off airplane mode, enable cellular data and ping a test server. What has to happen before the first reply can reach your phone?",
-      "assumptions": "A fresh, non-roaming 5G standalone registration uses 5G-AKA, a split base station, one routing UPF and local session policy. Core links and associations are ready. Addresses and IDs are examples. Each control step tracks a message, condensing radio scheduling, segmentation, lower-layer ACKs and ancillary subscription updates. Protected fields show the endpoint view.",
+      "assumptions": "A fresh, non-roaming 5G standalone registration uses 5G-AKA, a split base station, one routing UPF and local session policy. The test server sits on the private data network behind the UPF. Registration and the ping stay within this deployment. Core links and associations are ready. Addresses and IDs are examples. Each control step tracks a message, condensing radio scheduling, segmentation, lower-layer ACKs and ancillary subscription updates. Protected fields show the endpoint view.",
       "outcome": "The phone registered, obtained an IPv4 address and received an echo reply over a new bearer. This tests the route to the lab server. Other destinations may follow different policies.",
       "sources": [
         [
@@ -60939,6 +61472,10 @@
         [
           "3GPP TS 29.244 · PFCP session messages",
           "https://www.etsi.org/deliver/etsi_ts/129200_129299/129244/16.13.00_60/ts_129244v161300p.pdf"
+        ],
+        [
+          "3GPP TS 23.501 · UPF and N6 data network",
+          "https://www.etsi.org/deliver/etsi_ts/123500_123599/123501/18.05.00_60/ts_123501v180500p.pdf"
         ],
         [
           "3GPP TS 38.401 · split base station and bearer setup",
@@ -62348,16 +62885,29 @@
             328
           ]
         }
-      ]
+      ],
+      "routing": {
+        "kind": "private",
+        "note": "5G core · private test server",
+        "extra": []
+      }
     },
     {
       "id": "branch-mpls",
       "title": "Read a branch sensor over an MPLS VPN",
       "category": "Work",
       "intro": "You check the temperature in a branch equipment room from headquarters. A small CoAP request crosses the provider’s private routed service.",
-      "assumptions": "Wi-Fi, address leases and neighbour entries are ready. The provider edges already learned both site routes through MP-BGP. This example expands VPN transport into core hops with uniform TTL, a branch handoff at Kraków and different paths each way. The IP addresses, labels and VLANs are illustrative.",
+      "assumptions": "Orange carries the private VPN on a shared IP/MPLS backbone. AS5617 labels the example core routers only. The actual VPN routing domain is unknown. Both directions stay with Orange, via Warsaw on the way out and Poznań on the return. Wi-Fi, leases and neighbour entries are ready. The edges learned site routes through MP-BGP. The model uses uniform TTL and illustrative addresses, labels and VLANs.",
       "outcome": "The dashboard shows 21.4 °C. Both directions used the same private routing service despite taking different core paths. MPLS separates customer routes. The application bytes travel in clear after Wi-Fi decryption.",
       "sources": [
+        [
+          "Orange Polska · registered networks",
+          "https://cert.orange.pl/czym-jest-cert/"
+        ],
+        [
+          "Orange · shared IP/MPLS backbone",
+          "https://www.orange.pl/duze-firmy/biznesowy-vpn"
+        ],
         [
           "BGP/MPLS IP VPNs · RFC 4364",
           "https://www.rfc-editor.org/rfc/rfc4364.html"
@@ -62742,14 +63292,26 @@
             87
           ]
         }
-      ]
+      ],
+      "routing": {
+        "kind": "single",
+        "note": "One provider · private MPLS VPN",
+        "extra": []
+      },
+      "asns": {
+        "pe": 5617,
+        "lodz": 5617,
+        "waw": 5617,
+        "krk": 5617,
+        "poz": 5617
+      }
     },
     {
       "id": "wifi-printer",
       "title": "Cancel a print job over Wi-Fi",
       "category": "Local network",
       "intro": "You tap Cancel for job 73 on your phone. The office printer has a new IP address, so the app first finds the right queue on your LAN.",
-      "assumptions": "Example office LAN. The phone takes the Wi-Fi client role shown as an office laptop on the Atlas. The phone has joined Wi-Fi and the wired printer shares VLAN 20. The client remembers the queue and job ID, trusts the local CA and has valid credentials. The printer retains recent jobs. Header fields are logical views. Extra multicast copies, link ACKs and optional TLS messages are omitted.",
+      "assumptions": "The phone and wired printer share VLAN 20. Discovery and cancellation stay on this LAN, so there is no AS handoff. The phone takes the office laptop’s Wi-Fi role on the map. It remembers the queue and job ID, trusts the local CA and has valid credentials. The printer retains recent jobs. Extra multicast copies, link ACKs and optional TLS messages are omitted.",
       "outcome": "The printer confirms job 73 was canceled before printing. Discovery used local multicast. The control messages then ran directly over an authenticated TLS connection.",
       "sources": [
         [
@@ -63480,14 +64042,19 @@
             -1
           ]
         }
-      ]
+      ],
+      "routing": {
+        "kind": "local",
+        "note": "Local Wi-Fi · no Internet routing",
+        "extra": []
+      }
     },
     {
       "id": "lg-hls",
       "title": "Stream a clip in an LG TV app",
       "category": "Video",
       "intro": "You press Play in a webOS app. The LG Smart TV requests a short video in two pieces, choosing a sharper picture for the second half.",
-      "assumptions": "Illustrative HLS service and on-net cache. The webOS TV 24 example has wired IPv6, neighbour entries and a playlist URL. The active PPPoE session represents the underlying fibre access. TCP numbers are relative. Repeated segments and ACKs are condensed. This example uses HTTPS with no separate content encryption. The Netflix appliance sits inside Orange AS5617 in this example. A cache hit needs no hop to Netflix AS2906.",
+      "assumptions": "The HLS exchange is illustrative. Netflix Open Connect provides the cache model. The appliance already holds both video segments. Cache fill and fallback to another site are separate exchanges. The webOS TV 24 example has wired IPv6, neighbour entries and a playlist URL. Fibre access uses PPPoE. TCP numbers are relative. Repeated segments and ACKs are condensed. HTTPS protects the example clip without separate content encryption. The Netflix appliance sits inside Orange AS5617 in this example. A cache hit needs no hop to Netflix AS2906.",
       "outcome": "The app played the entire clip and switched quality after four seconds. The cache sent encrypted unicast responses to this TV, while the player decided what to request next.",
       "sources": [
         [
@@ -63497,6 +64064,14 @@
         [
           "LG · TLS support and trust anchors",
           "https://webostv.developer.lge.com/develop/specifications/tls"
+        ],
+        [
+          "Orange Polska · registered networks",
+          "https://cert.orange.pl/czym-jest-cert/"
+        ],
+        [
+          "Netflix · peering with AS2906",
+          "https://openconnect.netflix.com/en/peering/"
         ],
         [
           "HLS playlists and variant switching · RFC 8216",
@@ -65003,6 +65578,11 @@
           ]
         }
       ],
+      "routing": {
+        "kind": "single",
+        "note": "On-net cache · no external handoff",
+        "extra": []
+      },
       "asns": {
         "bng": 5617,
         "metro": 5617,
@@ -65015,7 +65595,7 @@
       "title": "Revisit a site over HTTP/3",
       "category": "Web",
       "intro": "You revisit the report ten seconds later. The edge has both the report and the site icon. See how two replies share a connection and finish in a different order.",
-      "assumptions": "The browser retained DNS and Alt-Svc but evicted both local objects. We model QUIC v1 without early data, Retry or loss. The laptop’s QUIC and HTTP/3 roles use one socket. Each step shows one packet in a UDP datagram at the sending link. Packet numbers and frame contents are decoded at endpoints. The route and private site are illustrative. The example page uses a Cloudflare AS13335 cache. Transit to the cache is outside this packet view.",
+      "assumptions": "The browser kept DNS and Alt-Svc but evicted both objects. QUIC and HTTP/3 share one laptop socket. As in the fibre example, Orange hands traffic to MIX2, then Cloudflare receives it across TPIX. This inferred route shows each span’s first frame. The exchange adds no AS. The cache hit avoids the origin. Endpoints decode packet numbers and frames. We omit early data, Retry and loss.",
       "outcome": "The icon and report appear from the Warsaw cache. The browser opened two independent request streams without a new TCP connection or origin fetch.",
       "nodes": {
         "quic": [
@@ -65026,8 +65606,16 @@
           "Laptop HTTP/3",
           "web_h3"
         ],
+        "peer": [
+          "Orange border",
+          "o_peer"
+        ],
+        "border": [
+          "MIX2 border",
+          "o_mix"
+        ],
         "edge": [
-          "Warsaw edge",
+          "Cloudflare edge",
           "hosting_cdn"
         ]
       },
@@ -65039,9 +65627,29 @@
           "hops": [
             [
               "quic",
-              "edge",
+              "peer",
               "Ethernet · MAC pc → home · 0x86DD · sender side",
-              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · initial hop limit 64",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · hop limit 64",
+              "UDP 52991 → 443 · QUIC Initial · PN 0 · DCID c90ab218471bc980 · SCID 1ca09a17b76efc80 · UDP payload 1200 B",
+              "Initial protection · v1 · CRYPTO ClientHello · SNI www.atlas.example · ALPN h3 · transport parameters · PADDING",
+              "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
+              "Orange selects a route through MIX2 AS29535 and forwards to its border over their direct link."
+            ],
+            [
+              "peer",
+              "border",
+              "Ethernet · MAC peer → border · 0x86DD · sender side",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · hop limit 57",
+              "UDP 52991 → 443 · QUIC Initial · PN 0 · DCID c90ab218471bc980 · SCID 1ca09a17b76efc80 · UDP payload 1200 B",
+              "Initial protection · v1 · CRYPTO ClientHello · SNI www.atlas.example · ALPN h3 · transport parameters · PADDING",
+              "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
+              "The MIX2 border selects its TPIX-facing router for the Cloudflare prefix. The next frame is addressed to that router."
+            ],
+            [
+              "border",
+              "edge",
+              "Ethernet · MAC border → ix · 0x86DD · sender side",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · hop limit 56",
               "UDP 52991 → 443 · QUIC Initial · PN 0 · DCID c90ab218471bc980 · SCID 1ca09a17b76efc80 · UDP payload 1200 B",
               "Initial protection · v1 · CRYPTO ClientHello · SNI www.atlas.example · ALPN h3 · transport parameters · PADDING",
               "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
@@ -65049,7 +65657,9 @@
             ]
           ],
           "links": [
-            513
+            -1,
+            151,
+            -1
           ]
         },
         {
@@ -65059,9 +65669,29 @@
           "hops": [
             [
               "edge",
-              "quic",
+              "border",
               "Ethernet · MAC edge → ingress · 0x86DD · sender side",
-              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 17 · initial hop limit 64",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 17 · hop limit 64",
+              "UDP 443 → 52991 · QUIC Initial · PN 0 · DCID 1ca09a17b76efc80 · SCID beef72a1630c1243 · UDP payload 1200 B",
+              "Initial protection · v1 · ACK 0 · CRYPTO ServerHello · TLS 1.3 · TLS_AES_128_GCM_SHA256 · PADDING",
+              "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
+              "The MIX2 border forwards the response across the direct interconnect to Orange."
+            ],
+            [
+              "border",
+              "peer",
+              "Ethernet · MAC border → peer · 0x86DD · sender side",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 17 · hop limit 60",
+              "UDP 443 → 52991 · QUIC Initial · PN 0 · DCID 1ca09a17b76efc80 · SCID beef72a1630c1243 · UDP payload 1200 B",
+              "Initial protection · v1 · ACK 0 · CRYPTO ServerHello · TLS 1.3 · TLS_AES_128_GCM_SHA256 · PADDING",
+              "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
+              "The packet re-enters Orange AS5617. Its border router follows the internal route to the subscriber prefix."
+            ],
+            [
+              "peer",
+              "quic",
+              "Ethernet · MAC peer → ktw · 0x86DD · sender side",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 17 · hop limit 59",
               "UDP 443 → 52991 · QUIC Initial · PN 0 · DCID 1ca09a17b76efc80 · SCID beef72a1630c1243 · UDP payload 1200 B",
               "Initial protection · v1 · ACK 0 · CRYPTO ServerHello · TLS 1.3 · TLS_AES_128_GCM_SHA256 · PADDING",
               "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
@@ -65069,7 +65699,9 @@
             ]
           ],
           "links": [
-            513
+            -1,
+            151,
+            -1
           ]
         },
         {
@@ -65079,9 +65711,29 @@
           "hops": [
             [
               "quic",
-              "edge",
+              "peer",
               "Ethernet · MAC pc → home · 0x86DD · sender side",
-              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · initial hop limit 64",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · hop limit 64",
+              "UDP 52991 → 443 · QUIC Initial · PN 1 · DCID beef72a1630c1243 · SCID 1ca09a17b76efc80 · UDP payload 1200 B",
+              "Initial protection · v1 · ACK 0 · PADDING",
+              "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
+              "Orange selects a route through MIX2 AS29535 and forwards to its border over their direct link."
+            ],
+            [
+              "peer",
+              "border",
+              "Ethernet · MAC peer → border · 0x86DD · sender side",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · hop limit 57",
+              "UDP 52991 → 443 · QUIC Initial · PN 1 · DCID beef72a1630c1243 · SCID 1ca09a17b76efc80 · UDP payload 1200 B",
+              "Initial protection · v1 · ACK 0 · PADDING",
+              "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
+              "The MIX2 border selects its TPIX-facing router for the Cloudflare prefix. The next frame is addressed to that router."
+            ],
+            [
+              "border",
+              "edge",
+              "Ethernet · MAC border → ix · 0x86DD · sender side",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · hop limit 56",
               "UDP 52991 → 443 · QUIC Initial · PN 1 · DCID beef72a1630c1243 · SCID 1ca09a17b76efc80 · UDP payload 1200 B",
               "Initial protection · v1 · ACK 0 · PADDING",
               "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
@@ -65089,7 +65741,9 @@
             ]
           ],
           "links": [
-            513
+            -1,
+            151,
+            -1
           ]
         },
         {
@@ -65099,9 +65753,29 @@
           "hops": [
             [
               "edge",
-              "quic",
+              "border",
               "Ethernet · MAC edge → ingress · 0x86DD · sender side",
-              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 17 · initial hop limit 64",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 17 · hop limit 64",
+              "UDP 443 → 52991 · QUIC Handshake · PN 0 · DCID 1ca09a17b76efc80 · SCID beef72a1630c1243",
+              "Ciphertext · endpoints decode CRYPTO · EncryptedExtensions (h3, transport parameters) · Certificate · CertificateVerify · Finished",
+              "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
+              "The MIX2 border forwards the response across the direct interconnect to Orange."
+            ],
+            [
+              "border",
+              "peer",
+              "Ethernet · MAC border → peer · 0x86DD · sender side",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 17 · hop limit 60",
+              "UDP 443 → 52991 · QUIC Handshake · PN 0 · DCID 1ca09a17b76efc80 · SCID beef72a1630c1243",
+              "Ciphertext · endpoints decode CRYPTO · EncryptedExtensions (h3, transport parameters) · Certificate · CertificateVerify · Finished",
+              "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
+              "The packet re-enters Orange AS5617. Its border router follows the internal route to the subscriber prefix."
+            ],
+            [
+              "peer",
+              "quic",
+              "Ethernet · MAC peer → ktw · 0x86DD · sender side",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 17 · hop limit 59",
               "UDP 443 → 52991 · QUIC Handshake · PN 0 · DCID 1ca09a17b76efc80 · SCID beef72a1630c1243",
               "Ciphertext · endpoints decode CRYPTO · EncryptedExtensions (h3, transport parameters) · Certificate · CertificateVerify · Finished",
               "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
@@ -65109,7 +65783,9 @@
             ]
           ],
           "links": [
-            513
+            -1,
+            151,
+            -1
           ]
         },
         {
@@ -65119,9 +65795,29 @@
           "hops": [
             [
               "quic",
-              "edge",
+              "peer",
               "Ethernet · MAC pc → home · 0x86DD · sender side",
-              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · initial hop limit 64",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · hop limit 64",
+              "UDP 52991 → 443 · QUIC Handshake · PN 0 · DCID beef72a1630c1243 · SCID 1ca09a17b76efc80",
+              "Ciphertext · endpoints decode ACK 0 · CRYPTO Finished",
+              "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
+              "Orange selects a route through MIX2 AS29535 and forwards to its border over their direct link."
+            ],
+            [
+              "peer",
+              "border",
+              "Ethernet · MAC peer → border · 0x86DD · sender side",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · hop limit 57",
+              "UDP 52991 → 443 · QUIC Handshake · PN 0 · DCID beef72a1630c1243 · SCID 1ca09a17b76efc80",
+              "Ciphertext · endpoints decode ACK 0 · CRYPTO Finished",
+              "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
+              "The MIX2 border selects its TPIX-facing router for the Cloudflare prefix. The next frame is addressed to that router."
+            ],
+            [
+              "border",
+              "edge",
+              "Ethernet · MAC border → ix · 0x86DD · sender side",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · hop limit 56",
               "UDP 52991 → 443 · QUIC Handshake · PN 0 · DCID beef72a1630c1243 · SCID 1ca09a17b76efc80",
               "Ciphertext · endpoints decode ACK 0 · CRYPTO Finished",
               "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
@@ -65129,7 +65825,9 @@
             ]
           ],
           "links": [
-            513
+            -1,
+            151,
+            -1
           ]
         },
         {
@@ -65139,9 +65837,29 @@
           "hops": [
             [
               "edge",
-              "quic",
+              "border",
               "Ethernet · MAC edge → ingress · 0x86DD · sender side",
-              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 17 · initial hop limit 64",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 17 · hop limit 64",
+              "UDP 443 → 52991 · QUIC Handshake · PN 1 · DCID 1ca09a17b76efc80 · SCID beef72a1630c1243",
+              "Ciphertext · endpoints decode ACK 0",
+              "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
+              "The MIX2 border forwards the response across the direct interconnect to Orange."
+            ],
+            [
+              "border",
+              "peer",
+              "Ethernet · MAC border → peer · 0x86DD · sender side",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 17 · hop limit 60",
+              "UDP 443 → 52991 · QUIC Handshake · PN 1 · DCID 1ca09a17b76efc80 · SCID beef72a1630c1243",
+              "Ciphertext · endpoints decode ACK 0",
+              "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
+              "The packet re-enters Orange AS5617. Its border router follows the internal route to the subscriber prefix."
+            ],
+            [
+              "peer",
+              "quic",
+              "Ethernet · MAC peer → ktw · 0x86DD · sender side",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 17 · hop limit 59",
               "UDP 443 → 52991 · QUIC Handshake · PN 1 · DCID 1ca09a17b76efc80 · SCID beef72a1630c1243",
               "Ciphertext · endpoints decode ACK 0",
               "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
@@ -65149,7 +65867,9 @@
             ]
           ],
           "links": [
-            513
+            -1,
+            151,
+            -1
           ]
         },
         {
@@ -65159,9 +65879,29 @@
           "hops": [
             [
               "edge",
-              "h3",
+              "border",
               "Ethernet · MAC edge → ingress · 0x86DD · sender side",
-              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 17 · initial hop limit 64",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 17 · hop limit 64",
+              "UDP 443 → 52991 · QUIC 1-RTT · PN 0 · DCID 1ca09a17b76efc80",
+              "Ciphertext · endpoints decode HANDSHAKE_DONE · STREAM 3 offset 0 · control type 0x00 · SETTINGS",
+              "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
+              "The MIX2 border forwards the response across the direct interconnect to Orange."
+            ],
+            [
+              "border",
+              "peer",
+              "Ethernet · MAC border → peer · 0x86DD · sender side",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 17 · hop limit 60",
+              "UDP 443 → 52991 · QUIC 1-RTT · PN 0 · DCID 1ca09a17b76efc80",
+              "Ciphertext · endpoints decode HANDSHAKE_DONE · STREAM 3 offset 0 · control type 0x00 · SETTINGS",
+              "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
+              "The packet re-enters Orange AS5617. Its border router follows the internal route to the subscriber prefix."
+            ],
+            [
+              "peer",
+              "h3",
+              "Ethernet · MAC peer → ktw · 0x86DD · sender side",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 17 · hop limit 59",
               "UDP 443 → 52991 · QUIC 1-RTT · PN 0 · DCID 1ca09a17b76efc80",
               "Ciphertext · endpoints decode HANDSHAKE_DONE · STREAM 3 offset 0 · control type 0x00 · SETTINGS",
               "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
@@ -65169,7 +65909,9 @@
             ]
           ],
           "links": [
-            515
+            -1,
+            151,
+            -1
           ]
         },
         {
@@ -65179,9 +65921,29 @@
           "hops": [
             [
               "h3",
-              "edge",
+              "peer",
               "Ethernet · MAC pc → home · 0x86DD · sender side",
-              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · initial hop limit 64",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · hop limit 64",
+              "UDP 52991 → 443 · QUIC 1-RTT · PN 0 · DCID beef72a1630c1243",
+              "Ciphertext · endpoints decode ACK 0 · STREAM 2 offset 0 · control type 0x00 · SETTINGS",
+              "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
+              "Orange selects a route through MIX2 AS29535 and forwards to its border over their direct link."
+            ],
+            [
+              "peer",
+              "border",
+              "Ethernet · MAC peer → border · 0x86DD · sender side",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · hop limit 57",
+              "UDP 52991 → 443 · QUIC 1-RTT · PN 0 · DCID beef72a1630c1243",
+              "Ciphertext · endpoints decode ACK 0 · STREAM 2 offset 0 · control type 0x00 · SETTINGS",
+              "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
+              "The MIX2 border selects its TPIX-facing router for the Cloudflare prefix. The next frame is addressed to that router."
+            ],
+            [
+              "border",
+              "edge",
+              "Ethernet · MAC border → ix · 0x86DD · sender side",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · hop limit 56",
               "UDP 52991 → 443 · QUIC 1-RTT · PN 0 · DCID beef72a1630c1243",
               "Ciphertext · endpoints decode ACK 0 · STREAM 2 offset 0 · control type 0x00 · SETTINGS",
               "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
@@ -65189,7 +65951,9 @@
             ]
           ],
           "links": [
-            515
+            -1,
+            151,
+            -1
           ]
         },
         {
@@ -65199,9 +65963,29 @@
           "hops": [
             [
               "h3",
-              "edge",
+              "peer",
               "Ethernet · MAC pc → home · 0x86DD · sender side",
-              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · initial hop limit 64",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · hop limit 64",
+              "UDP 52991 → 443 · QUIC 1-RTT · PN 1 · DCID beef72a1630c1243",
+              "Ciphertext · endpoints decode STREAM 0 offset 0 FIN · HEADERS · GET https://www.atlas.example/report",
+              "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
+              "Orange selects a route through MIX2 AS29535 and forwards to its border over their direct link."
+            ],
+            [
+              "peer",
+              "border",
+              "Ethernet · MAC peer → border · 0x86DD · sender side",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · hop limit 57",
+              "UDP 52991 → 443 · QUIC 1-RTT · PN 1 · DCID beef72a1630c1243",
+              "Ciphertext · endpoints decode STREAM 0 offset 0 FIN · HEADERS · GET https://www.atlas.example/report",
+              "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
+              "The MIX2 border selects its TPIX-facing router for the Cloudflare prefix. The next frame is addressed to that router."
+            ],
+            [
+              "border",
+              "edge",
+              "Ethernet · MAC border → ix · 0x86DD · sender side",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · hop limit 56",
               "UDP 52991 → 443 · QUIC 1-RTT · PN 1 · DCID beef72a1630c1243",
               "Ciphertext · endpoints decode STREAM 0 offset 0 FIN · HEADERS · GET https://www.atlas.example/report",
               "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
@@ -65209,7 +65993,9 @@
             ]
           ],
           "links": [
-            515
+            -1,
+            151,
+            -1
           ]
         },
         {
@@ -65219,9 +66005,29 @@
           "hops": [
             [
               "h3",
-              "edge",
+              "peer",
               "Ethernet · MAC pc → home · 0x86DD · sender side",
-              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · initial hop limit 64",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · hop limit 64",
+              "UDP 52991 → 443 · QUIC 1-RTT · PN 2 · DCID beef72a1630c1243",
+              "Ciphertext · endpoints decode STREAM 4 offset 0 FIN · HEADERS · GET https://www.atlas.example/favicon.ico",
+              "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
+              "Orange selects a route through MIX2 AS29535 and forwards to its border over their direct link."
+            ],
+            [
+              "peer",
+              "border",
+              "Ethernet · MAC peer → border · 0x86DD · sender side",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · hop limit 57",
+              "UDP 52991 → 443 · QUIC 1-RTT · PN 2 · DCID beef72a1630c1243",
+              "Ciphertext · endpoints decode STREAM 4 offset 0 FIN · HEADERS · GET https://www.atlas.example/favicon.ico",
+              "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
+              "The MIX2 border selects its TPIX-facing router for the Cloudflare prefix. The next frame is addressed to that router."
+            ],
+            [
+              "border",
+              "edge",
+              "Ethernet · MAC border → ix · 0x86DD · sender side",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · hop limit 56",
               "UDP 52991 → 443 · QUIC 1-RTT · PN 2 · DCID beef72a1630c1243",
               "Ciphertext · endpoints decode STREAM 4 offset 0 FIN · HEADERS · GET https://www.atlas.example/favicon.ico",
               "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
@@ -65229,7 +66035,9 @@
             ]
           ],
           "links": [
-            515
+            -1,
+            151,
+            -1
           ]
         },
         {
@@ -65239,9 +66047,29 @@
           "hops": [
             [
               "edge",
-              "h3",
+              "border",
               "Ethernet · MAC edge → ingress · 0x86DD · sender side",
-              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 17 · initial hop limit 64",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 17 · hop limit 64",
+              "UDP 443 → 52991 · QUIC 1-RTT · PN 1 · DCID 1ca09a17b76efc80",
+              "Ciphertext · endpoints decode ACK 0–2 · STREAM 4 offset 0 FIN · HEADERS status 200, Age 8, max-age=60 · DATA 96 B",
+              "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
+              "The MIX2 border forwards the response across the direct interconnect to Orange."
+            ],
+            [
+              "border",
+              "peer",
+              "Ethernet · MAC border → peer · 0x86DD · sender side",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 17 · hop limit 60",
+              "UDP 443 → 52991 · QUIC 1-RTT · PN 1 · DCID 1ca09a17b76efc80",
+              "Ciphertext · endpoints decode ACK 0–2 · STREAM 4 offset 0 FIN · HEADERS status 200, Age 8, max-age=60 · DATA 96 B",
+              "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
+              "The packet re-enters Orange AS5617. Its border router follows the internal route to the subscriber prefix."
+            ],
+            [
+              "peer",
+              "h3",
+              "Ethernet · MAC peer → ktw · 0x86DD · sender side",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 17 · hop limit 59",
               "UDP 443 → 52991 · QUIC 1-RTT · PN 1 · DCID 1ca09a17b76efc80",
               "Ciphertext · endpoints decode ACK 0–2 · STREAM 4 offset 0 FIN · HEADERS status 200, Age 8, max-age=60 · DATA 96 B",
               "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
@@ -65249,7 +66077,9 @@
             ]
           ],
           "links": [
-            515
+            -1,
+            151,
+            -1
           ]
         },
         {
@@ -65259,9 +66089,29 @@
           "hops": [
             [
               "edge",
-              "h3",
+              "border",
               "Ethernet · MAC edge → ingress · 0x86DD · sender side",
-              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 17 · initial hop limit 64",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 17 · hop limit 64",
+              "UDP 443 → 52991 · QUIC 1-RTT · PN 2 · DCID 1ca09a17b76efc80",
+              "Ciphertext · endpoints decode STREAM 0 offset 0 FIN · HEADERS status 200, Age 10, max-age=60, ETag \"r7\" · DATA 184 B",
+              "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
+              "The MIX2 border forwards the response across the direct interconnect to Orange."
+            ],
+            [
+              "border",
+              "peer",
+              "Ethernet · MAC border → peer · 0x86DD · sender side",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 17 · hop limit 60",
+              "UDP 443 → 52991 · QUIC 1-RTT · PN 2 · DCID 1ca09a17b76efc80",
+              "Ciphertext · endpoints decode STREAM 0 offset 0 FIN · HEADERS status 200, Age 10, max-age=60, ETag \"r7\" · DATA 184 B",
+              "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
+              "The packet re-enters Orange AS5617. Its border router follows the internal route to the subscriber prefix."
+            ],
+            [
+              "peer",
+              "h3",
+              "Ethernet · MAC peer → ktw · 0x86DD · sender side",
+              "IPv6 · 2001:db8:20::80 → 2001:db8:5100:ab01::10 · NH 17 · hop limit 59",
               "UDP 443 → 52991 · QUIC 1-RTT · PN 2 · DCID 1ca09a17b76efc80",
               "Ciphertext · endpoints decode STREAM 0 offset 0 FIN · HEADERS status 200, Age 10, max-age=60, ETag \"r7\" · DATA 184 B",
               "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
@@ -65269,7 +66119,9 @@
             ]
           ],
           "links": [
-            515
+            -1,
+            151,
+            -1
           ]
         },
         {
@@ -65279,9 +66131,29 @@
           "hops": [
             [
               "h3",
-              "edge",
+              "peer",
               "Ethernet · MAC pc → home · 0x86DD · sender side",
-              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · initial hop limit 64",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · hop limit 64",
+              "UDP 52991 → 443 · QUIC 1-RTT · PN 3 · DCID beef72a1630c1243",
+              "Ciphertext · endpoints decode ACK range 0–2 · largest acknowledged 2",
+              "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
+              "Orange selects a route through MIX2 AS29535 and forwards to its border over their direct link."
+            ],
+            [
+              "peer",
+              "border",
+              "Ethernet · MAC peer → border · 0x86DD · sender side",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · hop limit 57",
+              "UDP 52991 → 443 · QUIC 1-RTT · PN 3 · DCID beef72a1630c1243",
+              "Ciphertext · endpoints decode ACK range 0–2 · largest acknowledged 2",
+              "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
+              "The MIX2 border selects its TPIX-facing router for the Cloudflare prefix. The next frame is addressed to that router."
+            ],
+            [
+              "border",
+              "edge",
+              "Ethernet · MAC border → ix · 0x86DD · sender side",
+              "IPv6 · 2001:db8:5100:ab01::10 → 2001:db8:20::80 · NH 17 · hop limit 56",
               "UDP 52991 → 443 · QUIC 1-RTT · PN 3 · DCID beef72a1630c1243",
               "Ciphertext · endpoints decode ACK range 0–2 · largest acknowledged 2",
               "Ethernet FCS · CRC-32 · QUIC packet authentication tag, 16 B",
@@ -65289,11 +66161,25 @@
             ]
           ],
           "links": [
-            515
+            -1,
+            151,
+            -1
           ]
         }
       ],
       "sources": [
+        [
+          "Orange · AS5617 to MIX2 and Cloudflare at TPIX",
+          "https://hurt-orange.pl/tpix/informacje-techniczne/konfiguracja-uslug/"
+        ],
+        [
+          "Cloudflare · HTTP/3 at the edge",
+          "https://developers.cloudflare.com/speed/optimization/protocol/http3/"
+        ],
+        [
+          "IPv6 forwarding · RFC 8200",
+          "https://www.rfc-editor.org/rfc/rfc8200.html"
+        ],
         [
           "QUIC transport · RFC 9000",
           "https://www.rfc-editor.org/rfc/rfc9000.html"
@@ -65313,13 +66199,16 @@
         [
           "HTTP caching · RFC 9111",
           "https://www.rfc-editor.org/rfc/rfc9111.html"
-        ],
-        [
-          "Cloudflare · network locations",
-          "https://www.cloudflare.com/network/"
         ]
       ],
+      "routing": {
+        "kind": "public",
+        "note": "Cache hit · no origin fetch",
+        "extra": []
+      },
       "asns": {
+        "peer": 5617,
+        "border": 29535,
         "edge": 13335
       }
     },
@@ -65328,9 +66217,17 @@
       "title": "Bring a fibre router online",
       "category": "Access",
       "intro": "You power up a fibre router. Before the PC can reach the provider over IPv6, the router needs a network of its own.",
-      "assumptions": "Example PPPoE line. Optical registration, subscriber authentication, IPv6CP and link-local address checks have completed. The optical span is one logical PPP link. Kea and the broadband gateway share a server LAN. DUID labels abbreviate device identifiers.",
+      "assumptions": "Orange documented /56 delegation in its 2014 Neostrada design. Here the broadband gateway relays to an example Kea server inside Orange AS5617. The test stops at that gateway, before any AS handoff. The PPPoE session and IPv6CP are up. The optical span is one logical PPP link. DUID labels abbreviate device identifiers.",
       "outcome": "The provider routes a /56 to the home. The PC used one address from a /64 inside it and received the answer without address translation.",
       "sources": [
+        [
+          "Orange · TPNET AS5617",
+          "https://hurt-orange.pl/operatorzy-krajowi/uslugi/dostep-do-internetu/internet-tpnet/"
+        ],
+        [
+          "Orange · Neostrada IPv6 and DS-Lite, 2014 · pp. 7, 13, 15",
+          "https://www.data.proidea.org.pl/plnog/12edycja/day1/track4/04_ipv6_dslite_neostrada.pdf#page=7"
+        ],
         [
           "DHCPv6 and prefix delegation · RFC 9915",
           "https://www.rfc-editor.org/rfc/rfc9915"
@@ -65366,7 +66263,7 @@
           "access_ont"
         ],
         "bng": [
-          "Broadband gateway",
+          "Orange gateway",
           "o_bng"
         ],
         "kea": [
@@ -65730,19 +66627,36 @@
             100
           ]
         }
-      ]
+      ],
+      "routing": {
+        "kind": "single",
+        "note": "One ISP · prefix delegation",
+        "extra": []
+      },
+      "asns": {
+        "bng": 5617,
+        "kea": 5617
+      }
     },
     {
       "id": "private-upload",
       "title": "Upload a file over a private WAN",
       "category": "Cloud",
       "intro": "You drop a small inventory file into your company portal. The browser sends it from a branch to a private application in Warsaw.",
-      "assumptions": "Example Layer 3 Partner Interconnect using the Atlas branch routes. DNS, neighbour discovery, BGP, sign-in, both HTTPS sessions and the NFSv3 mount are ready. The cloud circuit and attachment are logical boundaries. The MPLS core uses one transit router and uniform TTL. Routes, labels and sizes are illustrative. Intermediate pure ACKs are omitted.",
+      "assumptions": "Orange Poland provides Layer 3 Partner Interconnect in Warsaw. In this example the upload crosses a private VLAN into Google Cloud. Cloud Router uses AS16550 to exchange routes and stays off the packet path. DNS, neighbours, BGP, sign-in, both HTTPS sessions and the NFSv3 mount are ready. Circuit and attachment show logical boundaries. The MPLS core uses one transit router and uniform TTL. Labels and sizes are illustrative. Intermediate pure ACKs are omitted.",
       "outcome": "The browser shows a completed upload after the file server confirms a stable write. The browser talks to a proxy, the proxy talks to the pod, and the pod writes to a private file share.",
       "sources": [
         [
+          "Google Cloud · Orange Poland in Warsaw",
+          "https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/service-providers"
+        ],
+        [
           "Google Cloud · Partner Interconnect",
           "https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/partner-overview"
+        ],
+        [
+          "Google Cloud · Cloud Router ASN for partner VLANs",
+          "https://docs.cloud.google.com/network-connectivity/docs/interconnect/how-to/partner/creating-vlan-attachments"
         ],
         [
           "Google Cloud · Internal Application Load Balancer",
@@ -65907,7 +66821,7 @@
               "TCP · 51021 → 443 · ACK · seq 30101 · ack 57901 · 846 B",
               "TLS ciphertext · endpoint decodes PUT /inventory/42.csv · Content-Length 512 · CSV bytes",
               "TLS 1.3 · 16 B AEAD tag · Ethernet FCS · CRC-32",
-              "The cloud edge matches the VLAN to the company’s virtual network, removes the Ethernet framing and passes the IP packet into VPC routing."
+              "Orange hands the frame to Google Cloud over a private connection. The cloud edge matches the VLAN to the company’s VPC and removes the Ethernet framing."
             ],
             [
               "vlan",
@@ -66096,7 +67010,7 @@
               "TCP · 443 → 51021 · ACK · seq 57901 · ack 30947 · 197 B",
               "TLS ciphertext · browser decodes HTTP/1.1 201 Created · Location /inventory/42.csv",
               "TLS 1.3 · 16 B AEAD tag · Ethernet FCS · CRC-32",
-              "The interconnect carries the return frame toward the partner’s cloud-facing router."
+              "Google Cloud hands the return frame to Orange on the same private interconnect. The destination remains the branch computer’s private address."
             ],
             [
               "partner",
@@ -66265,7 +67179,7 @@
               "TCP · 51021 → 443 · ACK · seq 30947 · ack 58098 · 0 B",
               "No application bytes · TCP acknowledgement only",
               "Ethernet FCS · CRC-32",
-              "The cloud edge matches the VLAN to the company’s virtual network, removes the Ethernet framing and passes the IP packet into VPC routing."
+              "Orange hands the frame to Google Cloud over a private connection. The cloud edge matches the VLAN to the company’s VPC and removes the Ethernet framing."
             ],
             [
               "vlan",
@@ -66301,16 +67215,25 @@
             404
           ]
         }
-      ]
+      ],
+      "routing": {
+        "kind": "private",
+        "note": "Orange to Google Cloud · private VLAN",
+        "extra": []
+      }
     },
     {
       "id": "peering-failover",
       "title": "Keep a download alive after a cut",
       "category": "Operations",
       "intro": "You download the test page and disable direct peering mid-transfer. Can the same connection survive a change of route?",
-      "assumptions": "The IPv4 lab verified both routes with separate requests. This example keeps one connection open with a longer client timeout. DNS and ARP are warm, BGP is up and four-octet ASNs are negotiated. Packet timing, segmentation and retries are illustrative.",
+      "assumptions": "The IPv4 lab verified both routes with separate requests. AS65010–65040 are private numbers here. The exchange bridge adds no AS. This example keeps one connection open with a longer client timeout. DNS and ARP are warm, BGP is up and four-octet ASNs are negotiated. Packet timing, segmentation and retries are illustrative.",
       "outcome": "Transit adds two routers and one AS to the direct route. The client receives the full page on its original connection. A longer outage could exceed the application timeout.",
       "sources": [
+        [
+          "Private AS numbers · RFC 6996",
+          "https://www.rfc-editor.org/rfc/rfc6996.html"
+        ],
         [
           "FRRouting 8.4 · BGP selection and link failure",
           "https://docs.frrouting.org/en/stable-8.4/bgp.html"
@@ -67078,116 +68001,154 @@
             622
           ]
         }
+      ],
+      "routing": {
+        "kind": "lab",
+        "note": "Private ASNs · reroute via transit",
+        "extra": [
+          {
+            "asn": 65010,
+            "name": "Access",
+            "ink": "#00737b"
+          },
+          {
+            "asn": 65020,
+            "name": "Core",
+            "ink": "#6342a2"
+          },
+          {
+            "asn": 65030,
+            "name": "Transit",
+            "ink": "#a24206"
+          },
+          {
+            "asn": 65040,
+            "name": "Host",
+            "ink": "#1456ae"
+          }
+        ]
+      },
+      "asns": {
+        "pc": 65010,
+        "reg": 65010,
+        "west": 65020,
+        "east": 65020,
+        "up": 65030,
+        "host": 65040,
+        "srv": 65040
+      },
+      "fabric": [
+        "ix"
       ]
     },
     {
       "id": "dns-referrals",
       "title": "Look up a name twice",
       "category": "DNS",
-      "intro": "You ask your laptop for the IPv6 address of www.atlas.example. Follow two referrals to an authoritative answer, then repeat the same question.",
-      "assumptions": "A private lab root delegates the reserved .example zone. All five actors share an Ethernet subnet with known MAC addresses. The resolver uses name minimisation and classic UDP DNS. We show one nameserver per zone and omit DNSSEC. The repeat bypasses local caching.",
+      "intro": "Look up nask.pl twice. On the first attempt Orange contacts three other networks in separate exchanges. On the second it can answer locally.",
+      "assumptions": "We model Orange querying K-root, a-dns.pl and kirdan.nask.pl itself. The 19 December 2026 RIS records identify network origins. Server selection and routes are inferred. Spans omit intermediate carriers and show the sender’s frame. Each referral shows one server. Packet addresses and lifetimes are examples. We omit DNSSEC and bypass the laptop cache.",
       "outcome": "The resolver needed eight packets to answer the first lookup and just two for the second. The fresh result is still usable for 255 seconds.",
       "nodes": {
         "stub": [
           "Laptop resolver",
-          "web_stub"
+          "dns_stub"
         ],
         "rec": [
-          "Recursive resolver",
-          "web_rec"
+          "Orange resolver",
+          "dns_orange"
         ],
         "root": [
-          "Private root",
-          "web_root"
+          "K-root",
+          "dns_kroot"
         ],
         "tld": [
-          "example. server",
-          "web_tld"
+          "a-dns.pl",
+          "dns_pl"
         ],
         "auth": [
-          "atlas.example. server",
-          "web_auth"
+          "kirdan.nask.pl",
+          "dns_kirdan"
         ]
       },
       "packets": [
         {
           "phase": "Start a cold lookup",
-          "name": "Ask for the IPv6 address",
-          "story": "Your laptop asks its configured resolver for the AAAA record. RD requests recursion. An IPv4 datagram can carry a question about IPv6.",
+          "name": "Ask for the IPv4 address",
+          "story": "Your laptop asks Orange for the A record of nask.pl. RD requests recursion. This query stays on the access network.",
           "hops": [
             [
               "stub",
               "rec",
-              "Ethernet · MAC stub → rec · 0x0800",
-              "IPv4 · 192.0.2.10 → 192.0.2.53 · TTL 64 · protocol 17",
+              "Ethernet · MAC stub → local gateway · 0x0800 · sender side",
+              "IPv4 · 192.0.2.10 → 192.0.2.53 · initial TTL 64 · protocol 17",
               "UDP 53603 → 53 · checksum enabled",
-              "DNS 0xd071 · QR=0 RD=1 · IN AAAA www.atlas.example.",
+              "DNS 0xd071 · QR=0 RD=1 · IN A nask.pl.",
               "Ethernet FCS · CRC-32",
-              "The resolver records the client’s port and ID. It has no answer or cached delegation, so it starts with its configured private root."
+              "Orange records the client’s source port and ID. Its answer and delegation caches are empty, so it chooses a root server."
             ]
           ],
           "links": [
-            499
+            5
           ]
         },
         {
           "phase": "Start a cold lookup",
-          "name": "Ask the root about example.",
-          "story": "The resolver sends its own question with recursion disabled. It reveals just enough of the name to find the next zone.",
+          "name": "Ask K-root about .pl",
+          "story": "Orange sends its own question to RIPE NCC’s K-root. Name minimisation reveals just the top-level label. The server sees a query from the resolver.",
           "hops": [
             [
               "rec",
               "root",
-              "Ethernet · MAC rec → root · 0x0800",
-              "IPv4 · 192.0.2.53 → 192.0.2.1 · TTL 64 · protocol 17",
+              "Ethernet · MAC rec → local gateway · 0x0800 · sender side",
+              "IPv4 · 192.0.2.53 → 198.51.100.1 · initial TTL 64 · protocol 17",
               "UDP 49902 → 53 · checksum enabled",
-              "DNS 0x4381 · QR=0 RD=0 · IN AAAA example.",
+              "DNS 0x4381 · QR=0 RD=0 · IN A pl.",
               "Ethernet FCS · CRC-32",
-              "The root finds a delegation to ns.example. To reach this server, the resolver also needs its address."
+              "K-root finds the .pl delegation. One of the listed nameservers is a-dns.pl."
             ]
           ],
           "links": [
-            500
+            6
           ]
         },
         {
           "phase": "Start a cold lookup",
           "name": "Follow the first referral",
-          "story": "The root supplies the nameserver in the authority section and its IPv4 address as glue in the additional section.",
+          "story": "K-root replies to Orange with the .pl nameservers and their addresses. The query ends here.",
           "hops": [
             [
               "root",
               "rec",
-              "Ethernet · MAC root → rec · 0x0800",
-              "IPv4 · 192.0.2.1 → 192.0.2.53 · TTL 64 · protocol 17",
+              "Ethernet · MAC root → local gateway · 0x0800 · sender side",
+              "IPv4 · 198.51.100.1 → 192.0.2.53 · initial TTL 64 · protocol 17",
               "UDP 53 → 49902 · checksum enabled",
-              "DNS 0x4381 · QR=1 RD=0 RA=0 AA=0 · NOERROR · IN AAAA example. · Authority example. NS ns.example. · glue ns.example. A 192.0.2.54 · TTL 3600 s",
+              "DNS 0x4381 · QR=1 RD=0 RA=0 AA=0 · NOERROR · IN A pl. · Authority pl. NS a-dns.pl. · glue a-dns.pl. A 198.51.100.54 · TTL 3600 s",
               "Ethernet FCS · CRC-32",
-              "The resolver matches the response to its pending query and caches the delegation. Glue locates a nameserver. The website address is still unknown."
+              "Orange caches the delegation. The glue address lets it reach a-dns.pl. The website address is still unknown."
             ]
           ],
           "links": [
-            500
+            6
           ]
         },
         {
           "phase": "Find the authoritative server",
-          "name": "Ask about atlas.example.",
-          "story": "The resolver contacts the parent nameserver at the glue address. The parent still has no need to see the www label.",
+          "name": "Ask a-dns.pl about nask.pl",
+          "story": "Orange starts a new exchange with NASK’s .pl anycast network. Routing determines which instance of a-dns.pl receives the query.",
           "hops": [
             [
               "rec",
               "tld",
-              "Ethernet · MAC rec → tld · 0x0800",
-              "IPv4 · 192.0.2.53 → 192.0.2.54 · TTL 64 · protocol 17",
+              "Ethernet · MAC rec → local gateway · 0x0800 · sender side",
+              "IPv4 · 192.0.2.53 → 198.51.100.54 · initial TTL 64 · protocol 17",
               "UDP 61821 → 53 · checksum enabled",
-              "DNS 0xbe45 · QR=0 RD=0 · IN AAAA atlas.example.",
+              "DNS 0xbe45 · QR=0 RD=0 · IN A nask.pl.",
               "Ethernet FCS · CRC-32",
-              "The parent finds a delegation for atlas.example. Its nameserver lives inside that very zone."
+              "The parent zone delegates nask.pl to several servers. One name, kirdan.nask.pl, lives inside the child zone."
             ]
           ],
           "links": [
-            501
+            7
           ]
         },
         {
@@ -67198,36 +68159,36 @@
             [
               "tld",
               "rec",
-              "Ethernet · MAC tld → rec · 0x0800",
-              "IPv4 · 192.0.2.54 → 192.0.2.53 · TTL 64 · protocol 17",
+              "Ethernet · MAC tld → local gateway · 0x0800 · sender side",
+              "IPv4 · 198.51.100.54 → 192.0.2.53 · initial TTL 64 · protocol 17",
               "UDP 53 → 61821 · checksum enabled",
-              "DNS 0xbe45 · QR=1 RD=0 RA=0 AA=0 · NOERROR · IN AAAA atlas.example. · Authority atlas.example. NS ns.atlas.example. · glue ns.atlas.example. A 192.0.2.55 · TTL 1800 s",
+              "DNS 0xbe45 · QR=1 RD=0 RA=0 AA=0 · NOERROR · IN A nask.pl. · Authority nask.pl. NS kirdan.nask.pl. · glue kirdan.nask.pl. A 203.0.113.55 · TTL 1800 s",
               "Ethernet FCS · CRC-32",
-              "The resolver stores the referral and uses 192.0.2.55 to contact the child nameserver directly."
+              "Orange stores the referral and chooses kirdan.nask.pl for its next query."
             ]
           ],
           "links": [
-            501
+            7
           ]
         },
         {
           "phase": "Find the authoritative server",
-          "name": "Send the full question",
-          "story": "The resolver now sends the complete host name in a new UDP exchange. Each query has its own source port and transaction ID.",
+          "name": "Ask kirdan.nask.pl for the answer",
+          "story": "Orange sends the same question to the child server with a fresh source port and transaction ID. NASK uses different ASNs for these two DNS services.",
           "hops": [
             [
               "rec",
               "auth",
-              "Ethernet · MAC rec → auth · 0x0800",
-              "IPv4 · 192.0.2.53 → 192.0.2.55 · TTL 64 · protocol 17",
+              "Ethernet · MAC rec → local gateway · 0x0800 · sender side",
+              "IPv4 · 192.0.2.53 → 203.0.113.55 · initial TTL 64 · protocol 17",
               "UDP 50213 → 53 · checksum enabled",
-              "DNS 0x274d · QR=0 RD=0 · IN AAAA www.atlas.example.",
+              "DNS 0x274d · QR=0 RD=0 · IN A nask.pl.",
               "Ethernet FCS · CRC-32",
-              "The child nameserver finds the requested AAAA record in its own zone and builds an authoritative answer."
+              "The child nameserver finds the requested A record in its own zone and builds an authoritative answer."
             ]
           ],
           "links": [
-            502
+            8
           ]
         },
         {
@@ -67238,16 +68199,16 @@
             [
               "auth",
               "rec",
-              "Ethernet · MAC auth → rec · 0x0800",
-              "IPv4 · 192.0.2.55 → 192.0.2.53 · TTL 64 · protocol 17",
+              "Ethernet · MAC auth → local gateway · 0x0800 · sender side",
+              "IPv4 · 203.0.113.55 → 192.0.2.53 · initial TTL 64 · protocol 17",
               "UDP 53 → 50213 · checksum enabled",
-              "DNS 0x274d · QR=1 RD=0 RA=0 AA=1 · NOERROR · IN AAAA www.atlas.example. · Answer AAAA 2001:db8:20::80 · TTL 300 s",
+              "DNS 0x274d · QR=1 RD=0 RA=0 AA=1 · NOERROR · IN A nask.pl. · Answer nask.pl. A 203.0.113.80 · TTL 300 s",
               "Ethernet FCS · CRC-32",
-              "The resolver checks the source, ports, question and ID, then stores the IPv6 answer for up to 300 seconds."
+              "The resolver checks the source, ports, question and ID, then stores the IPv4 answer for up to 300 seconds."
             ]
           ],
           "links": [
-            502
+            8
           ]
         },
         {
@@ -67258,16 +68219,16 @@
             [
               "rec",
               "stub",
-              "Ethernet · MAC rec → stub · 0x0800",
-              "IPv4 · 192.0.2.53 → 192.0.2.10 · TTL 64 · protocol 17",
+              "Ethernet · MAC rec → local gateway · 0x0800 · sender side",
+              "IPv4 · 192.0.2.53 → 192.0.2.10 · initial TTL 64 · protocol 17",
               "UDP 53 → 53603 · checksum enabled",
-              "DNS 0xd071 · QR=1 RD=1 RA=1 AA=0 · NOERROR · IN AAAA www.atlas.example. · Answer AAAA 2001:db8:20::80 · TTL 300 s",
+              "DNS 0xd071 · QR=1 RD=1 RA=1 AA=0 · NOERROR · IN A nask.pl. · Answer nask.pl. A 203.0.113.80 · TTL 300 s",
               "Ethernet FCS · CRC-32",
               "The laptop matches the original question and gives the address to the application. This completes the lookup. No web connection has started."
             ]
           ],
           "links": [
-            499
+            5
           ]
         },
         {
@@ -67278,40 +68239,76 @@
             [
               "stub",
               "rec",
-              "Ethernet · MAC stub → rec · 0x0800",
-              "IPv4 · 192.0.2.10 → 192.0.2.53 · TTL 64 · protocol 17",
+              "Ethernet · MAC stub → local gateway · 0x0800 · sender side",
+              "IPv4 · 192.0.2.10 → 192.0.2.53 · initial TTL 64 · protocol 17",
               "UDP 57432 → 53 · checksum enabled",
-              "DNS 0x115e · QR=0 RD=1 · IN AAAA www.atlas.example.",
+              "DNS 0x115e · QR=0 RD=1 · IN A nask.pl.",
               "Ethernet FCS · CRC-32",
               "The resolver finds the same name, class and type. Only 45 seconds of the five-minute lifetime have elapsed, so it skips the three upstream queries."
             ]
           ],
           "links": [
-            499
+            5
           ]
         },
         {
           "phase": "Ask again after 45 seconds",
           "name": "See the remaining lifetime",
-          "story": "The DNS record’s lifetime has fallen from 300 to 255 seconds. The IPv4 header has a separate TTL of 64 hops for this new packet.",
+          "story": "The DNS record’s lifetime has fallen from 300 to 255 seconds. This new IPv4 packet starts with its own TTL of 64.",
           "hops": [
             [
               "rec",
               "stub",
-              "Ethernet · MAC rec → stub · 0x0800",
-              "IPv4 · 192.0.2.53 → 192.0.2.10 · TTL 64 · protocol 17",
+              "Ethernet · MAC rec → local gateway · 0x0800 · sender side",
+              "IPv4 · 192.0.2.53 → 192.0.2.10 · initial TTL 64 · protocol 17",
               "UDP 53 → 57432 · checksum enabled",
-              "DNS 0x115e · QR=1 RD=1 RA=1 AA=0 · NOERROR · IN AAAA www.atlas.example. · Answer AAAA 2001:db8:20::80 · TTL 255 s",
+              "DNS 0x115e · QR=1 RD=1 RA=1 AA=0 · NOERROR · IN A nask.pl. · Answer nask.pl. A 203.0.113.80 · TTL 255 s",
               "Ethernet FCS · CRC-32",
-              "The laptop displays the same IPv6 address. This time one request and one reply were enough."
+              "The laptop receives the same IPv4 address. This time one request and one reply inside Orange were enough."
             ]
           ],
           "links": [
-            499
+            5
           ]
         }
       ],
       "sources": [
+        [
+          "Orange · Neostrada resolver",
+          "https://www.orange.pl/omnibook/konfiguracja-wlasnego-routera-adsl-vdsl"
+        ],
+        [
+          "RIPE NCC · K-root anycast",
+          "https://hosted-dns.ripe.net/requirements/"
+        ],
+        [
+          "IANA · .pl delegation",
+          "https://www.iana.org/domains/root/db/pl.html"
+        ],
+        [
+          "NASK · nask.pl delegation and glue",
+          "https://rdap.dns.pl/domain/nask.pl"
+        ],
+        [
+          "Google Public DNS · current nask.pl A record",
+          "https://dns.google/resolve?name=nask.pl&type=A"
+        ],
+        [
+          "RIPE RIS · Orange resolver · AS5617 · 19 Dec 2026, 08:00 UTC",
+          "https://stat.ripe.net/data/bgp-state/data.json?resource=194.204.159.0/24&timestamp=2026-12-19T08:00:00"
+        ],
+        [
+          "RIPE RIS · K-root · AS25152 · 19 Dec 2026, 08:00 UTC",
+          "https://stat.ripe.net/data/bgp-state/data.json?resource=193.0.14.0/24&timestamp=2026-12-19T08:00:00"
+        ],
+        [
+          "RIPE RIS · a-dns.pl · AS211655 · 19 Dec 2026, 08:00 UTC",
+          "https://stat.ripe.net/data/bgp-state/data.json?resource=192.102.225.0/24&timestamp=2026-12-19T08:00:00"
+        ],
+        [
+          "RIPE RIS · kirdan.nask.pl · AS8308 · 19 Dec 2026, 08:00 UTC",
+          "https://stat.ripe.net/data/bgp-state/data.json?resource=195.187.128.0/17&timestamp=2026-12-19T08:00:00"
+        ],
         [
           "Resolvers and delegation · RFC 1034",
           "https://www.rfc-editor.org/rfc/rfc1034.html"
@@ -67328,16 +68325,59 @@
           "Referral glue · RFC 9471",
           "https://www.rfc-editor.org/rfc/rfc9471.html"
         ]
-      ]
+      ],
+      "routing": {
+        "kind": "condensed",
+        "note": "Each referral triggers a separate query",
+        "extra": [
+          {
+            "asn": 25152,
+            "name": "RIPE NCC",
+            "ink": "#6b3f99"
+          },
+          {
+            "asn": 211655,
+            "name": "NASK DNS",
+            "ink": "#086d50"
+          },
+          {
+            "asn": 8308,
+            "name": "NASK",
+            "ink": "#00558c"
+          }
+        ]
+      },
+      "asns": {
+        "rec": 5617,
+        "root": 25152,
+        "tld": 211655,
+        "auth": 8308
+      }
     },
     {
       "id": "ds-lite-game",
       "title": "Join an IPv4 game over IPv6",
       "category": "Access",
       "intro": "You click Join on an IPv4-only game. The router has just come online with IPv6 access. It finds the provider’s shared IPv4 gateway just before the game sends its first packet.",
-      "assumptions": "Example DS-Lite access. The PC has a lease and knows the gateway MAC. The lobby supplied the server IP. The router already knows its on-link resolver. One logical tunnel spans the ISP. The test game server sits on the AFTR’s IPv4 LAN. Game messages are invented and unencrypted.",
+      "assumptions": "This example uses Orange’s 2014 Neostrada DS-Lite design. DHCPv6, DNS and the AFTR stay within Orange AS5617. The game runs on an example OVHcloud server in Warsaw, AS16276. The inferred Internet leg shows the last link after four example routers each way. Transit networks can vary. The lobby supplied the server IP. Game messages are invented and unencrypted.",
       "outcome": "Your first move appeared in the server’s world update. Encapsulation carried IPv4 across the provider’s IPv6 network. The AFTR alone translated addresses and ports.",
       "sources": [
+        [
+          "Orange · TPNET AS5617",
+          "https://hurt-orange.pl/operatorzy-krajowi/uslugi/dostep-do-internetu/internet-tpnet/"
+        ],
+        [
+          "Orange · Neostrada IPv6 and DS-Lite, 2014 · pp. 7, 13, 15",
+          "https://www.data.proidea.org.pl/plnog/12edycja/day1/track4/04_ipv6_dslite_neostrada.pdf#page=7"
+        ],
+        [
+          "OVHcloud · AS16276",
+          "https://peering.ovh.net/"
+        ],
+        [
+          "OVHcloud · Game servers in Warsaw",
+          "https://www.ovhcloud.com/pl/bare-metal/regions-availability/"
+        ],
         [
           "Dual-Stack Lite · RFC 6333",
           "https://www.rfc-editor.org/rfc/rfc6333"
@@ -67377,11 +68417,11 @@
           "web_rec"
         ],
         "aftr": [
-          "AFTR gateway",
+          "Orange AFTR",
           "o_v4"
         ],
         "game": [
-          "Game server",
+          "OVHcloud game",
           "sub_ipv4"
         ]
       },
@@ -67469,7 +68509,7 @@
         {
           "phase": "Join a match",
           "name": "Send the join request",
-          "story": "The game sends its first UDP datagram. Watch where the private source changes into a shared public address.",
+          "story": "Your first UDP datagram crosses Orange’s IPv6 network inside a tunnel. Look for the translated IPv4 source on the way to the OVHcloud game server in Warsaw.",
           "hops": [
             [
               "pc",
@@ -67494,12 +68534,12 @@
             [
               "aftr",
               "game",
-              "Ethernet · AFTR → game server · 0x0800",
-              "IPv4 · 198.51.100.27 → 192.0.2.80 · TTL 62 · protocol 17",
+              "Last Ethernet link · OVHcloud router → game server · 0x0800",
+              "IPv4 · 198.51.100.27 → 192.0.2.80 · TTL 58 · protocol 17",
               "UDP · 62001 → 31000",
               "Game · JOIN · request 41 · room 7",
               "Ethernet FCS · CRC-32 on this link",
-              "The server sees the translated address and port. It accepts request 41 and sends the room assignment back to port 62001."
+              "The packet leaves Orange AS5617 and reaches OVHcloud AS16276. The server sees the translated address and port. It accepts request 41 and sends the room assignment back to port 62001."
             ]
           ],
           "links": [
@@ -67516,19 +68556,19 @@
             [
               "game",
               "aftr",
-              "Ethernet · game server → AFTR · 0x0800",
-              "IPv4 · 192.0.2.80 → 198.51.100.27 · TTL 64 · protocol 17",
+              "Last Ethernet link · Orange router → AFTR · 0x0800",
+              "IPv4 · 192.0.2.80 → 198.51.100.27 · TTL 60 · protocol 17",
               "UDP · 31000 → 62001",
               "Game · ACCEPT · reply to 41 · player 3",
               "Ethernet FCS · CRC-32 on this link",
-              "The AFTR checks the returning peer and active mapping. It restores the private destination and port, updates checksums and chooses this home’s tunnel."
+              "The reply from OVHcloud reaches Orange AS5617. The AFTR checks the peer and mapping, restores the private destination and port, updates checksums and selects this home’s tunnel."
             ],
             [
               "aftr",
               "b4",
               "Ethernet at entry · AFTR → ISP next hop · 0x86dd",
               "IPv6 · 2001:db8:64::1 → 2001:db8:41::2 · hop limit 64 at entry · next header 4",
-              "Inner IPv4 · 192.0.2.80 → 192.168.1.23 · TTL 63 · UDP · 31000 → 53000",
+              "Inner IPv4 · 192.0.2.80 → 192.168.1.23 · TTL 59 · UDP · 31000 → 53000",
               "Game · ACCEPT · reply to 41 · player 3",
               "Ethernet FCS · CRC-32 on this link",
               "The B4 verifies the tunnel source, removes the IPv6 header and routes the restored IPv4 packet onto the LAN."
@@ -67537,7 +68577,7 @@
               "b4",
               "pc",
               "Ethernet · home router → PC · 0x0800",
-              "IPv4 · 192.0.2.80 → 192.168.1.23 · TTL 62 · protocol 17",
+              "IPv4 · 192.0.2.80 → 192.168.1.23 · TTL 58 · protocol 17",
               "UDP · 31000 → 53000",
               "Game · ACCEPT · reply to 41 · player 3",
               "Ethernet FCS · CRC-32 on this link",
@@ -67578,12 +68618,12 @@
             [
               "aftr",
               "game",
-              "Ethernet · AFTR → game server · 0x0800",
-              "IPv4 · 198.51.100.27 → 192.0.2.80 · TTL 62 · protocol 17",
+              "Last Ethernet link · OVHcloud router → game server · 0x0800",
+              "IPv4 · 198.51.100.27 → 192.0.2.80 · TTL 58 · protocol 17",
               "UDP · 62001 → 31000",
               "Game · READY · player 3 · input 42 · forward",
               "Ethernet FCS · CRC-32 on this link",
-              "The server sees the translated address and port. It processes input 42 and prepares the next world update."
+              "The packet leaves Orange AS5617 and reaches OVHcloud AS16276. The server sees the translated address and port. It processes input 42 and prepares the next world update."
             ]
           ],
           "links": [
@@ -67600,19 +68640,19 @@
             [
               "game",
               "aftr",
-              "Ethernet · game server → AFTR · 0x0800",
-              "IPv4 · 192.0.2.80 → 198.51.100.27 · TTL 64 · protocol 17",
+              "Last Ethernet link · Orange router → AFTR · 0x0800",
+              "IPv4 · 192.0.2.80 → 198.51.100.27 · TTL 60 · protocol 17",
               "UDP · 31000 → 62001",
               "Game · STATE · tick 805 · last input 42 · position (8, 3)",
               "Ethernet FCS · CRC-32 on this link",
-              "The AFTR checks the returning peer and active mapping. It restores the private destination and port, updates checksums and chooses this home’s tunnel."
+              "The reply from OVHcloud reaches Orange AS5617. The AFTR checks the peer and mapping, restores the private destination and port, updates checksums and selects this home’s tunnel."
             ],
             [
               "aftr",
               "b4",
               "Ethernet at entry · AFTR → ISP next hop · 0x86dd",
               "IPv6 · 2001:db8:64::1 → 2001:db8:41::2 · hop limit 64 at entry · next header 4",
-              "Inner IPv4 · 192.0.2.80 → 192.168.1.23 · TTL 63 · UDP · 31000 → 53000",
+              "Inner IPv4 · 192.0.2.80 → 192.168.1.23 · TTL 59 · UDP · 31000 → 53000",
               "Game · STATE · tick 805 · last input 42 · position (8, 3)",
               "Ethernet FCS · CRC-32 on this link",
               "The B4 verifies the tunnel source, removes the IPv6 header and routes the restored IPv4 packet onto the LAN."
@@ -67621,7 +68661,7 @@
               "b4",
               "pc",
               "Ethernet · home router → PC · 0x0800",
-              "IPv4 · 192.0.2.80 → 192.168.1.23 · TTL 62 · protocol 17",
+              "IPv4 · 192.0.2.80 → 192.168.1.23 · TTL 58 · protocol 17",
               "UDP · 31000 → 53000",
               "Game · STATE · tick 805 · last input 42 · position (8, 3)",
               "Ethernet FCS · CRC-32 on this link",
@@ -67634,16 +68674,51 @@
             235
           ]
         }
-      ]
+      ],
+      "routing": {
+        "kind": "condensed",
+        "note": "Translation inside Orange",
+        "extra": []
+      },
+      "asns": {
+        "dhcp": 5617,
+        "dns": 5617,
+        "aftr": 5617,
+        "game": 16276
+      }
     },
     {
       "id": "webrtc-audio",
       "title": "Make a browser audio call",
       "category": "Voice",
       "intro": "You call Mia from your laptop. The browsers use a shared service to set up the call and then exchange encrypted audio directly.",
-      "assumptions": "Example WebRTC app with secure WebSockets already open, trusted signalling and completed DNS. The home NAT reuses one UDP mapping. Mia has a reachable IPv4 address. Signalling sizes, ICE values and routes are illustrative. Internet spans show the final Ethernet hop. SDP, DTLS flights, repetitive media, TCP ACKs and teardown are condensed.",
+      "assumptions": "Your gateway uses Orange AS5617. Mia has a public IPv4 address on INEA AS13110. Those labels identify access networks. INEA publishes a routing policy with Orange. Direct audio means no media relay. Transit providers can still carry the packets.\n\nThis example app hosts signalling at Hetzner AS24940. Both browsers use stun.cloudflare.com on UDP 3478 for discovery. Its IPv4 answer on 21 Dec 2026 fell in 162.159.207.0/24, originated by Cloudflare AS13335 in the 19 Dec RIS sample. The routes are inferred. Long spans show the final Ethernet hop.\n\nDNS is complete, secure WebSockets are open and the home NAT reuses one UDP mapping. Addresses and ICE values are illustrative. SDP, DTLS flights, repetitive media, TCP ACKs and teardown are condensed.",
       "outcome": "The call ends after both of you hear speech. The call service handled the invitations and hangup. The peer path carried encrypted audio with visible RTP timing and sequence fields.",
       "sources": [
+        [
+          "Cloudflare · STUN service and ports",
+          "https://developers.cloudflare.com/realtime/turn/"
+        ],
+        [
+          "Google Public DNS · stun.cloudflare.com (current IPv4)",
+          "https://dns.google/resolve?name=stun.cloudflare.com&type=A"
+        ],
+        [
+          "RIPE RIS · 162.159.207.0/24 on 19 Dec 2026",
+          "https://stat.ripe.net/data/bgp-state/data.json?resource=162.159.207.0/24&timestamp=2026-12-19T08:00:00"
+        ],
+        [
+          "RIPEstat · Orange Polska AS5617",
+          "https://stat.ripe.net/data/as-overview/data.json?resource=AS5617"
+        ],
+        [
+          "RIPE Database · INEA AS13110 and AS5617 policy",
+          "https://rest.db.ripe.net/ripe/aut-num/AS13110.json"
+        ],
+        [
+          "RIPEstat · Hetzner AS24940",
+          "https://stat.ripe.net/data/as-overview/data.json?resource=AS24940"
+        ],
         [
           "WebRTC overview · RFC 8825",
           "https://datatracker.ietf.org/doc/html/rfc8825"
@@ -67687,11 +68762,11 @@
           "access_ont"
         ],
         "stun": [
-          "STUN service",
+          "Cloudflare STUN",
           ""
         ],
         "signal": [
-          "Signalling service",
+          "Call signalling",
           "hosting_app"
         ],
         "b": [
@@ -67703,7 +68778,7 @@
         {
           "phase": "Find reachable addresses",
           "name": "Ask how the browser appears",
-          "story": "The browser sends a Binding request from the UDP socket it hopes to use for audio.",
+          "story": "The browser asks Cloudflare’s STUN service which address it sees for the UDP socket intended for audio.",
           "hops": [
             [
               "a",
@@ -67718,7 +68793,7 @@
             [
               "gw",
               "stun",
-              "Ethernet · Last router MAC → STUN service MAC · 0x0800",
+              "Ethernet · Last router MAC → Cloudflare STUN MAC · 0x0800",
               "IPv4 · 192.0.2.7 → 203.0.113.47 · TTL 53",
               "UDP · 62001 → 3478",
               "STUN · Binding request 0x0001 · cookie 0x2112A442 · ID 76a14b9e53fd09b153c7dda2",
@@ -67765,7 +68840,7 @@
         {
           "phase": "Agree on the call",
           "name": "Offer an audio call",
-          "story": "You allow microphone access. Your app sends an SDP offer with audio formats, ICE credentials and a certificate fingerprint.",
+          "story": "You allow microphone access. The app sends its SDP offer to a signalling server hosted at Hetzner. It includes audio formats, ICE credentials and a certificate fingerprint.",
           "hops": [
             [
               "a",
@@ -67780,7 +68855,7 @@
             [
               "gw",
               "signal",
-              "Ethernet · Last router MAC → Signalling service MAC · 0x0800",
+              "Ethernet · Last router MAC → Call signalling MAC · 0x0800",
               "IPv4 · 192.0.2.7 → 203.0.113.80 · TTL 53",
               "TCP · 64120 → 443 · ACK · seq 72001 · ack 91001 · 1003 B",
               "TLS ciphertext · endpoint decodes WebSocket offer · Opus PT 111 · ICE ufrag ana1 · candidate 192.0.2.7:62001 · fingerprint A · setup actpass",
@@ -67816,12 +68891,12 @@
         {
           "phase": "Agree on the call",
           "name": "Ask how the browser appears",
-          "story": "The browser sends a Binding request from the UDP socket it hopes to use for audio.",
+          "story": "The browser asks Cloudflare’s STUN service which address it sees for the UDP socket intended for audio.",
           "hops": [
             [
               "b",
               "stun",
-              "Ethernet · Last router MAC → STUN service MAC · 0x0800",
+              "Ethernet · Last router MAC → Cloudflare STUN MAC · 0x0800",
               "IPv4 · 198.51.100.40 → 203.0.113.47 · TTL 54",
               "UDP · 49222 → 3478",
               "STUN · Binding request 0x0001 · cookie 0x2112A442 · ID 4989bcc64cfd23f5068db304",
@@ -67861,7 +68936,7 @@
             [
               "b",
               "signal",
-              "Ethernet · Last router MAC → Signalling service MAC · 0x0800",
+              "Ethernet · Last router MAC → Call signalling MAC · 0x0800",
               "IPv4 · 198.51.100.40 → 203.0.113.80 · TTL 54",
               "TCP · 53002 → 443 · ACK · seq 30001 · ack 41400 · 973 B",
               "TLS ciphertext · endpoint decodes WebSocket answer · Opus PT 111 · ICE ufrag mia2 · candidate 198.51.100.40:49222 · fingerprint B · setup active",
@@ -68217,7 +69292,7 @@
         {
           "phase": "Hear each other",
           "name": "Send your first audio frame",
-          "story": "You say hello. Your browser encodes 20 ms of speech with Opus and encrypts the compressed bytes.",
+          "story": "You say hello. Your browser sends 20 ms of encrypted Opus audio towards Mia on INEA. The selected path bypasses both the STUN and signalling servers.",
           "hops": [
             [
               "a",
@@ -68356,7 +69431,7 @@
             [
               "gw",
               "signal",
-              "Ethernet · Last router MAC → Signalling service MAC · 0x0800",
+              "Ethernet · Last router MAC → Call signalling MAC · 0x0800",
               "IPv4 · 192.0.2.7 → 203.0.113.80 · TTL 53",
               "TCP · 64120 → 443 · ACK · seq 73004 · ack 91970 · 71 B",
               "TLS ciphertext · endpoint decodes WebSocket hangup · call 42",
@@ -68420,16 +69495,37 @@
             100
           ]
         }
-      ]
+      ],
+      "routing": {
+        "kind": "condensed",
+        "note": "Direct media after discovery",
+        "extra": [
+          {
+            "asn": 13110,
+            "name": "INEA",
+            "ink": "#006f7f"
+          }
+        ]
+      },
+      "asns": {
+        "gw": 5617,
+        "b": 13110,
+        "stun": 13335,
+        "signal": 24940
+      }
     },
     {
       "id": "ipv6-path-mtu",
       "title": "Rescue a stalled IPv6 upload",
       "category": "Operations",
       "intro": "You upload a file over HTTPS. The last large packet hits a link with a smaller maximum transmission unit (MTU). How can the upload finish without starting over?",
-      "assumptions": "The metro lab tested a 1,400-byte link at C with ICMPv6 Echo. This example uses that topology for an HTTP PUT. Neighbours, TCP and TLS 1.3 are ready. The new bottleneck affects the last record. Assume no IPv6 extension headers or TCP options on data, a 1,440-byte peer MSS and unpadded AES-128-GCM records.",
+      "assumptions": "The metro lab tested a 1,400-byte link at C with ICMPv6 Echo. AS64499, AS64500 and AS64502 are reserved for examples. This example uses that topology for an HTTP PUT. Neighbours, TCP and TLS 1.3 are ready. The new bottleneck affects the last record. Assume no IPv6 extension headers or TCP options on data, a 1,440-byte peer MSS and unpadded AES-128-GCM records.",
       "outcome": "The client learned a smaller path limit. Two TCP segments carried the same TLS record, the server stored the file and the client received HTTP 201. The forward and return paths can have different size limits.",
       "sources": [
+        [
+          "Documentation AS numbers · RFC 5398",
+          "https://www.rfc-editor.org/rfc/rfc5398.html"
+        ],
         [
           "Path MTU discovery · RFC 8201",
           "https://www.rfc-editor.org/rfc/rfc8201.html"
@@ -68831,7 +69927,35 @@
             586
           ]
         }
-      ]
+      ],
+      "routing": {
+        "kind": "lab",
+        "note": "Documentation ASNs · IPv6 test path",
+        "extra": [
+          {
+            "asn": 64499,
+            "name": "Access",
+            "ink": "#00737b"
+          },
+          {
+            "asn": 64500,
+            "name": "Transit X",
+            "ink": "#6342a2"
+          },
+          {
+            "asn": 64502,
+            "name": "Hosting",
+            "ink": "#1456ae"
+          }
+        ]
+      },
+      "asns": {
+        "client": 64499,
+        "a": 64499,
+        "x": 64500,
+        "c": 64502,
+        "server": 64502
+      }
     }
   ],
   "systems": [

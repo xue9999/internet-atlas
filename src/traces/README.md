@@ -23,4 +23,6 @@ The receiver sends the next hop. Start a separate packet for a reply or new conn
 
 ## Showing AS handoffs
 
-In [`ROUTES`](../networks.py), map the story ID to integer ASNs and their space-separated actor keys. This generates `asns`. Put Ethernet-only exchange actors in `fabric` as in `fibre-https`. Leave unknown ownership unassigned. See [handoff rules](../../wiki/networks.md) and [the WhatsApp evidence](../../wiki/whatsapp.md) for how to distinguish a supported network identity from an inferred route.
+Choose the [routing scope](../networks.py) in `SCOPES` for every story. In `ROUTES`, assign ASNs only to actors with a supported network role. `STORY_NETWORKS` names additional domains, including lab ASNs. `FABRICS` lists Ethernet-only actors. [Scope rules](../../wiki/networks.md#what-counts-as-a-handoff) · [Source checks](../../tools/story_routes.py)
+
+For DNS and RIPE RIS records, save public responses with the [HTTP cache helper](../../tools/check_sources.py) in `output/reproduction/story-sources/`. Review `extract()` results before updating the [samples](../measurements/story-routes.json). Recheck both directions and any compressed links.

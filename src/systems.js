@@ -32,10 +32,11 @@ function networks(){
 function systemLinks(id){
  const asn=systemOf.get(id);
  if(!asn)return '';
+ const participants=D.stories.some(s=>Object.values(s.asns||{}).includes(asn));
  const links=asn===32934?'<button class="primary" data-story="'+chatStory+'">'+ico('route')+'Trace WhatsApp</button>'+
   '<button data-go="'+(id==='ix_meta'?'net_chat':'ix_meta')+'">'+(id==='ix_meta'?'WhatsApp service':'Meta at TPIX')+'</button>':'';
  return '<div class="systemLinks" style="--network:'+systems.get(asn).ink+'"><b>'+esc(networkName(asn))+'</b>'+
-  '<div class="actions">'+links+'<button data-act="networks">All networks</button></div></div>'
+  '<div class="actions">'+links+(participants&&asn!==32934?'<button data-act="stories" data-as-filter="'+asn+'">'+ico('route')+'Packet Stories</button>':'')+'<button data-act="networks">All networks</button></div></div>'
 }
 // Collapse repeated routers, retaining the arrival step of each network.
 // Layer 2 fabrics bridge neighbouring ASes without becoming an AS hop.

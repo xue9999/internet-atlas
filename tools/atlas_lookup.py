@@ -18,7 +18,11 @@ def records(data):
     for net in data['systems']:
         yield f"AS{net['asn']}", net['name'], net['detail'], f"{net['detail']} · node {net['focus']}"
     for story in data['stories']:
-        yield story['id'], story['title'], story['category'], story['intro'] + '\n' + story['assumptions']
+        labels = {n['asn']: n['name'] for n in data['systems'] + story['routing']['extra']}
+        names = [f'{labels[a]} AS{a}' for a in dict.fromkeys(story.get('asns', {}).values())]
+        scope = ' · '.join([story['routing']['note'], *names])
+        yield story['id'], story['title'], story['category'] + ' ' + scope, '\n'.join(
+            [scope, story['intro'], story['assumptions']])
     for group, items, children in [('node', data['nodes'].values(), ('members', 'internal')),
                                    ('edge', data['edges'], ('cases',))]:
         for item in items:

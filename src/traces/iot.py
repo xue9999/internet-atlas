@@ -50,16 +50,16 @@ def _remote():
         ('cell', 'serving'): 'The serving gateway looks up the incoming tunnel ID and builds a new S5-U header. The phone’s inner IP packet has not taken a routed hop.',
         ('serving', 'packet'): 'The packet gateway removes GTP-U and routes the inner IPv4 packet through SGi. The subscriber IP and TCP headers remain readable. TLS still hides the application data.',
         ('packet', 'cgn'): 'Carrier NAT maps 100.64.10.24 port 51432 to 198.51.100.10 port 44001. It updates the IP and TCP checksums.',
-        ('cgn', 'edge'): 'The operator edge routes the translated packet to the broker’s network. The MQTT topic stays encrypted.',
-        ('broker', 'edge'): 'The edge router directs the reply for 198.51.100.10 to the carrier’s address translator.',
+        ('cgn', 'edge'): 'Orange AS5617 routes the translated packet towards Amazon AS16509. The MQTT topic stays encrypted.',
+        ('broker', 'edge'): 'The reply from AWS reaches Orange AS5617. Its edge router forwards the packet for 198.51.100.10 to the carrier’s address translator.',
         ('edge', 'cgn'): 'The open TCP mapping turns destination port 44001 back into 100.64.10.24 port 51432. The translator fixes both checksums.',
         ('cgn', 'packet'): 'The packet gateway finds the phone’s bearer, routes the packet and adds the serving gateway’s downlink S5-U tunnel ID.',
         ('packet', 'serving'): 'The serving gateway replaces the outer tunnel with the S1-U tunnel to the current cell. Downlink tunnel IDs differ from uplink IDs.',
         ('serving', 'cell'): 'The base station removes the tunnel header and protects the subscriber packet on the radio bearer.',
         ('plug', 'home'): 'The home gateway removes Wi-Fi protection. It maps the plug’s source 192.168.10.52 port 49620 to 203.0.113.17 port 61020 and adjusts checksums.',
         ('home', 'olt'): 'The line terminal extracts the Ethernet frame from its optical channel and bridges it onto the subscriber VLAN. IP TTL stays unchanged.',
-        ('olt', 'bng'): 'The broadband gateway recognises the subscriber circuit and routes the translated packet onto the cloud edge network.',
-        ('broker', 'bng'): 'The broadband gateway looks up 203.0.113.17, selects the subscriber line and sends an Ethernet frame towards the home gateway.',
+        ('olt', 'bng'): 'The INEA gateway recognises the subscriber circuit and routes the packet from AS13110 towards Amazon AS16509.',
+        ('broker', 'bng'): 'The reply from AWS reaches INEA AS13110. Its broadband gateway selects the subscriber line for 203.0.113.17 and forwards the frame towards the home router.',
         ('bng', 'olt'): 'The line terminal maps the subscriber VLAN to the home’s GPON channel. It bridges the Ethernet traffic without changing the IP addresses.',
         ('olt', 'home'): 'The router matches the broker’s reply to the existing outbound session. It rewrites the destination to 192.168.10.52 port 49620 and fixes checksums.',
     }
@@ -78,6 +78,9 @@ def _remote():
         for a,b in zip(route, route[1:]):
             if a in routers:
                 ttl -= 1
+            # The broker span shows the receiving link after six example routers.
+            if 'broker' in (a,b):
+                ttl -= 6
             if a == nat:
                 translated = up
             addr = public if translated else local
@@ -100,6 +103,8 @@ def _remote():
                 integrity = 'GEM header error control · Ethernet FCS'
             elif 'olt' in (a,b):
                 link = '802.1Q · VLAN 312 · ' + ('home MAC → BNG MAC' if up else 'BNG MAC → home MAC')
+            elif 'broker' in (a,b):
+                link = 'Last Ethernet link · previous router MAC → ' + interfaces[b] + ' MAC · 0x0800'
             if length:
                 payload = f'TLS 1.3 · {size} B encrypted record'
                 integrity += _TAG
@@ -108,6 +113,8 @@ def _remote():
             else:
                 payload = 'TCP acknowledgement only · no TLS record'
             why = action if b == route[-1] else processing[a,b]
+            if b == 'broker':
+                why = 'The packet reaches Amazon AS16509. ' + why
             if not length and (a,b) in {('phone','cell'), ('serving','packet'), ('cgn','edge')}:
                 why = why.split('. ',1)[0] + '.'
             hops.append((a,b,link,ip,transport,payload,integrity,why))
@@ -128,7 +135,7 @@ def _remote():
     report = '{"id":42,"relay":"closed"}'
     phase = 'Reach the plug'
     send('plug', True, phase, 'Keep a path open',
-         'Just before you tap, the smart plug sends its routine keepalive. It opened this connection to a cloud message relay, called a broker, from inside your home.',
+         'Before you tap, the plug sends a keepalive over INEA fibre to a message relay, called a broker, on AWS. The plug opened this connection from inside your home.',
          'PINGREQ', 2, 'The broker checks the TLS record and reads the plug’s keepalive. It can read application messages because this encrypted connection ends here.')
     send('plug', False, phase, 'Check the return path',
          'The broker replies inside that same connection. No port forwarding rule is needed at home.',
@@ -138,7 +145,7 @@ def _remote():
          '', 0, 'TCP can retire the acknowledged bytes. This segment carries no MQTT command.')
     phase = 'Send the command'
     publish('phone', True, phase, 'Tap On over LTE',
-            'Your phone publishes “set power on” with command number 42 to the MQTT broker. A repeated delivery requests the same state, unlike a toggle.',
+            'Your phone publishes command 42 over Orange LTE to the AWS broker. “Set power on” requests the same state even if the command arrives twice.',
             17, 'flat/plug/set', command,
             'The broker decrypts the message, checks that this user can control the plug and matches the topic to the plug’s subscription.')
     ack('phone', False, phase, 'Confirm broker receipt',
@@ -149,7 +156,7 @@ def _remote():
          '', 0, 'The broker releases the acknowledged TCP bytes. No application response is pending on this packet.')
     phase = 'Operate the relay'
     publish('plug', False, phase, 'Deliver over home Wi-Fi',
-            'The broker generates a new publication on the plug’s separate TLS connection. Its MQTT packet number changes to 83. The application command stays 42.',
+            'AWS sends a new publication through INEA over the plug’s separate TLS connection. Its MQTT packet number changes to 83. The application command stays 42.',
             83, 'flat/plug/set', command,
             'The plug verifies the TLS record, checks the topic and queues command 42. Its software uses the command number to recognise retries.')
     ack('plug', True, phase, 'Acknowledge delivery',
@@ -179,9 +186,15 @@ def _remote():
     return dict(
         id='lte-smart-plug', title='Switch on a smart plug over LTE', category='Smart home',
         intro='You tap On in Gdańsk. Your smart plug is at home in Poznań. How can the command reach a private Wi-Fi address from another region?',
-        assumptions='Example cloud broker on a shared edge network. The LTE bearer and home GPON connection are active. Both clients already opened authenticated MQTT 5 sessions over TLS on TCP 8883 and subscribed at QoS 1. Each link shows logical headers. Intermediate transport spans and radio retries are condensed.',
+        assumptions='The phone uses Orange AS5617 and the plug uses INEA AS13110. Each has a separate MQTT 5 session to AWS IoT Core in Frankfurt, modeled in Amazon AS16509. Both use client certificates, TLS on TCP 8883 and QoS 1. Each inferred Internet span shows the last link after six example routers. Transit providers and return paths can vary.',
         outcome='The plug reports that its relay closed. Command 42 joins the two conversations even though TCP sequences, NAT mappings, TLS keys and MQTT packet IDs differ.',
         sources=[
+            ('Orange · TPNET AS5617', 'https://hurt-orange.pl/operatorzy-krajowi/uslugi/dostep-do-internetu/internet-tpnet/'),
+            ('INEA · AS13110 and Poznań facilities', 'https://www.peeringdb.com/asn/13110'),
+            ('Amazon · AS16509 peering policy', 'https://aws.amazon.com/peering/policy/'),
+            ('AWS IoT Core · Frankfurt Region', 'https://docs.aws.amazon.com/general/latest/gr/iot-core.html'),
+            ('AWS IoT Core · MQTT, certificates and port 8883', 'https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html'),
+            ('AWS IoT Core · MQTT 5 and QoS', 'https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html'),
             ('LTE user plane · 3GPP TS 23.401 §5.1.2', 'https://www.etsi.org/deliver/etsi_ts/123400_123499/123401/18.08.00_60/ts_123401v180800p.pdf#page=132'),
             ('GTP-U tunnels · 3GPP TS 29.281', 'https://www.etsi.org/deliver/etsi_TS/129200_129299/129281/18.01.00_60/ts_129281v180100p.pdf'),
             ('MQTT 5.0 · OASIS §§3–4', 'https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html'),
@@ -190,8 +203,8 @@ def _remote():
         ],
         nodes={'phone':('Phone in Gdańsk','mob_lte'), 'cell':('LTE base station','mob_enb'),
                'serving':('Serving gateway','mob_sgw'), 'packet':('Packet gateway','mob_pgw'),
-               'cgn':('Carrier NAT','mob_eps_ip'), 'edge':('Mobile edge','o_mobile'),
-               'broker':('Cloud MQTT broker',''), 'bng':('Broadband gateway','access_bng'),
+               'cgn':('Carrier NAT','mob_eps_ip'), 'edge':('Orange edge','o_mobile'),
+               'broker':('AWS IoT broker',''), 'bng':('INEA gateway','access_bng'),
                'olt':('GPON line terminal','access_fx'), 'home':('Home Wi-Fi router','access_echo'),
                'plug':('Plug in Poznań','')},
         packets=packets)
@@ -341,7 +354,7 @@ def _printer():
     return dict(
         id='wifi-printer', title='Cancel a print job over Wi-Fi', category='Local network',
         intro='You tap Cancel for job 73 on your phone. The office printer has a new IP address, so the app first finds the right queue on your LAN.',
-        assumptions='Example office LAN. The phone takes the Wi-Fi client role shown as an office laptop on the Atlas. The phone has joined Wi-Fi and the wired printer shares VLAN 20. The client remembers the queue and job ID, trusts the local CA and has valid credentials. The printer retains recent jobs. Header fields are logical views. Extra multicast copies, link ACKs and optional TLS messages are omitted.',
+        assumptions='The phone and wired printer share VLAN 20. Discovery and cancellation stay on this LAN, so there is no AS handoff. The phone takes the office laptop’s Wi-Fi role on the map. It remembers the queue and job ID, trusts the local CA and has valid credentials. The printer retains recent jobs. Extra multicast copies, link ACKs and optional TLS messages are omitted.',
         outcome='The printer confirms job 73 was canceled before printing. Discovery used local multicast. The control messages then ran directly over an authenticated TLS connection.',
         sources=[_rfc('Multicast DNS', 6762), _rfc('DNS-based service discovery', 6763),
                  ('Printer service discovery · IPP Everywhere 1.1 §4.2', 'https://ftp.pwg.org/pub/pwg/candidates/cs-ippeve11-20200515-5100.14.pdf#page=20'),

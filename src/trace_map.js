@@ -1,6 +1,7 @@
 // Layout belongs to the player. Never add transit assumptions to the Atlas graph.
 // Coordinates use the same units as #world. Only story-only actors need pins.
 const examplePins={
+ 'send-email':{dns:[6640,4290],shield:[7315,5560]},
  'office-vpn':{vpn:[4012,3370],clock:[2220,4630]},
  'lte-smart-plug':{plug:[130,1450],broker:[3304,1450]},
  'lg-iptv':{box:[594,2170],screen:[594,2900],control:[3860,1550],encoder:[3860,2770]},
@@ -49,15 +50,15 @@ function routeMap(s,evs){
   edges.get(key).events.push(ev)
  }
  const coord=k=>nodes.get(k).pt;
- const operator=k=>systems.get(s.asns?.[k]);
- const domains=new Set(Object.values(s.asns||{}));
+ const operator=k=>domains.get(s.asns?.[k]);
+ const visibleAS=new Set(Object.values(s.asns||{}));
  const crossings=new Set();
- if(domains.size){
+ if(visibleAS.size){
   for(const p of s.packets)for(const step of packetNetworks(p)){
    if(step.from)crossings.add(routeKey(p.hops[step.i-1],p.links[step.i-1]))
   }
  }
- for(const l of edges.values())l.inferred=!l.e||crossings.has(l.key)||l.e.e==='example'&&!!s.asns;
+ for(const l of edges.values())l.inferred=!l.e||s.routing.kind!=='lab'&&crossings.has(l.key)||l.e.e==='example'&&!!s.asns;
 
  const svgGroup=cls=>'<g class="'+cls+'"></g>';
  const terrain=q('.ptTerrain');
@@ -110,7 +111,8 @@ function routeMap(s,evs){
      (l.from===z.from&&l.to===z.to)||(l.to===z.from&&l.from===z.to));
     if(parallel.length>1&&(!atlas||!l.e)){
      const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1;
-     const offset=(atlas?130:26)*(parallel[0].from===l.from?1:-1)*(parallel.indexOf(l)?1:-1);
+     // Keep both lanes inside the narrowest landscape viewport.
+     const offset=(atlas?130:Math.min(26,width*.08,height*.13))*(parallel[0].from===l.from?1:-1)*(parallel.indexOf(l)?1:-1);
      bends.push([(a[0]+b[0])/2-dy*offset/len,(a[1]+b[1])/2+dx*offset/len])
     }
     l.d=curve([a,...bends,b])
@@ -179,8 +181,8 @@ function routeMap(s,evs){
   }
   // Join only same-AS spans. A hull around a non-contiguous set of
   // routers would also enclose other networks and unrelated endpoints.
-  q('.ptDomains').innerHTML=Array.from(domains,asn=>{
-   const net=systems.get(asn),owns=k=>operator(k)===net;
+  q('.ptDomains').innerHTML=Array.from(visibleAS,asn=>{
+   const net=domains.get(asn),owns=k=>operator(k)===net;
    const strokes=Array.from(edges.values()).filter(l=>owns(l.from)&&owns(l.to)).map(l=>
     '<path transform="scale('+ax+' '+ay+')" d="'+l.d+'" fill="none" stroke="'+net.ink+'" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-width="24"/>');
    const pins=items.filter(item=>owns(item.k)).map(({pt,radius})=>
@@ -334,7 +336,7 @@ function routeMap(s,evs){
   for(const item of nodes.values()){
    item.g.dataset.state=routeStyle[states.get(item.k)||0];
    item.g.classList.toggle('ptReceive',item.k===b);
-   cue(item,item.label+(operator(item.k)?' · '+networkName(operator(item.k).asn):'')+(item.n?' · '+item.n.t:' · Example endpoint'))
+   cue(item,item.label+(operator(item.k)?' · '+domainName(operator(item.k).asn):'')+(item.n?' · '+item.n.t:' · Example endpoint'))
   }
   if(partialNames&&[a,b].some(k=>!nodes.get(k).g.querySelector('.ptLabel text')))labelLayout();
   svg.setAttribute('aria-label',s.title+' · '+role(s,a)+' → '+role(s,b));

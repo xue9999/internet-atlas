@@ -37,6 +37,7 @@ def main():
     run('tools/wiki_check.py')
     run('tools/observations.py')
     run('tools/check_sources.py')
+    run('tools/story_routes.py', *(['--cache'] if args.cache else []))
     if args.cache:
         run('tools/check_sources.py','--cache',CACHE/'source-cache')
         with tempfile.TemporaryDirectory()as work:

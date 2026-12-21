@@ -17,7 +17,7 @@ BASELINE = {
     "claims": "c6fe9eb96af8bfa3ab2158f64ba4d62cde1c7ad31d5a037e610790f4d62a365e",
     "groups": "b3b3cf91c3aa9400beb644504b93503cf050dd8b8a44d43b6a8d2b6b6062a57a",
     "systems": "a10047acb6e7a31c400ab4bf421f5994ef48f7ba053ba74a31ee64142f2c59db",
-    "stories": "95f5c3232969575e440d23db8f287be40d0d99607c67228fd977ca4b430e0e1c"
+    "stories": "a86ac5c812c0033c329be3288b9dd0090ec16bbd6840fb925f0a622efaec9850"
 }
 
 

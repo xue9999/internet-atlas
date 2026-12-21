@@ -123,7 +123,12 @@ def coverage():
 
     # Inspect the cited function without importing or executing a story module.
     stories = []
+    scope = {'public':'Public AS handoffs', 'condensed':'Public AS handoffs', 'lab':'Lab AS handoffs',
+             'single':'One provider', 'private':'Private and local exchanges', 'local':'Private and local exchanges'}
+    group = None
     for line in directory('stories.md').splitlines():
+        if line.startswith('## '):
+            group = line[3:]
         if not line.startswith('- '):
             continue
         row = re.fullmatch(r'- `([\w-]+)` · .+ · \[`(\w+)\(\)`\]\(([^)]+)\)', line)
@@ -137,8 +142,8 @@ def coverage():
         if not any(isinstance(f, ast.FunctionDef) and f.name == function and
                    any(isinstance(v, ast.Constant) and v.value == key for v in ast.walk(f)) for f in tree.body):
             raise SystemExit(f'{key} missing from {source} {function}()')
-        stories.append(key)
-    k = compare('Stories', [s['id'] for s in data['stories']], stories)
+        stories.append((key, group))
+    k = compare('Stories', [(s['id'], scope[s['routing']['kind']]) for s in data['stories']], stories)
     print(f'{n} regions, {m} networks and {k} stories each indexed once.')
 
 
