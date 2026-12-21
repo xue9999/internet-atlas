@@ -1,0 +1,84 @@
+set system host-name metro-c
+set chassis fpc 0 pic 0 pic-mode 100G
+set chassis fpc 0 pic 0 number-of-ports 4
+set chassis fpc 0 pic 1 number-of-ports 0
+set interfaces fxp0 unit 0 family inet address 192.0.2.103/24
+set routing-options router-id 192.0.2.103
+set routing-options autonomous-system 64502
+set interfaces lo0 unit 0 family inet6 address 2001:db8:40::1/128
+set routing-options rib inet6.0 static route 2001:db8:40::/48 discard
+set routing-options validation group LAB max-sessions 1
+set routing-options validation group LAB session 192.0.2.10 port 3323
+set routing-options validation group LAB session 192.0.2.11 port 3323
+set interfaces et-0/0/0 description "Atlas 3 to D et-0/0/0"
+set interfaces et-0/0/0 unit 0 family inet6 address 2001:db8:ff:3::2/127
+set interfaces et-0/0/0 unit 0 family inet6 mtu 1500
+set interfaces et-0/0/0 unit 0 family iso
+set protocols isis interface et-0/0/0.0 point-to-point
+set protocols isis interface et-0/0/0.0 level 2 metric 10
+set protocols isis interface et-0/0/0.0 level 2 hello-interval 1
+set protocols isis interface et-0/0/0.0 level 2 hello-multiplier 3
+set interfaces et-0/0/1 description "Atlas 4 to D et-0/0/1"
+set interfaces et-0/0/1 unit 0 family inet6 address 2001:db8:ff:4::2/127
+set interfaces et-0/0/1 unit 0 family inet6 mtu 1500
+set interfaces et-0/0/1 unit 0 family iso
+set protocols isis interface et-0/0/1.0 point-to-point
+set protocols isis interface et-0/0/1.0 level 2 metric 10
+set protocols isis interface et-0/0/1.0 level 2 hello-interval 1
+set protocols isis interface et-0/0/1.0 level 2 hello-multiplier 3
+set interfaces et-0/0/2 description "Atlas 9 to X et-0/0/3"
+set interfaces et-0/0/2 unit 0 family inet6 address 2001:db8:ff:9::2/127
+set interfaces et-0/0/2 unit 0 family inet6 mtu 1500
+set interfaces et-0/0/3 description "Atlas host-c to HC lan"
+set interfaces et-0/0/3 unit 0 family inet6 address 2001:db8:40:c::1/64
+set interfaces et-0/0/3 unit 0 family inet6 mtu 1500
+set interfaces lo0 unit 0 family iso address 49.0002.0000.0000.0003.00
+set protocols isis level 1 disable
+set protocols isis level 2 wide-metrics-only
+set protocols isis interface lo0.0 passive
+set protocols isis interface et-0/0/3.0 passive
+set policy-options policy-statement LAB-ECMP then load-balance per-packet
+set routing-options forwarding-table export LAB-ECMP
+set protocols bgp group LAN type internal
+set protocols bgp group LAN local-address 2001:db8:40::1
+set protocols bgp group LAN hold-time 6
+set protocols bgp group LAN family inet6 unicast prefix-limit maximum 4
+set protocols bgp group LAN family inet6 unicast prefix-limit teardown 100
+set protocols bgp group LAN import IN-LAN
+set protocols bgp group LAN export OUT-LAN
+set protocols bgp group LAN neighbor 2001:db8:40::2
+set policy-options policy-statement IN-LAN term ALLOW-BGP from protocol bgp
+set policy-options policy-statement IN-LAN term ALLOW-BGP from route-filter 2001:db8:10::/48 exact
+set policy-options policy-statement IN-LAN term ALLOW-BGP from route-filter 2001:db8:20::/48 exact
+set policy-options policy-statement IN-LAN term ALLOW-BGP from route-filter 2001:db8:30::/48 exact
+set policy-options policy-statement IN-LAN term ALLOW-BGP then accept
+set policy-options policy-statement IN-LAN term ELSE then reject
+set policy-options policy-statement OUT-LAN term ALLOW-BGP from protocol bgp
+set policy-options policy-statement OUT-LAN term ALLOW-BGP from route-filter 2001:db8:10::/48 exact
+set policy-options policy-statement OUT-LAN term ALLOW-BGP from route-filter 2001:db8:20::/48 exact
+set policy-options policy-statement OUT-LAN term ALLOW-BGP from route-filter 2001:db8:30::/48 exact
+set policy-options policy-statement OUT-LAN term ALLOW-BGP then next-hop self
+set policy-options policy-statement OUT-LAN term ALLOW-BGP then accept
+set policy-options policy-statement OUT-LAN term ELSE then reject
+set protocols bgp group WIRE-9 type external
+set protocols bgp group WIRE-9 peer-as 64500
+set protocols bgp group WIRE-9 hold-time 6
+set protocols bgp group WIRE-9 family inet6 unicast prefix-limit maximum 4
+set protocols bgp group WIRE-9 family inet6 unicast prefix-limit teardown 100
+set protocols bgp group WIRE-9 import IN-WIRE-9
+set protocols bgp group WIRE-9 export OUT-WIRE-9
+set protocols bgp group WIRE-9 neighbor 2001:db8:ff:9::3
+set policy-options policy-statement IN-WIRE-9 term INVALID from validation-database invalid
+set policy-options policy-statement IN-WIRE-9 term INVALID then reject
+set policy-options policy-statement IN-WIRE-9 term ALLOW-BGP from protocol bgp
+set policy-options policy-statement IN-WIRE-9 term ALLOW-BGP from route-filter 2001:db8:10::/48 exact
+set policy-options policy-statement IN-WIRE-9 term ALLOW-BGP from route-filter 2001:db8:20::/48 exact
+set policy-options policy-statement IN-WIRE-9 term ALLOW-BGP from route-filter 2001:db8:30::/48 exact
+set policy-options policy-statement IN-WIRE-9 term ALLOW-BGP then local-preference 100
+set policy-options policy-statement IN-WIRE-9 term ALLOW-BGP then accept
+set policy-options policy-statement IN-WIRE-9 term ELSE then reject
+set policy-options policy-statement OUT-WIRE-9 term ALLOW-STATIC from protocol static
+set policy-options policy-statement OUT-WIRE-9 term ALLOW-STATIC from route-filter 2001:db8:40::/48 exact
+set policy-options policy-statement OUT-WIRE-9 term ALLOW-STATIC then accept
+set policy-options policy-statement OUT-WIRE-9 term ELSE then reject
+deactivate protocols bgp

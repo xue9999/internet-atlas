@@ -1,0 +1,1242 @@
+{
+  "title": "TPIX peering & switching",
+  "subtitle": "Exchange ports, route servers and cache connections in Warsaw and Katowice",
+  "sources": {
+    "ix_members": [
+      "Orange Polska · TPIX",
+      "Uczestnicy TPIX",
+      "https://hurt-orange.pl/tpix/uczestnicy-tpix/",
+      "The public participant directory gives LAN interface addresses, open and bilateral availability, and AS21395 content services. Membership permits remote access."
+    ],
+    "ix_arch": [
+      "Orange Polska · TPIX",
+      "Informacje techniczne",
+      "https://hurt-orange.pl/tpix/informacje-techniczne/",
+      "Orange describes four Juniper MX10008 backbone routers, two route servers, open peering and Internet.optimum, two Warsaw buildings and 4DC in Katowice."
+    ],
+    "ix_join": [
+      "Orange Polska · TPIX",
+      "Dołącz do TPIX",
+      "https://hurt-orange.pl/tpix/informacje-techniczne/dolacz-do-tpix/",
+      "Direct, Ethernet and DWDM access options, Warsaw access switches, aggregated interfaces and the additional MIX2 site in Katowice."
+    ],
+    "ix_tpix": [
+      "Orange Wholesale Polska",
+      "Internet.tpix",
+      "https://hurt-orange.pl/operatorzy-krajowi/uslugi/dostep-do-internetu/internet-tpix/",
+      "Dedicated TPNET VLAN, private BGP sessions, central access, 13 regional cities and Warsaw Content PoP."
+    ],
+    "ix_netpeer": [
+      "Netflix",
+      "Peering with Open Connect",
+      "https://openconnect.netflix.com/en/peering/",
+      "Netflix publishes requirements for both exchange and private links, including 10G LR or 100G LR4 for PNIs."
+    ],
+    "ix_bguide": [
+      "CZ.NIC · BIRD",
+      "BIRD 2.17.1 User’s Guide · BGP",
+      "https://bird.nic.cz/doc/bird-2.17.1.html",
+      "The rs client option implements an IX route server. This documents a reference implementation only."
+    ],
+    "ix_7432": [
+      "RFC Editor",
+      "RFC 7432 · BGP MPLS-Based Ethernet VPN",
+      "https://www.rfc-editor.org/rfc/rfc7432.html",
+      "BGP distributes EVPN reachability between provider edges, including MAC/IP advertisements."
+    ],
+    "ix_mxguide": [
+      "Juniper Networks",
+      "MX10008 System Overview",
+      "https://www.juniper.net/documentation/us/en/hardware/mx10008/topics/topic-map/mx10008-system-overview.html",
+      "Chassis dimensions, line card slots, forwarding engines, redundant components and hardware capabilities."
+    ],
+    "ix_junos": [
+      "Juniper Networks",
+      "MX10008 Routing and Control Board",
+      "https://www.juniper.net/documentation/us/en/hardware/mx10008/topics/topic-map/mx10008-16-rcb-description.html",
+      "The Routing and Control Board houses the Routing Engine. The platform supports redundant control boards."
+    ],
+    "ix_lcguide": [
+      "Juniper Networks",
+      "MX10K-LC9600 line card",
+      "https://www.juniper.net/documentation/us/en/hardware/mx10004/mx10008/topics/concept/mx10k-lc9600-line-card-descripion.html",
+      "The JNP10K-LC9600 contains 12 forwarding engines and 24 ports of up to 400 Gb/s."
+    ],
+    "ix_optguide": [
+      "Juniper Networks",
+      "QDD-400G-FR4 optics",
+      "https://apps.juniper.net/hct/model/QDD-400G-FR4",
+      "A 400GBASE-FR4 QSFP-DD transceiver uses a duplex LC connector and single-mode fibre over up to 2 km."
+    ],
+    "ix_ebook": [
+      "Orange Wholesale Polska",
+      "Jak skonfigurować open peering TPIX · pp. 2–10",
+      "https://hurt-orange.pl/wp-content/uploads/2025/02/Orange-Wholesale-ebook-TPIX-jak-skonfigurowac-open-peering.pdf",
+      "Orange documents the shared LAN, member-side Junos example, next hops, admission checks, route filters and optional BFD."
+    ],
+    "ix_2056": [
+      "PeeringDB",
+      "Orange Polska · Katowice · facility 2056",
+      "https://www.peeringdb.com/fac/2056",
+      "Facility record for Francuska 101 and listed networks and exchange. No primary product, customer circuit or rack is inferred."
+    ]
+  },
+  "nodes": [
+    [
+      "ix_pni",
+      0,
+      0,
+      "Private cross-connect",
+      "Dedicated peering link",
+      "pni",
+      "example",
+      "A private network interconnect (PNI) gives two routers a dedicated Ethernet path. In this example a fibre cross-connect joins 100GBASE-LR4 ports at a shared data centre. The partners run eBGP directly and decide which routes to exchange. Traffic bypasses the shared TPIX LAN.\n\nInternet.world combines private peering with transit and local caches. Netflix illustrates one possible private peer.",
+      [
+        17,
+        51,
+        "ix_netpeer"
+      ],
+      "PNI  ·  100GBASE-LR4"
+    ],
+    [
+      "ix_ppeer",
+      1,
+      0,
+      "Private peer router",
+      "Netflix  ·  direct eBGP",
+      "border",
+      "example",
+      "A Netflix edge router can exchange routes directly with an ISP over a dedicated 10G LR or 100G LR4 link. This example uses 100G LR4. The same two networks could also establish bilateral BGP over a shared exchange LAN.\n\nAn embedded Open Connect Appliance offers a third delivery path. When it holds the requested video and can serve the viewer, the stream can stay inside the hosting network.",
+      [
+        "ix_netpeer",
+        161
+      ],
+      "Netflix PNI  ·  10G LR or 100G LR4"
+    ],
+    [
+      "ix_nflx",
+      2,
+      0,
+      "Netflix peer",
+      "Open peering  ·  AS2906",
+      "ixpeer",
+      "fact",
+      "Netflix offers open peering at TPIX through AS2906. A member can route packets for eligible Netflix prefixes to the Netflix router on the shared Ethernet LAN. An embedded Netflix appliance in the Orange Content PoP can serve a stream locally through AS21395 instead.\n\nThe AS2906 router uses 195.149.232.183 and 2001:7f8:27::2906:1 for peering. The video servers have their own addresses.",
+      [
+        "ix_members",
+        "ix_netpeer",
+        161
+      ]
+    ],
+    [
+      "ix_rs1",
+      3,
+      0,
+      "Route server RS1",
+      "BGP route distribution",
+      "rs",
+      "fact",
+      "RS1 learns BGP routes from exchange members, applies export policy and advertises eligible routes to other members. TPIX omits the route server’s AS29535 from the AS path. The announcing router normally remains the next hop, so members send the packets directly to each other over Ethernet.\n\nMembers can peer with both servers in parallel. RS1 uses 195.149.232.1 and 2001:7f8:27::2:9535:1.",
+      [
+        16,
+        "ix_arch",
+        320,
+        321,
+        "ix_ebook"
+      ]
+    ],
+    [
+      "ix_rs2",
+      4,
+      0,
+      "Route server RS2",
+      "Parallel BGP sessions",
+      "rs",
+      "fact",
+      "RS2 gives members a second BGP session for learning and advertising routes. If RS1 fails, a member can keep using routes learned through RS2. A failure of the member’s only physical access link would interrupt both sessions.\n\nRS2 uses AS29535 at 195.149.233.1 and 2001:7f8:27::2:9535:2. Optional Bidirectional Forwarding Detection (BFD) can quickly detect loss of the path to the server. It checks that path alone. The forwarding path between members can fail independently.",
+      [
+        16,
+        "ix_arch",
+        320,
+        321,
+        "ix_ebook",
+        317
+      ]
+    ],
+    [
+      "ix_bird",
+      5,
+      0,
+      "Route server software",
+      "Per-peer route filtering",
+      "rr",
+      "example",
+      "BIRD 2.17.1 can act as an exchange route server. In this example, the “rs client” setting lets BIRD relay routes while preserving the original next hop. Each client can receive a different set of routes according to its export filter.\n\nOne challenge is path hiding. If the server chooses a single best route before applying a client’s filter, it can suppress an alternative that the client would have accepted.",
+      [
+        "ix_bguide",
+        320,
+        321
+      ],
+      "BIRD 2.17.1"
+    ],
+    [
+      "ix_tpnet",
+      0,
+      1,
+      "TPNET handoff",
+      "Dedicated VLAN  ·  AS5617",
+      "nni",
+      "fact",
+      "Internet.tpnet uses BGP on a dedicated VLAN to reach Orange’s AS5617 and its downstream networks. An operator can carry that VLAN and TPIX open peering on the same Ethernet port. Each service supplies its own set of routes.\n\nEdgeTPIX also offers local fixed-line customer prefixes. For wider Internet reach, Orange offers transit through Internet.world.",
+      [
+        18,
+        "ix_tpix",
+        "ix_members",
+        102,
+        17
+      ]
+    ],
+    [
+      "ix_port",
+      1,
+      1,
+      "Ethernet trunk",
+      "Multiport  ·  service VLANs",
+      "gateway",
+      "fact",
+      "A Multiport trunk carries open peering, Internet.tpnet and global transit on separate VLANs. The member router uses a logical interface for each tagged service. Bilateral peers can share the open-peering VLAN or order a private VLAN.\n\nThe standard port options are 1, 10, 100 and 400 Gb/s, with link aggregation available. All VLANs on a single port share its bandwidth and fail together if that port goes down. A remote operator can supply the last Ethernet segment.\n\nFor a single untagged IX service, the participant configuration example uses Junos OS 21.",
+      [
+        23,
+        102,
+        "ix_join",
+        16,
+        "ix_ebook"
+      ]
+    ],
+    [
+      "ix_aws",
+      2,
+      1,
+      "Amazon peer",
+      "Bilateral BGP  ·  AS16509",
+      "border",
+      "fact",
+      "Amazon AS16509 offers bilateral peering at TPIX. Once a member establishes a BGP session with Amazon and selects a route to an AWS public prefix, it can send traffic to the corresponding Amazon next hop. Private VPC connectivity is a separate service.\n\nAmazon’s peering interfaces use 195.149.232.79 and 195.149.232.226, with 2001:7f8:27::1:6509:1 and 2001:7f8:27::1:6509:2.",
+      [
+        16,
+        "ix_members",
+        "ix_tpix"
+      ]
+    ],
+    [
+      "ix_allegro",
+      3,
+      1,
+      "Allegro peer",
+      "Open peering  ·  AS42656",
+      "ixpeer",
+      "fact",
+      "Allegro (QXL-POLAND, AS42656) participates in TPIX open peering. In the RS1 example, Allegro advertises a prefix to the route server. Other members that select the route then send packets directly to Allegro’s router.\n\nThe peering interfaces use 195.149.234.12 and 195.149.234.25, with 2001:7f8:27::4:2656:1 and 2001:7f8:27::4:2656:2. The shopping application uses separate endpoints.",
+      [
+        "ix_members",
+        16,
+        320
+      ]
+    ],
+    [
+      "ix_irr",
+      4,
+      1,
+      "Routing registry",
+      "RIPE Database  ·  AS sets",
+      "holder",
+      "fact",
+      "TPIX filters announcements against the member’s own prefixes and those of downstream networks in its AS set. In the RIPE Database, a route or route6 object associates an IPv4 or IPv6 prefix with an origin ASN. An as-set groups networks for routing policy.\n\nFor bilateral peering, applicants also maintain their PeeringDB details. RPKI provides a separate origin check through a Route Origin Authorization (ROA) from the address holder.",
+      [
+        16,
+        327,
+        329,
+        "ix_ebook"
+      ]
+    ],
+    [
+      "ix_policy",
+      5,
+      1,
+      "TPIX export policy",
+      "Per-peer BGP communities",
+      "rpki",
+      "fact",
+      "A member can tag a BGP route to control which peers receive it from the TPIX route servers. The large community 29535:0:peer suppresses export to a particular peer. The tag 29535:1:peer selects a peer for export. Replace “peer” with the target AS number.\n\nFor example, 29535:0:2906 asks the server to withhold the route from Netflix. The tag affects route-server distribution. Internet.optimum uses separate community definitions for transit.",
+      [
+        16,
+        322,
+        323
+      ]
+    ],
+    [
+      "ix_mix",
+      0,
+      2,
+      "MIX2 transit edge",
+      "Internet.optimum  ·  AS29535",
+      "border",
+      "fact",
+      "Internet.optimum forwards traffic through AS29535. It combines routes from TPIX, DE-CIX and PLIX with transit from Arelion (AS1299), Open Transit (AS5511) and Hurricane Electric (AS6939), plus a direct connection to AS5617. The service limits traffic towards AS5617 to 30% of contracted capacity.\n\nMIX2_OpenPeering uses 195.149.233.205 and 195.149.233.207, with 2001:7f8:27::2:9535:205 and 2001:7f8:27::2:9535:207. The TPIX route servers share this ASN but handle only routing updates.",
+      [
+        16,
+        21,
+        "ix_members",
+        102
+      ]
+    ],
+    [
+      "ix_lan",
+      1,
+      2,
+      "Peering LAN",
+      "TPIX  ·  shared Ethernet",
+      "ix",
+      "fact",
+      "TPIX switches Ethernet frames between member routers on a shared Layer 2 network. A router learns an IP prefix through a route server or a bilateral BGP session, then selects a next hop. It uses ARP for IPv4 or Neighbor Discovery for IPv6 to find the next hop’s MAC address.\n\nThe shared IPv4 /22 accommodates many peers on one LAN. Each packet keeps its destination IP address while the Ethernet frame targets the selected peer. The exchange adds no transit AS hop.",
+      [
+        16,
+        "ix_arch",
+        "ix_members",
+        320,
+        343,
+        "ix_ebook"
+      ]
+    ],
+    [
+      "ix_mpls",
+      2,
+      2,
+      "Orange peer",
+      "Open peering  ·  AS33900",
+      "border",
+      "fact",
+      "TPSA-MPLSNET-AS (AS33900) is an Orange Polska network with an open-peering interface at 195.149.235.253. A member selecting a route through that IPv4 next hop sends frames to AS33900 on the shared LAN. Orange’s TPNET (AS5617) and MIX2 (AS29535) have separate routing policies.",
+      [
+        "ix_members"
+      ]
+    ],
+    [
+      "ix_kaz",
+      3,
+      2,
+      "Orange access site",
+      "Warsaw  ·  Kazimierzowska",
+      "colo",
+      "fact",
+      "The TPIX access switches at Kazimierzowska 53/55 in Warsaw connect member routers to the exchange. A participant can install equipment at the site or bring a fibre connection into the building. A single physical port can carry several tagged services.",
+      [
+        "ix_arch",
+        "ix_join",
+        "ix_tpix"
+      ]
+    ],
+    [
+      "ix_lim",
+      4,
+      2,
+      "LIM access site",
+      "Warsaw  ·  Jerozolimskie",
+      "colo",
+      "fact",
+      "The LIM Center at Aleje Jerozolimskie 65/79 provides a second central TPIX access point in Warsaw. A member can install a router in the building and arrange a cable to the exchange switch. A transport service can extend the connection to a remote router.",
+      [
+        "ix_arch",
+        "ix_join",
+        "ix_tpix"
+      ]
+    ],
+    [
+      "ix_fr",
+      5,
+      2,
+      "Katowice facility",
+      "Orange  ·  Francuska",
+      "dc",
+      "fact",
+      "The Orange facility at Francuska 101 in Katowice hosts a TPIX presence and networks including AS29535. The city also has a separate TPIX access point at 4DC, Adamskiego 7. These addresses identify two different sites for interconnection planning.",
+      [
+        "ix_2056",
+        "ix_arch"
+      ]
+    ],
+    [
+      "ix_oca",
+      0,
+      3,
+      "Netflix video cache",
+      "Warsaw  ·  local streaming",
+      "cache",
+      "fact",
+      "A Netflix Open Connect Appliance (OCA) stores video and serves it to eligible viewers from the Warsaw Content PoP under AS21395. The hosting partner advertises subscriber prefixes so Netflix can steer requests to the appliance. Login, catalogue requests and cache fills can take other paths.\n\nFor scale, Netflix’s Storage OCA design fits an AMD processor, a Tyan motherboard, Micron memory, Kioxia or Micron SSDs and Mellanox and Broadcom networking into 2U. Its reference figures are up to 120 TB raw storage and about 200 Gb/s operational throughput. The Warsaw model is unspecified.",
+      [
+        "ix_members",
+        "ix_tpix",
+        162,
+        163
+      ],
+      "Netflix Open Connect Appliance (OCA)"
+    ],
+    [
+      "ix_ggc",
+      1,
+      3,
+      "Google video cache",
+      "Warsaw  ·  YouTube delivery",
+      "cache",
+      "fact",
+      "Google Global Cache (GGC) serves popular content such as YouTube videos from the Warsaw Content PoP under AS21395. A local hit reduces the traffic that would otherwise use an external link, such as peering with Google AS15169.\n\nGoogle supports two BGP designs. An AS11344 server learns eligible subscriber prefixes from BGP and uses a default route to forward traffic. An AS36040 router can also use BGP to choose the forwarding path. The Warsaw configuration is unspecified.",
+      [
+        "ix_members",
+        "ix_tpix",
+        19,
+        164,
+        165
+      ],
+      "Google Global Cache (GGC)"
+    ],
+    [
+      "ix_evpn",
+      2,
+      3,
+      "Regional switching",
+      "EVPN  ·  MAC distribution",
+      "core",
+      "fact",
+      "TPIX uses Ethernet VPN (EVPN) to exchange traffic regionally. In BGP MPLS EVPN, Type 2 routes tell provider edge routers where to reach a MAC address and optionally an IP address. Member routers use their own BGP sessions to exchange Internet prefixes.\n\nLocal exchange is available in Warsaw, Szczecin, Gdańsk, Olsztyn, Poznań, Bydgoszcz, Białystok, Łódź, Wrocław, Katowice, Kraków, Kielce, Lublin and Rzeszów.",
+      [
+        362,
+        "ix_tpix",
+        "ix_7432"
+      ]
+    ],
+    [
+      "ix_access",
+      3,
+      3,
+      "Access switches",
+      "TPIX  ·  direct or remote",
+      "lan",
+      "fact",
+      "TPIX access switches connect member routers directly in Warsaw or remotely over Metro Ethernet, Carrier Ethernet, DWDM or another operator’s transport. A reseller can carry several customers on separate VLANs. Interface options include 1, 10, 40, 100 and 400 GbE, with 40 GbE outside the standard order list.\n\nBefore admission to the shared LAN, TPIX puts a new VLAN in quarantine. Access controls allow IPv4, IPv6 and ARP from the registered router and limit how many MAC addresses the switch learns from that participant.",
+      [
+        "ix_arch",
+        "ix_join",
+        102,
+        "ix_ebook"
+      ]
+    ],
+    [
+      "ix_fourdc",
+      4,
+      3,
+      "Katowice access site",
+      "4DC  ·  Adamskiego",
+      "colo",
+      "fact",
+      "The 4DC access point at Adamskiego 7 in Katowice accepts connections over cables that other carriers terminate in the building. An operator can use this handoff to reach TPIX from a remote site and exchange eligible regional traffic without a detour through Warsaw.",
+      [
+        "ix_arch",
+        "ix_tpix",
+        362
+      ]
+    ],
+    [
+      "ix_edge",
+      5,
+      3,
+      "Regional exchange",
+      "EdgeTPIX  ·  Katowice",
+      "ix",
+      "fact",
+      "In Silesia, EdgeTPIX can keep traffic between Kraków and Katowice in the region. Operators can connect directly or extend their access over a transport service. The regional offer includes local YouTube and Netflix content as well as Orange fixed-line customer prefixes.",
+      [
+        362,
+        19,
+        102
+      ]
+    ],
+    [
+      "ix_cpop",
+      0,
+      4,
+      "Content handoff",
+      "Orange Content PoP  ·  Warsaw",
+      "border",
+      "fact",
+      "Orange’s Content PoP gives networks access to cached media through TPIX open peering or a dedicated Content VLAN. AS21395 groups Google Global Cache, Netflix Open Connect, Orange CDN, TVP, Emitel, Polkomtel and Polsat content services.\n\nThe Warsaw PoP hosts Google and Netflix delivery. Routing gets a request to the platform, while the content provider’s steering system chooses which cache should serve the viewer.",
+      [
+        "ix_members",
+        "ix_tpix",
+        102
+      ]
+    ],
+    [
+      "ix_tv",
+      1,
+      4,
+      "TV distribution",
+      "Orange CDN  ·  TVP",
+      "storage",
+      "fact",
+      "The AS21395 content platform includes Orange CDN and services for TVP, Emitel, Polkomtel and Polsat. TVP also peers independently as AS25506 at 195.149.232.85. That address belongs to TVP’s exchange router, while the viewer requests video from a CDN server.\n\nOrange also offers a dedicated multicast VLAN for TV suppliers such as SGT and EVIO. Multicast distributes a stream to a group of receivers. Unicast HTTP delivery serves each viewer over an individual connection.",
+      [
+        "ix_members",
+        102,
+        16
+      ]
+    ],
+    [
+      "ix_re",
+      2,
+      4,
+      "Routing engines",
+      "Router control plane",
+      "rr",
+      "standard",
+      "Junos OS on the MX10008 Routing Engine runs routing protocols, manages interfaces and controls the chassis. The line cards’ Packet Forwarding Engines use the resulting forwarding state to process traffic.\n\nA base chassis has one Routing and Control Board. A redundant chassis has two. With graceful Routing Engine switchover (GRES) enabled, the backup can take over when the primary board is removed.",
+      [
+        "ix_junos",
+        "ix_mxguide",
+        "ix_arch"
+      ],
+      "MX10008  ·  Junos OS"
+    ],
+    [
+      "ix_hardware",
+      3,
+      4,
+      "Exchange routers",
+      "TPIX switching and transit",
+      "core",
+      "fact",
+      "Four Juniper MX10008 routers support two services at TPIX. For open peering, they switch Ethernet frames between member ports. For Internet.optimum, they route IP traffic as part of AS29535.\n\nEach 13U chassis has eight line-card slots and supports redundant power, cooling and control components. A fully equipped chassis can support up to 192 ports at 400 Gb/s or 768 ports at 100 Gb/s with breakout cables. Both configurations give a platform maximum of 76.8 Tb/s.",
+      [
+        "ix_arch",
+        "ix_mxguide",
+        "ix_junos"
+      ],
+      "4 × Juniper MX10008"
+    ],
+    [
+      "ix_lc",
+      4,
+      4,
+      "Line card",
+      "Packet forwarding",
+      "olt",
+      "example",
+      "A Juniper MX10K-LC9600 line card (JNP10K-LC9600) illustrates how the MX10008 forwards traffic. Six ASICs provide 12 Packet Forwarding Engines rated at up to 800 Gb/s each. Its 24 ports can each run at 400 Gb/s, giving the same 9.6 Tb/s aggregate line rate.\n\nThis example card requires the JNP10008-SF2 switch fabric and Junos OS 21.4R1 or later in the MX10008. Breakout cables let one physical port serve several lower-speed links.",
+      [
+        "ix_lcguide",
+        "ix_mxguide"
+      ],
+      "MX10K-LC9600  ·  24 × 400 GbE"
+    ],
+    [
+      "ix_optic",
+      5,
+      4,
+      "Optical transceiver",
+      "Single-mode fibre link",
+      "dwdm",
+      "example",
+      "A Juniper QDD-400G-FR4 module converts a 400 GbE port’s electrical signal to light for transmission over single-mode fibre. It fits a QSFP-DD port and uses a duplex LC connector.\n\nIn this example, the 400GBASE-FR4 link can span up to 2 km if the optical budget allows. Both ends need compatible optics, and losses in the fibre, connectors and patch panels count towards that budget.",
+      [
+        "ix_optguide",
+        "ix_lcguide"
+      ],
+      "QDD-400G-FR4  ·  QSFP-DD  ·  duplex LC"
+    ],
+    [
+      "ix_ggl",
+      0,
+      5,
+      "Google peer",
+      "Bilateral BGP  ·  AS15169",
+      "ixpeer",
+      "fact",
+      "Google AS15169 offers bilateral peering at TPIX. When a member selects a route to a Google frontend via this session, it forwards packets to Google’s exchange router. A YouTube request served by Orange’s local GGC under AS21395 can take a local path that bypasses this interface.\n\nGoogle’s peering addresses are 195.149.232.62 and 2001:7f8:27::1:5169:1.",
+      [
+        "ix_members",
+        16,
+        164
+      ]
+    ],
+    [
+      "ix_mx",
+      1,
+      5,
+      "Member ports",
+      "Shared Ethernet LAN",
+      "ix",
+      "fact",
+      "Member routers use these ports to exchange frames on the same TPIX LAN shown above. A router resolves the selected next-hop IP address to a MAC address and sends the frame directly to that peer.\n\nAt TPIX, two members can run bilateral BGP over the shared open-peering VLAN. A private network interconnect (PNI) gives the same pair a dedicated physical link.",
+      [
+        16,
+        "ix_arch",
+        "ix_members",
+        320,
+        "ix_ebook"
+      ]
+    ],
+    [
+      "ix_cf",
+      2,
+      5,
+      "Cloudflare peer",
+      "Bilateral BGP  ·  AS13335",
+      "ixpeer",
+      "fact",
+      "Cloudflare AS13335 offers bilateral peering at TPIX. An ISP can select a route to a Cloudflare anycast prefix through the exchange. Several Cloudflare sites can announce the same service address, so the ISP’s route selection influences which site receives a request.\n\nThe peering interfaces use 195.149.232.128 and 195.149.233.103, with 2001:7f8:27::1:3335:1 and 2001:7f8:27::1:3335:2.",
+      [
+        16,
+        "ix_members",
+        99,
+        359
+      ]
+    ],
+    [
+      "ix_ms",
+      3,
+      5,
+      "Microsoft peer",
+      "Bilateral BGP  ·  AS8075",
+      "ixpeer",
+      "fact",
+      "Microsoft AS8075 uses bilateral peering at TPIX to exchange routes with other members. A member can reach Microsoft public services through accepted prefixes. Routing to a private Azure virtual network requires separate connectivity, such as ExpressRoute private peering.\n\nMicrosoft’s exchange interfaces use 195.149.232.105 and 195.149.232.50, with 2001:7f8:27::8075:1 and 2001:7f8:27::8075:3.",
+      [
+        16,
+        "ix_members",
+        219
+      ]
+    ],
+    [
+      "ix_meta",
+      4,
+      5,
+      "Meta peer interface",
+      "TPIX  ·  AS32934",
+      "ixpeer",
+      "fact",
+      "Meta Platforms AS32934 has two IPv4 and two IPv6 peering addresses at TPIX. They can act as next hops for routes to Meta services. The peering method is unclear, so the map shows Meta’s attachment to the LAN without assuming a route-server or bilateral session.\n\nThe addresses are 195.149.232.104 and 195.149.233.217, with 2001:7f8:27::3:2934:1 and 2001:7f8:27::3:2934:2.",
+      [
+        16,
+        "ix_members"
+      ]
+    ],
+    [
+      "ix_ovh",
+      5,
+      5,
+      "OVHcloud peer",
+      "Open peering  ·  AS16276",
+      "ixpeer",
+      "fact",
+      "OVHcloud AS16276 participates in open peering at TPIX. A member that selects an OVH route sends packets for that prefix to the OVH router on the shared LAN. OVH’s own network then forwards the packets towards the hosted server.\n\nThe peering interfaces use 195.149.232.234 and 195.149.232.99, with 2001:7f8:27::1:6276:1 and 2001:7f8:27::1:6276:2.",
+      [
+        "ix_members",
+        "ix_tpix"
+      ]
+    ]
+  ],
+  "edges": [
+    [
+      "ix_pni",
+      "ix_ppeer",
+      "data",
+      "example",
+      "PNI",
+      "In this example, a dedicated 100GBASE-LR4 Ethernet link carries direct eBGP updates and peer traffic between the two networks.",
+      [
+        51,
+        "ix_netpeer"
+      ]
+    ],
+    [
+      "ix_tpnet",
+      "ix_port",
+      "data",
+      "fact",
+      "VLAN",
+      "Internet.tpnet runs on a dedicated VLAN. Its BGP session supplies routes to AS5617 and its downstream networks.",
+      [
+        "ix_tpix",
+        18
+      ]
+    ],
+    [
+      "ix_port",
+      "ix_lan",
+      "data",
+      "fact",
+      "Open VLAN",
+      "VLAN tags keep open peering separate from other services on the same Multiport Ethernet trunk.",
+      [
+        23,
+        102,
+        "ix_tpix"
+      ]
+    ],
+    [
+      "ix_mix",
+      "ix_lan",
+      "data",
+      "fact",
+      "MIX2",
+      "MIX2 connects the AS29535 transit network to TPIX. Its router forwards packets across the LAN when it selects a route through an exchange peer.",
+      [
+        "ix_members",
+        16
+      ]
+    ],
+    [
+      "ix_lan",
+      "ix_mpls",
+      "data",
+      "fact",
+      "Open",
+      "AS33900 offers open peering on the shared VLAN. Other members can use 195.149.235.253 as the next hop for routes through this participant.",
+      [
+        "ix_members"
+      ]
+    ],
+    [
+      "ix_lan",
+      "ix_mx",
+      "data",
+      "fact",
+      "Same LAN",
+      "Both symbols represent ports on one Ethernet LAN. Frames cross the switching fabric without an extra IP hop.",
+      [
+        "ix_arch",
+        16,
+        "ix_members",
+        "ix_ebook"
+      ]
+    ],
+    [
+      "ix_lan",
+      "ix_nflx",
+      "data",
+      "fact",
+      "Open",
+      "Netflix AS2906 offers open peering. A member can send traffic for accepted Netflix routes to the Netflix router on this LAN.",
+      [
+        "ix_members",
+        16
+      ]
+    ],
+    [
+      "ix_lan",
+      "ix_aws",
+      "data",
+      "fact",
+      "Bilateral",
+      "Amazon exchanges routes through separately agreed bilateral BGP sessions over the shared TPIX LAN.",
+      [
+        "ix_members",
+        16
+      ]
+    ],
+    [
+      "ix_lan",
+      "ix_allegro",
+      "data",
+      "fact",
+      "Open",
+      "Allegro AS42656 offers open peering. A member can forward packets directly to Allegro after learning a prefix through a route server.",
+      [
+        "ix_members",
+        16
+      ]
+    ],
+    [
+      "ix_mx",
+      "ix_ggl",
+      "data",
+      "fact",
+      "Bilateral",
+      "Google uses bilateral peering for routes exchanged with individual TPIX members. A packet for a selected route goes to Google’s router on the LAN.",
+      [
+        "ix_members",
+        16
+      ]
+    ],
+    [
+      "ix_mx",
+      "ix_cf",
+      "data",
+      "fact",
+      "Bilateral",
+      "Cloudflare peers bilaterally at TPIX. A member can use this path when it selects a service prefix through Cloudflare’s router.",
+      [
+        "ix_members",
+        16
+      ]
+    ],
+    [
+      "ix_mx",
+      "ix_ms",
+      "data",
+      "fact",
+      "Bilateral",
+      "Microsoft and an exchange member can establish a bilateral BGP session on this LAN to exchange routes for public services.",
+      [
+        "ix_members",
+        16
+      ]
+    ],
+    [
+      "ix_mx",
+      "ix_meta",
+      "data",
+      "fact",
+      "Member",
+      "Meta’s interfaces connect AS32934 to TPIX. Forwarding depends on an accepted route through one of these next hops.",
+      [
+        "ix_members",
+        16
+      ]
+    ],
+    [
+      "ix_mx",
+      "ix_ovh",
+      "data",
+      "fact",
+      "Open",
+      "OVHcloud offers open peering. The member router forwards packets for selected OVH prefixes to the OVH next hop on the LAN.",
+      [
+        "ix_members",
+        16
+      ]
+    ],
+    [
+      "ix_allegro",
+      "ix_rs1",
+      "control",
+      "example",
+      "Advertise",
+      "In this example, Allegro advertises a permitted prefix to RS1 over BGP. Its router remains the next hop for other members.",
+      [
+        "ix_members",
+        320,
+        "ix_ebook"
+      ]
+    ],
+    [
+      "ix_rs1",
+      "ix_nflx",
+      "control",
+      "example",
+      "Re-export",
+      "RS1 can pass the Allegro route to Netflix while preserving Allegro’s next hop. The Netflix router applies its own import policy.",
+      [
+        "ix_members",
+        16,
+        320,
+        "ix_ebook"
+      ]
+    ],
+    [
+      "ix_rs2",
+      "ix_allegro",
+      "control",
+      "example",
+      "Second RS",
+      "A parallel BGP session with RS2 gives Allegro a second way to exchange routes if RS1 becomes unavailable.",
+      [
+        "ix_arch",
+        "ix_members",
+        320,
+        "ix_ebook"
+      ]
+    ],
+    [
+      "ix_policy",
+      "ix_rs2",
+      "control",
+      "fact",
+      "Exports",
+      "RS2 interprets community tags to decide which members can receive a route. Each recipient applies its own import policy.",
+      [
+        16
+      ]
+    ],
+    [
+      "ix_policy",
+      "ix_rs1",
+      "control",
+      "fact",
+      "Exports",
+      "RS1 uses the same community tags as RS2. A sender can control distribution to a particular peer by including its ASN in a large community.",
+      [
+        16
+      ]
+    ],
+    [
+      "ix_irr",
+      "ix_policy",
+      "admin",
+      "fact",
+      "Records",
+      "Route filters check whether the prefix belongs to the member or a downstream network in its AS set before applying per-peer export rules.",
+      [
+        16,
+        327,
+        "ix_ebook"
+      ]
+    ],
+    [
+      "ix_bird",
+      "ix_rs2",
+      "admin",
+      "example",
+      "Reference",
+      "In this example, BIRD uses its “rs client” setting to relay announcements with the original forwarding next hop.",
+      [
+        "ix_bguide"
+      ]
+    ],
+    [
+      "ix_lan",
+      "ix_evpn",
+      "admin",
+      "fact",
+      "Overlay",
+      "EVPN distributes reachability between the provider’s edge routers so they can deliver Ethernet frames regionally. IX members run their own BGP sessions over this service.",
+      [
+        362,
+        "ix_7432"
+      ]
+    ],
+    [
+      "ix_lan",
+      "ix_access",
+      "physical",
+      "fact",
+      "Access",
+      "Members reach the shared LAN through a local Ethernet port or a transport service that extends the connection to a remote router.",
+      [
+        "ix_arch",
+        "ix_join"
+      ]
+    ],
+    [
+      "ix_access",
+      "ix_kaz",
+      "physical",
+      "fact",
+      "Warsaw",
+      "The access switches at Kazimierzowska 53/55 connect member routers to the TPIX fabric.",
+      [
+        "ix_arch",
+        "ix_join"
+      ]
+    ],
+    [
+      "ix_access",
+      "ix_lim",
+      "physical",
+      "fact",
+      "Warsaw",
+      "The LIM Center provides another Warsaw entry point to the same exchange LAN.",
+      [
+        "ix_arch",
+        "ix_join"
+      ]
+    ],
+    [
+      "ix_access",
+      "ix_fourdc",
+      "physical",
+      "fact",
+      "Katowice",
+      "Operators can extend Ethernet access to the exchange through the 4DC site in Katowice.",
+      [
+        "ix_arch"
+      ]
+    ],
+    [
+      "ix_mix",
+      "ix_fr",
+      "admin",
+      "fact",
+      "Presence",
+      "The AS29535 network has a presence at the Orange facility on Francuska 101 in Katowice.",
+      [
+        "ix_2056"
+      ]
+    ],
+    [
+      "ix_evpn",
+      "ix_edge",
+      "admin",
+      "fact",
+      "Regional",
+      "Katowice participates in regional EVPN switching. Eligible traffic between Kraków and Katowice can stay in the region.",
+      [
+        362,
+        19
+      ]
+    ],
+    [
+      "ix_lan",
+      "ix_cpop",
+      "data",
+      "fact",
+      "AS21395",
+      "Open peering with AS21395 provides a path to Orange’s content platform. The content provider selects the cache that serves each eligible request.",
+      [
+        "ix_members",
+        "ix_tpix"
+      ]
+    ],
+    [
+      "ix_cpop",
+      "ix_oca",
+      "data",
+      "fact",
+      "OCA",
+      "The Warsaw Content PoP hosts Netflix delivery. An appliance can serve a viewer when the subscriber prefix is eligible and the requested video is cached.",
+      [
+        "ix_tpix",
+        "ix_members",
+        163
+      ]
+    ],
+    [
+      "ix_cpop",
+      "ix_ggc",
+      "data",
+      "fact",
+      "GGC",
+      "Google Global Cache in the Warsaw Content PoP can serve popular videos locally and reduce traffic on external links.",
+      [
+        "ix_tpix",
+        "ix_members",
+        164
+      ]
+    ],
+    [
+      "ix_cpop",
+      "ix_tv",
+      "data",
+      "fact",
+      "CDN",
+      "AS21395 gives exchange participants a path to CDN services for Orange and broadcasters including TVP.",
+      [
+        "ix_members",
+        102
+      ]
+    ],
+    [
+      "ix_hardware",
+      "ix_lan",
+      "admin",
+      "fact",
+      "L2 service",
+      "The four core routers switch Ethernet frames between member ports on the open-peering VLAN.",
+      [
+        "ix_arch"
+      ]
+    ],
+    [
+      "ix_hardware",
+      "ix_mix",
+      "admin",
+      "fact",
+      "L3 service",
+      "The same router platform handles IP forwarding for Internet.optimum using routes from AS29535’s transit and exchange peers.",
+      [
+        "ix_arch",
+        21
+      ]
+    ],
+    [
+      "ix_hardware",
+      "ix_re",
+      "admin",
+      "standard",
+      "Control",
+      "Junos OS manages routing and chassis state. A second Routing and Control Board can provide redundancy. The line cards handle packet forwarding.",
+      [
+        "ix_junos",
+        "ix_mxguide"
+      ]
+    ],
+    [
+      "ix_hardware",
+      "ix_lc",
+      "physical",
+      "example",
+      "Card slot",
+      "One example card fills a single slot and provides 24 ports at up to 400 Gb/s each. Eight such cards yield 192 ports across the chassis.",
+      [
+        "ix_mxguide",
+        "ix_lcguide"
+      ]
+    ],
+    [
+      "ix_lc",
+      "ix_optic",
+      "physical",
+      "example",
+      "QSFP-DD",
+      "A QSFP-DD module in the example line card converts between electrical signals on the port and optical signals on a duplex fibre pair.",
+      [
+        "ix_mxguide",
+        "ix_optguide"
+      ]
+    ]
+  ],
+  "boxes": [
+    [
+      1,
+      0,
+      2,
+      1,
+      "AS2906  ·  Netflix",
+      "as"
+    ],
+    [
+      3,
+      0,
+      2,
+      1,
+      "AS29535  ·  TPIX route servers",
+      "as"
+    ],
+    [
+      2,
+      1,
+      1,
+      1,
+      "AS16509  ·  Amazon",
+      "as"
+    ],
+    [
+      3,
+      1,
+      1,
+      1,
+      "AS42656  ·  Allegro",
+      "as"
+    ],
+    [
+      4,
+      1,
+      2,
+      1,
+      "Prefix filters and BGP export policy",
+      "group"
+    ],
+    [
+      0,
+      2,
+      1,
+      1,
+      "AS29535  ·  MIX2",
+      "as"
+    ],
+    [
+      2,
+      2,
+      1,
+      1,
+      "AS33900  ·  OPL",
+      "as"
+    ],
+    [
+      3,
+      2,
+      3,
+      2,
+      "Physical access  ·  Warsaw and Katowice",
+      "group"
+    ],
+    [
+      0,
+      3,
+      2,
+      2,
+      "AS21395  ·  Orange Content PoP",
+      "as"
+    ],
+    [
+      2,
+      4,
+      4,
+      1,
+      "Exchange routers  ·  control, forwarding and optics",
+      "group"
+    ],
+    [
+      0,
+      5,
+      1,
+      1,
+      "AS15169  ·  Google",
+      "as"
+    ],
+    [
+      2,
+      5,
+      1,
+      1,
+      "AS13335  ·  Cloudflare",
+      "as"
+    ],
+    [
+      3,
+      5,
+      1,
+      1,
+      "AS8075  ·  Microsoft",
+      "as"
+    ],
+    [
+      4,
+      5,
+      1,
+      1,
+      "AS32934  ·  Meta",
+      "as"
+    ],
+    [
+      5,
+      5,
+      1,
+      1,
+      "AS16276  ·  OVH",
+      "as"
+    ]
+  ],
+  "routes": [
+    [
+      "TPIX · an announcement via RS1",
+      "ix_allegro ix_rs1 ix_nflx",
+      "In this example, Allegro advertises a prefix to RS1. RS1 applies the export rules and passes the route to Netflix, keeping Allegro as the next hop and omitting the route server’s ASN. Netflix decides whether to use the route."
+    ],
+    [
+      "TPIX · packets bypass RS1",
+      "ix_nflx ix_lan ix_allegro",
+      "If Netflix selects the route from the previous example, its router sends packets directly to Allegro’s router across the shared Ethernet LAN. RS1 and RS2 handle route updates only."
+    ],
+    [
+      "TPIX · local video from Warsaw",
+      "ix_port ix_lan ix_cpop ix_oca",
+      "An ISP can carry a viewer’s request across the exchange to a Netflix appliance in the Warsaw Content PoP. A local cache hit lets the appliance serve the video without fetching it again from a distant site."
+    ],
+    [
+      "TPIX · two AS29535 roles",
+      "ix_mix ix_lan ix_aws",
+      "When Internet.optimum selects a route from a bilateral Amazon session, its AS29535 router forwards the packets to Amazon. The TPIX route servers also use AS29535 but carry only routing messages."
+    ]
+  ]
+}

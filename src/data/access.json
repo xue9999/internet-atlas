@@ -1,0 +1,1586 @@
+{
+ "title": "Fixed access & campus networks",
+ "subtitle": "Home and office connections over fibre, coax, copper and fixed wireless",
+ "sources": {
+  "access_inea": [
+   "RIPE Database · INEA",
+   "AS13110 · registered routing policy",
+   "https://rest.db.ripe.net/ripe/aut-num/AS13110.json",
+   "INEA-AS declares import from and export to AS5617. A policy record does not attest to a commercial contract or active session."
+  ],
+  "access_tpnet": [
+   "RIPE Database · TPNET",
+   "AS5617 world transit set",
+   "https://rest.db.ripe.net/ripe/as-set/AS5617:AS-WORLD-TRANSIT.json",
+   "The AS5617 set linked by Orange includes AS13110. Internet.world customers and TPNET peering customers with international routes share this list."
+  ],
+  "access_address": [
+   "INEA",
+   "Wysogotowo · corporate contact",
+   "https://www.inea.pl/kontakt",
+   "INEA publishes its address at Wierzbowa 84 in Wysogotowo."
+  ],
+  "access_ftth": [
+   "INEA",
+   "Fibre access and Nokia trials",
+   "https://biznes.inea.pl/inea-testuje-technologie-25g-pon/",
+   "INEA describes its residential fibre services and a 25G PON trial with Nokia."
+  ],
+  "access_huawei": [
+   "INEA",
+   "EchoLife HG8245H and HG8247H",
+   "https://www.inea.pl/sites/default/files/2025-02/2015_07_ONT%20Huawei%20HG8245H%20HG8247H_Instrukcja%20dla%20abonenta.pdf#page=12",
+   "Subscriber guide to the INEA optical terminal, Ethernet ports and PON / LOS indicators."
+  ],
+  "access_fx": [
+   "Nokia",
+   "Lightspan FX access node",
+   "https://onestore.nokia.com/asset/i/206446/#page=2",
+   "FX-4 supports four line cards and 64 PON ports in a 16-port configuration. FX supports multi-PON and Altiplano."
+  ],
+  "access_mx": [
+   "Juniper Networks",
+   "MX204 router overview",
+   "https://www.juniper.net/documentation/us/en/hardware/mx204/topics/concept/mx204-description.html",
+   "The MX204 has four rate-selectable high-speed ports and eight additional 10GbE ports in one rack unit."
+  ],
+  "access_aaa": [
+   "FreeRADIUS",
+   "RADIUS accounting",
+   "https://www.freeradius.org/documentation/freeradius-server/4.0.0/tutorials/accounting.html",
+   "Network access devices submit session accounting records to a RADIUS server."
+  ],
+  "access_pzu": [
+   "PZU SA",
+   "PZU SA · registered office",
+   "https://www.pzu.pl/grupa-pzu/spolki/pzu-sa",
+   "PZU publishes its corporate location at Rondo Ignacego Daszyńskiego 4, Warsaw."
+  ],
+  "access_ap": [
+   "Cisco",
+   "Catalyst 9130AX access point",
+   "https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9100ax-access-points/nb-06-cat-9130-ser-ap-ds-cte-en.html",
+   "Catalyst 9130AXI supports Wi-Fi 6, multigigabit Ethernet uplink, PoE and Catalyst 9800 control."
+  ],
+  "access_wc": [
+   "Cisco",
+   "Catalyst 9800 · configuration workflow",
+   "https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/config-guide/newconfigmodel/b_catalyst-9800-configuration-model/m_configuration-workflow.html",
+   "FlexConnect supports locally switched wireless traffic while the controller sets policy."
+  ],
+  "access_lan": [
+   "Cisco",
+   "Catalyst 9300 Series",
+   "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/nb-06-cat9300-ser-data-sheet-cte-en.html",
+   "C9300-48UXM supports multigigabit client ports, powered devices and modular uplinks."
+  ],
+  "access_dist": [
+   "Cisco",
+   "Catalyst 9500 Series",
+   "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9500-series-switches/nb-06-cat9500-ser-data-sheet-cte-en.html",
+   "The 24Y4C has 24 ports for 1, 10 or 25 GbE and four for 40 or 100 GbE."
+  ],
+  "access_fg": [
+   "Fortinet",
+   "FortiGate 100F and 101F hardware",
+   "https://docs.fortinet.com/document/fortigate/7.4.2/hardware-acceleration/47902/fortigate-100f-and-101f-fast-path-architecture",
+   "FortiGate 100F provides two 10 GigE SFP+ interfaces plus gigabit copper WAN interfaces."
+  ],
+  "access_ce": [
+   "Cisco",
+   "Catalyst 8200 edge platforms",
+   "https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8200-series-edge-platforms/nb-06-cat8200-series-edge-plat-ds-cte-en.html",
+   "C8200-1N-4T runs IOS XE with two copper and two SFP Gigabit Ethernet ports."
+  ],
+  "access_ext": [
+   "Fortinet",
+   "Cellular modem capabilities",
+   "https://docs.fortinet.com/document/fortiextender/latest/admin-guide-standalone/79905/cellular-capabilities",
+   "FortiExtender 211E is an LTE uplink example. Supported radio bands depend on modem variant."
+  ],
+  "access_mgt": [
+   "Fortinet",
+   "Secure SD-WAN reference architecture",
+   "https://www.fortinet.com/content/dam/fortinet/assets/document-library/ra-sd-wan-reference-architecture.pdf#page=13",
+   "FortiManager provides policy and performance templates for managed FortiGate edges."
+  ],
+  "access_sla": [
+   "Fortinet",
+   "FortiOS performance SLAs",
+   "https://docs.fortinet.com/document/fortigate/latest/administration-guide/723056/performance-slas",
+   "FortiOS measures latency, jitter and packet loss across WAN links."
+  ],
+  "access_kea": [
+   "ISC",
+   "Kea DHCP services",
+   "https://kea.readthedocs.io/en/stable/arm/intro.html",
+   "Kea comprises separate DHCPv4 and DHCPv6 services and supports prefix delegation."
+  ],
+  "access_nic": [
+   "ASUS",
+   "XG-C100C PCIe network interface",
+   "https://www.asus.com/networking-iot-servers/wired-solutions/all-series/xg-c100c/",
+   "Multi-rate RJ45 adapter supports 10GBASE-T."
+  ],
+  "access_drop": [
+   "ITU-T",
+   "G.657 · bend-insensitive single-mode fibre",
+   "https://www.itu.int/epublications/publication/itu-t-g-657-2024-08-characteristics-of-a-bending-loss-insensitive-single-mode-optical-fibre-and-cable",
+   "Drop fibres suited to tight bends must meet defined optical performance requirements."
+  ],
+  "access_split": [
+   "CommScope",
+   "SP-13200S2S2CAAA wideband PLC splitter",
+   "https://www.commscope.com/product-type/hubs-closures-terminals-boxes/fiber-closures/fiber-splitterwdm-components/itemsp-13200s2s2caaa/",
+   "This symmetric 1×32 SC/APC device has a maximum published splitter insertion loss of 17.6 dB."
+  ],
+  "access_xdb": [
+   "ITU-T",
+   "XGS-PON · optical budgets",
+   "https://www.itu.int/rec/dologin_pub.asp?id=T-REC-G.9807.1-201606-S%21%21PDF-E&lang=e&type=items#page=89",
+   "Table B.9.3 of the 2016 edition specifies the N1 14–29 dB range and nominal downstream speed. See current G.9807.1 for system design."
+  ],
+  "access_bridge": [
+   "Nokia",
+   "ONT XS-010X-Q",
+   "https://onestore.nokia.com/asset/f/207690/#page=1",
+   "A separate XGS-PON ONT with SC/APC fibre, a multirate 10GBASE-T LAN port and documented wavelength ranges."
+  ],
+  "access_mt": [
+   "MikroTik",
+   "CRS518-16XS-2XQ-RM",
+   "https://mikrotik.com/product/crs518_16xs_2xq",
+   "RouterOS switch with sixteen 25G SFP28 and two 100G QSFP28 ports."
+  ],
+  "access_gpon": [
+   "Nokia",
+   "G-010G-Q quick reference",
+   "https://onestore.nokia.com/asset/f/210702/#page=1",
+   "GPON bridge terminal serving one Gigabit Ethernet port."
+  ],
+  "access_flint": [
+   "OpenWrt",
+   "GL-MT6000 platform",
+   "https://toh.openwrt.org/?model=mt6000&view=normal",
+   "OpenWrt support entry for the GL.iNet Flint 2 router."
+  ],
+  "access_modem": [
+   "ARRIS",
+   "SURFboard S33 modem",
+   "https://www.surfboard.com/products/cable-modems/s33/",
+   "DOCSIS 3.1 modem with one 2.5GbE and one 1GbE interface."
+  ],
+  "access_rpd": [
+   "Vecima",
+   "Entra EN9000 optical node",
+   "https://vecima.com/broadband-access/en9000/",
+   "Remote PHY node supports DOCSIS 3.1 and segmentation over coax."
+  ],
+  "access_cmts": [
+   "Vecima",
+   "Entra vCMTS",
+   "https://vecima.com/wp-content/uploads/2026/01/Vecima-Product-Brief-vCMTS-Jan-2026.pdf#page=3",
+   "Virtual cable termination supports Remote PHY, R-DEPI, R-UEPI and timing interfaces."
+  ],
+  "access_fun": [
+   "Orange Polska",
+   "DSL-compatible gateways",
+   "https://www.orange.pl/view/livebox20",
+   "The modem comparison includes VDSL support for FunBox 2.0."
+  ],
+  "access_dsl": [
+   "Zyxel",
+   "VES1724 VDSL2 access multiplexer",
+   "https://www.zyxel.com/global/en/products/fixed-broadband-access/ves1724-series/specifications",
+   "Hardened 24-port DSLAM with Gigabit Ethernet uplinks and vectoring on the 55C."
+  ],
+  "access_radio": [
+   "Ubiquiti",
+   "UISP Wave Nano",
+   "https://techspecs.ui.com/uisp/60ghz-wireless/wave-nano",
+   "Subscriber radio supports a 60 GHz link, backup at 5 GHz and a GbE port."
+  ],
+  "access_wap": [
+   "Ubiquiti",
+   "UISP Wave AP Micro",
+   "https://techspecs.ui.com/uisp/60ghz-wireless/wave-a-p-micro",
+   "Point-to-multipoint base sector with 60 GHz and 5 GHz links and listed Wave Nano compatibility."
+  ],
+  "access_neo": [
+   "Orange Polska · PLNOG",
+   "IPv6 DS-Lite in Neostrada · March 2014",
+   "https://www.data.proidea.org.pl/plnog/12edycja/day1/track4/04_ipv6_dslite_neostrada.pdf#page=7",
+   "Pages 7, 9, 13, 15 and 18 describe the two service profiles, /56 delegation, AAA and PPPoE, DS-Lite and CGN standby design. Historical scope only."
+  ]
+ },
+ "nodes": [
+  [
+   "access_inea",
+   0,
+   0,
+   "Regional ISP",
+   "INEA · AS13110",
+   "sub",
+   "fact",
+   "INEA, based in Wysogotowo near Poznań, operates AS13110 and offers symmetric fibre access. It also tested 25G PON with Nokia. The regional ISP example uses a GPON terminal in the home, a subscriber gateway in the metro network and a wholesale Ethernet handoff to Orange.",
+   [
+    "access_address",
+    "access_inea",
+    "access_ftth"
+   ]
+  ],
+  [
+   "access_echo",
+   1,
+   0,
+   "Home fibre terminal",
+   "GPON ONT to home LAN",
+   "ont",
+   "fact",
+   "The Huawei EchoLife HG8245H and HG8247H were subscriber terminals for INEA fibre access. Each terminates the optical line and connects home devices over Ethernet or Wi-Fi.\n\nThe PON indicator shows registration with the optical network. LOS indicates a loss of optical signal. A laptop can stay connected to Wi-Fi while a fibre fault cuts off Internet access.",
+   [
+    "access_huawei"
+   ],
+   "Huawei HG8245H · EchoLife series"
+  ],
+  [
+   "access_fx",
+   2,
+   0,
+   "GPON line terminal",
+   "OLT · upstream scheduling",
+   "olt",
+   "example",
+   "In this design a Nokia Lightspan FX-4 optical line terminal (OLT) connects multiple GPON trees to the provider’s Ethernet network. Four 16-port cards serve 64 trees. With one 1×32 splitter per port, that gives up to 2,048 drops. Customers on the same tree share its capacity.\n\nThe OLT measures the delay to each terminal so that upstream bursts arrive in separate time slots. It uses OMCI to configure the service on compatible terminals, including VLAN handling and queues.",
+   [
+    "access_fx",
+    "access_ftth",
+    112,
+    113,
+    119
+   ],
+   "Nokia Lightspan FX-4 · 16 ports per card"
+  ],
+  [
+   "access_bng",
+   3,
+   0,
+   "Subscriber gateway",
+   "BNG · IPoE policy",
+   "bng",
+   "example",
+   "The broadband network gateway (BNG) identifies a subscriber’s access circuit, authorises the session and forwards traffic into the IP network. In this IPoE example, Junos OS on a Juniper MX consults FreeRADIUS for authentication, authorisation and accounting.\n\nJunos applies the subscriber’s rate and address policy and routes a delegated IPv6 prefix to the customer router. With PPPoE, the gateway also terminates PPP and has to allow for its extra headers.",
+   [
+    121,
+    122,
+    345,
+    346,
+    342,
+    "access_aaa"
+   ],
+   "Juniper MX · Junos OS · FreeRADIUS"
+  ],
+  [
+   "access_p",
+   4,
+   0,
+   "Metro router",
+   "IS-IS · iBGP",
+   "core",
+   "example",
+   "Two Juniper MX204 routers aggregate traffic from subscriber gateways. In this design, IS-IS calculates paths across metro links while iBGP distributes customer and external routes between the edges. Separate power and uplinks let the surviving router carry traffic after a failure.\n\nEach 1U router has four 40/100GbE ports and eight 10GbE ports. The 400 Gb/s forwarding limit constrains which ports can run together at full speed.",
+   [
+    "access_mx",
+    305,
+    313
+   ],
+   "Juniper MX204 · Junos OS · 100GbE"
+  ],
+  [
+   "access_border",
+   5,
+   0,
+   "ISP border router",
+   "eBGP · route filters",
+   "border",
+   "example",
+   "The example MX204 exchanges routes with the Orange border over eBGP. Import policy controls which destinations the regional network can reach through Orange. Export policy limits announcements to authorised local and customer prefixes.\n\nINEA’s AS13110 policy names AS5617 as an import source and AS-icpnet as the route set to advertise to AS5617. IPv4 and IPv6 each need their own filters and prefix limits.",
+   [
+    "access_inea",
+    "access_tpnet",
+    "access_mx",
+    304,
+    324,
+    327
+   ],
+   "Juniper MX204 · Junos OS"
+  ],
+  [
+   "access_cross",
+   6,
+   0,
+   "Fibre pair",
+   "Duplex interconnect",
+   "dia",
+   "example",
+   "Two 10GBASE-LR transceivers connect the regional router to the wholesale port. One single-mode strand carries light in each direction, from the transmitter at one end to the receiver at the other. Fibre attenuation and losses at connectors and splices determine how much power reaches each receiver.\n\nEven two such circuits can fail together if they share a duct, a switch or a rack power supply.",
+   [
+    103,
+    23,
+    25
+   ],
+   "10GBASE-LR · single-mode · two strands"
+  ],
+  [
+   "access_nni",
+   7,
+   0,
+   "Wholesale handoff",
+   "Orange Multiport · VLANs",
+   "nni",
+   "example",
+   "Orange Multiport Ethernet carries several services over one 10GbE or 100GbE interface. In this example, an ISP reaches TPNET on one tagged VLAN and buys a second wholesale service on another. Both services share the 10GbE port and lose connectivity if the port fails.\n\nThe ISP can select different routes on each service. Internet.tpnet provides access to AS5617 and its customers. Internet.world adds international transit.",
+   [
+    23,
+    16,
+    17,
+    18,
+    "access_tpnet",
+    "access_inea"
+   ]
+  ],
+  [
+   "access_pzu",
+   0,
+   1,
+   "Corporate office",
+   "PZU · Warsaw",
+   "hq",
+   "fact",
+   "PZU Group used Orange managed SD-WAN to connect offices, give sites local Internet access and enforce policy with FortiGate firewalls. The campus example follows a staff device from Wi-Fi through switching and the firewall to two services, a private WAN and public Internet access.",
+   [
+    "access_pzu",
+    7
+   ]
+  ],
+  [
+   "access_user",
+   1,
+   1,
+   "Office laptop",
+   "Staff Wi-Fi · dual stack",
+   "home",
+   "example",
+   "A laptop joins the staff Wi-Fi network. DHCPv4 gives it an address in 10.20.10.0/24, a default gateway and DNS servers. IPv6 Router Advertisements identify the default router and supply a prefix for address autoconfiguration.\n\nThe guest SSID maps to a different VLAN and subnet. Two users on the same radio can therefore have different access to company applications.",
+   [
+    104,
+    337,
+    341,
+    343,
+    344,
+    10
+   ]
+  ],
+  [
+   "access_ap",
+   2,
+   1,
+   "Wi-Fi access point",
+   "Local VLAN switching",
+   "ont",
+   "example",
+   "A Cisco Catalyst 9130AXI bridges Wi-Fi 6 clients onto the wired campus LAN. A multigigabit Ethernet uplink carries client frames and supplies power to the access point. Stations share radio airtime, so a 5GbE uplink alone cannot set the speed of a wireless client.\n\nIn FlexConnect local switching mode the AP maps each SSID to a VLAN on its Ethernet trunk. The Catalyst 9800 controller manages the AP while client traffic stays local.",
+   [
+    "access_ap",
+    "access_wc",
+    104
+   ],
+   "Cisco Catalyst 9130AXI · Wi-Fi 6 · 5GbE · PoE+"
+  ],
+  [
+   "access_lan",
+   3,
+   1,
+   "LAN access switch",
+   "PoE · staff and guests",
+   "lan",
+   "example",
+   "The Cisco Catalyst C9300-48UXM powers access points over multigigabit Ethernet and switches client frames using the MAC addresses it learns within each VLAN. Staff, voice, guest and equipment traffic use separate VLANs.\n\nThe C9300-NM-8X module provides 10GbE uplinks to the distribution switches. The power supply must support the combined PoE demand of the connected devices even when a redundant supply fails.",
+   [
+    "access_lan",
+    "access_ap",
+    103
+   ],
+   "Cisco Catalyst 9300 · C9300-48UXM · IOS XE"
+  ],
+  [
+   "access_dist",
+   4,
+   1,
+   "Distribution switches",
+   "Inter-VLAN routing",
+   "core",
+   "example",
+   "Two Cisco Catalyst C9500-24Y4C switches running IOS XE act as default gateways for campus VLANs. They route permitted traffic between subnets, isolate guest and staff routing and send off-site traffic to the firewall.\n\nEach switch has 24 ports for 1/10/25GbE and four for 40/100GbE. An access stack can use independent routed uplinks or a single bundle across the pair if the switches coordinate as one logical system.",
+   [
+    "access_dist",
+    "access_lan",
+    343
+   ],
+   "Cisco Catalyst 9500 · C9500-24Y4C · IOS XE"
+  ],
+  [
+   "access_fw",
+   5,
+   1,
+   "Campus firewall",
+   "Traffic policy · NAT",
+   "ce",
+   "example",
+   "PZU used FortiGate firewalls for its SD-WAN. In this campus example a FortiGate 100F running FortiOS inspects traffic between the campus and the WAN. It translates private IPv4 addresses for Internet access and preserves internal addressing on the private VPN.\n\nThe 100F has two 10GbE SFP+ interfaces and gigabit copper WAN ports. Here a 10GbE campus link feeds a 1GbE router handoff. Inspection load, VPN processing and concurrent sessions can reduce throughput further.",
+   [
+    7,
+    "access_fg",
+    337,
+    339
+   ],
+   "Fortinet FortiGate 100F · FortiOS"
+  ],
+  [
+   "access_backup",
+   6,
+   1,
+   "Backup modem",
+   "LTE · alternate WAN",
+   "mobile",
+   "example",
+   "A FortiExtender 211E gives the firewall a second WAN path over LTE. If the wired connection fails, SD-WAN policy moves selected applications to the mobile link. The modem variant and local signal determine which bands and speeds are available.\n\nA private APN can reach corporate routes. Over a public APN, a branch may need to re-establish its encrypted tunnel through address translation. A shared power failure can still disconnect both paths.",
+   [
+    "access_ext",
+    4,
+    6,
+    7
+   ],
+   "Fortinet FortiExtender 211E"
+  ],
+  [
+   "access_ce",
+   7,
+   1,
+   "WAN edge router",
+   "Internet and VPN trunk",
+   "pe",
+   "example",
+   "The Cisco Catalyst C8200-1N-4T runs IOS XE and has two copper and two SFP Gigabit Ethernet ports. Here it uses copper to the firewall and a 1GbE optical trunk to an LMIC20S interface card on a Juniper MX304. Internet traffic uses VLAN 110 and corporate VPN traffic uses VLAN 210. Each service has its own routing table.\n\nBoth VLANs share the same fibre pair. A second SFP port can serve a backup circuit. A 500 Mb/s symmetric commitment on the first circuit requires a matching service agreement and sufficient router capacity with the selected features enabled.",
+   [
+    "access_ce",
+    1,
+    2,
+    3,
+    5
+   ],
+   "Cisco Catalyst 8200 · C8200-1N-4T · IOS XE"
+  ],
+  [
+   "access_project",
+   0,
+   2,
+   "Managed SD-WAN",
+   "PZU · Orange",
+   "order",
+   "fact",
+   "Orange integrated more than 1,000 PZU Group connections, including Miejski Ethernet and Biznesowy VPN, into a managed SD-WAN. Distributed FortiGate firewalls supported local Internet access at 470 locations. A branch could send permitted Internet traffic directly to its local exit while keeping corporate traffic on the private WAN.",
+   [
+    7
+   ]
+  ],
+  [
+   "access_wc",
+   1,
+   2,
+   "Wi-Fi controller",
+   "WLAN and VLAN policy",
+   "noc",
+   "example",
+   "The Cisco Catalyst 9800 controller assigns WLANs, policy profiles, VLAN mappings and site tags to access points. In this FlexConnect design the controller sets policy centrally and each AP switches wireless client frames onto its local LAN. This keeps ordinary user traffic off the controller link.",
+   [
+    "access_wc",
+    "access_ap"
+   ],
+   "Cisco Catalyst 9800 · FlexConnect"
+  ],
+  [
+   "access_kea",
+   2,
+   2,
+   "DHCP server",
+   "IPv4 and IPv6 leases",
+   "resolver",
+   "example",
+   "ISC Kea runs separate kea-dhcp4 and kea-dhcp6 services. A relay on the distribution switch forwards requests from each VLAN so Kea can select an address pool and record the lease. DHCPv4 options supply the gateway and DNS servers. IPv6 hosts learn their default router from Router Advertisements.\n\nOnce configured, a client sends off-subnet traffic directly to its gateway. Kea handles lease renewals.",
+   [
+    "access_kea",
+    341,
+    342,
+    343,
+    344
+   ],
+   "ISC Kea · kea-dhcp4 · kea-dhcp6"
+  ],
+  [
+   "access_manager",
+   3,
+   2,
+   "Policy manager",
+   "Firewall and SD-WAN",
+   "noc",
+   "example",
+   "FortiManager distributes firewall rules and SD-WAN templates to groups of FortiGate devices. In this example each branch supplies its own interface names and subnets to a common policy. Administrators can stage and roll back policy changes centrally while the branch firewalls continue forwarding application traffic.",
+   [
+    "access_mgt",
+    7
+   ],
+   "Fortinet FortiManager"
+  ],
+  [
+   "access_breakout",
+   4,
+   2,
+   "Local Internet exit",
+   "PZU · branch breakout",
+   "dia",
+   "fact",
+   "Each of the 470 PZU project locations had local Internet access. A branch can send permitted traffic to a cloud application through its local firewall and ISP, avoiding a round trip through headquarters. Its private applications can still use the corporate WAN.\n\nMiejski Ethernet links sites at Layer 2. The branch also needs IP routing, DNS and security policy for its Internet exit.",
+   [
+    7,
+    2,
+    6
+   ]
+  ],
+  [
+   "access_branch",
+   5,
+   2,
+   "Branch application",
+   "Office · voice · SaaS",
+   "branch",
+   "example",
+   "A branch phone needs consistent delay and low packet loss. A SaaS client needs a route to the public Internet, while an internal application may require a private route to headquarters. SD-WAN policy selects a path and priority for each class. If the private path fails, public applications can keep working through the local exit.",
+   [
+    7,
+    6,
+    1,
+    10
+   ]
+  ],
+  [
+   "access_blan",
+   6,
+   2,
+   "Branch LAN switch",
+   "Voice and data VLANs",
+   "lan",
+   "example",
+   "In this branch example a Cisco Catalyst 9300 separates phones and computers into voice and data VLANs. The uplink tags frames for the FortiGate, which applies different routing and security rules to the two classes. A separate management network carries switch administration.",
+   [
+    "access_lan",
+    10,
+    341
+   ],
+   "Cisco Catalyst 9300 · C9300"
+  ],
+  [
+   "access_branchce",
+   7,
+   2,
+   "Branch firewall",
+   "SD-WAN path selection",
+   "ce",
+   "example",
+   "A FortiGate running FortiOS connects the branch LAN to a private WAN and a local Internet service. SD-WAN rules select a link for each application using measurements of latency, jitter and packet loss. A new voice call can use the path with less jitter while bulk traffic stays on the original circuit.\n\nThe operator’s MPLS VPN isolates corporate routes. If private applications need an encrypted path over the public backup, the branch can establish a tunnel to the corporate hub.",
+   [
+    7,
+    6,
+    "access_sla",
+    "access_mgt",
+    "access_fg",
+    316
+   ],
+   "Fortinet FortiGate · FortiOS SD-WAN"
+  ],
+  [
+   "access_offer",
+   0,
+   3,
+   "Home fibre service",
+   "Orange · XGS-PON",
+   "order",
+   "fact",
+   "Orange launched its 8 Gb/s fibre service in Warsaw and Kraków using XGS-PON. GPON and XGS-PON can share the passive fibre network by using different wavelengths and compatible optical components.\n\nThe 8 Gb/s tier sets the subscriber’s service rate. The nominal 10 Gb/s PON line carries traffic for the entire tree. A separate 10GbE port connects the home router to a wired device.",
+   [
+    32
+   ]
+  ],
+  [
+   "access_home",
+   1,
+   3,
+   "Home workstation",
+   "Wired Ethernet client",
+   "home",
+   "example",
+   "The ASUS XG-C100C PCIe adapter connects a workstation to the router’s 10GbE RJ45 port over Cat 6A cable. A link that negotiates only 1 Gb/s limits that workstation to at most 1 Gb/s even on an 8 Gb/s fibre service.\n\nA local transfer between capable wired devices tests the adapter, driver, cable and LAN independently of the fibre access and external network.",
+   [
+    "access_nic",
+    32,
+    103,
+    104
+   ],
+   "ASUS XG-C100C · PCIe 10GBASE-T"
+  ],
+  [
+   "access_ont",
+   2,
+   3,
+   "Fibre gateway",
+   "XGS-PON ONT and router",
+   "ont",
+   "fact",
+   "Orange’s FunBox 10 combines the XGS-PON optical terminal and home router for its 8 Gb/s service. The optical terminal exchanges frames with the operator’s OLT. The router forwards IP packets between the access line and devices on 10GbE or Wi-Fi 6E at 2.4, 5 and 6 GHz.\n\nA separate design can use a Nokia XS-010X-Q bridge ONT with SC/APC fibre and a multirate 10GBASE-T port feeding a standalone router. This requires a compatible OLT and operator provisioning.",
+   [
+    32,
+    "access_bridge",
+    114,
+    347
+   ],
+   "Orange FunBox 10 · 10GbE · Wi-Fi 6E"
+  ],
+  [
+   "access_drop",
+   3,
+   3,
+   "Drop fibre",
+   "Home to distribution box",
+   "fibre",
+   "example",
+   "The G.657.A2 single-mode drop links the distribution box to the customer’s optical outlet. Its bend tolerance suits building risers and tight indoor routes. A patch cord connects the outlet to the ONT. Each splice, connector and bend contributes to optical loss.\n\nThe outside plant is passive, but the ONT needs local power. A power cut in one home can interrupt that line while the other branches keep working.",
+   [
+    "access_drop",
+    43,
+    106
+   ],
+   "G.657.A2 · bend-insensitive single-mode fibre"
+  ],
+  [
+   "access_split",
+   4,
+   3,
+   "Optical splitter",
+   "One feeder to many homes",
+   "split",
+   "example",
+   "In this design the CommScope SP-13200S2S2CAAA divides one downstream optical signal among 32 SC/APC outputs. In the upstream direction it combines bursts from customer terminals. The OLT assigns time slots so their transmissions arrive separately.\n\nAn ideal equal split costs 10 log₁₀(32) ≈ 15.05 dB per path. The device’s maximum insertion loss is 17.6 dB. The link budget also has to cover the fibre, splices and additional connectors.",
+   [
+    "access_split",
+    114,
+    32
+   ],
+   "CommScope PLC 1×32 · SP-13200S2S2CAAA · SC/APC · 17.6 dB max loss"
+  ],
+  [
+   "access_feeder",
+   5,
+   3,
+   "Feeder fibre",
+   "XGS-PON optical budget",
+   "dwdm",
+   "example",
+   "XGS-PON carries 9.95328 Gb/s in each direction over one fibre. The basic wavelength set uses about 1577 nm downstream and 1270 nm upstream. Class N1 requires 14–29 dB of path attenuation in each direction. Too little loss can overload the receiver. Too much puts the signal below its sensitivity threshold.\n\nA 17.6 dB splitter, 8 km of fibre at 0.4 dB/km, six splices at 0.1 dB and four extra connector pairs at 0.5 dB total 23.4 dB. A 3 dB reserve leaves 2.6 dB to the N1 maximum. Any extra wavelength filters consume part of that margin.",
+   [
+    "access_xdb",
+    114,
+    "access_bridge",
+    "access_split"
+   ],
+   "Class N1 · 14–29 dB"
+  ],
+  [
+   "access_olt",
+   6,
+   3,
+   "Optical line terminal",
+   "XGS-PON · provisioning",
+   "olt",
+   "example",
+   "In this design a Nokia Lightspan FX-8 terminates XGS-PON trees and delivers their traffic to the Ethernet aggregation network. Eight 16-port cards provide 128 PON ports. Redundant uplinks and power feeds protect the equipment against individual failures.\n\nNokia Altiplano manages the access network. The OLT registers compatible terminals, provisions them over OMCI and maps service traffic between XGEM flows and Ethernet VLANs. Bandwidth containers and queues govern how subscribers share upstream capacity.",
+   [
+    "access_fx",
+    113,
+    114,
+    118,
+    32
+   ],
+   "Nokia Lightspan FX-8 · Altiplano"
+  ],
+  [
+   "access_metro",
+   7,
+   3,
+   "Ethernet aggregation",
+   "S-VLAN / C-VLAN · BNG feed",
+   "lan",
+   "example",
+   "Ethernet switches collect traffic from OLT uplinks and carry it to the broadband network gateway. An outer provider tag (S-VLAN) can group many inner customer tags (C-VLANs). The gateway uses the tag mapping to associate traffic with the right subscriber.\n\nOne 16-port XGS-PON card has about 159.25 Gb/s of gross downstream line capacity. If one surviving 100GbE uplink must stay below 70% load, it can carry 70 Gb/s at busy hour. The actual traffic from those trees, including overhead, has to fit that limit.",
+   [
+    118,
+    119,
+    114,
+    "access_fx"
+   ]
+  ],
+  [
+   "access_router",
+   0,
+   4,
+   "Home router",
+   "WAN and LAN routing",
+   "ont",
+   "example",
+   "In this lab design, OpenWrt on a GL.iNet Flint 2 routes traffic between a home LAN and an Ethernet bridge ONT. Its WAN interface uses the provider’s VLAN and either DHCP or PPPoE. The router obtains a delegated IPv6 prefix and advertises a subnet on each LAN.\n\nIn Orange’s reverse bitstream service the partner maintains the ONT and Orange manages the retail equipment on the home side.",
+   [
+    "access_flint",
+    29,
+    342,
+    345,
+    347
+   ],
+   "GL.iNet Flint 2 · GL-MT6000 · OpenWrt"
+  ],
+  [
+   "access_gpon",
+   1,
+   4,
+   "Bridge terminal",
+   "GPON ONT to Ethernet",
+   "nni",
+   "example",
+   "In the partner example, the Nokia G-010G-Q bridges a GPON line to one Gigabit Ethernet port. The OLT registers the terminal and applies the service profile through OMCI. The home router receives Ethernet frames with the VLAN treatment specified for its service.\n\nThe Gigabit Ethernet port limits this terminal to 1 Gb/s even though the shared GPON tree can carry more downstream.",
+   [
+    "access_gpon",
+    113,
+    29
+   ],
+   "Nokia G-010G-Q · 1GbE bridge"
+  ],
+  [
+   "access_tree",
+   2,
+   4,
+   "GPON distribution",
+   "Shared optical tree",
+   "split",
+   "standard",
+   "A common GPON tree shares 2.48832 Gb/s downstream and 1.24416 Gb/s upstream among its customers. The OLT grants each active terminal upstream transmission time according to demand and service policy.\n\nWith 32 equally busy subscribers, equal shares would average 77.76 Mb/s downstream and 38.88 Mb/s upstream before overhead. The scheduler can give a larger share to one subscriber when others are idle.",
+   [
+    110,
+    111,
+    112,
+    119
+   ]
+  ],
+  [
+   "access_partner",
+   3,
+   4,
+   "Partner OLT",
+   "GPON · GEM / T-CONT",
+   "olt",
+   "example",
+   "In this example the access partner uses a Nokia Lightspan FX-4 to terminate GPON lines. The OLT maps service flows to GPON encapsulation (GEM) ports and Ethernet VLANs. Upstream traffic containers (T-CONTs) let it allocate guaranteed and additional bandwidth to each service.\n\nThe partner operates the access electronics and delivers the resulting Ethernet services to Orange at the wholesale handoff.",
+   [
+    29,
+    "access_fx",
+    112,
+    113,
+    119
+   ],
+   "Nokia Lightspan FX-4 · GPON"
+  ],
+  [
+   "access_tag",
+   4,
+   4,
+   "BSA service mapping",
+   "Three service VLANs",
+   "wan",
+   "fact",
+   "Orange’s reverse GPON bitstream service uses three VLANs. The partner maps each service to the agreed VLAN at the optical line terminal. The Ethernet network preserves that separation to the Orange handoff, where the receiver directs each tagged frame to the corresponding service. The agreement sets the VLAN IDs, class markings and permitted frame size.",
+   [
+    29,
+    118
+   ]
+  ],
+  [
+   "access_sw",
+   5,
+   4,
+   "Aggregation switch",
+   "Service VLAN trunks",
+   "lan",
+   "example",
+   "The MikroTik CRS518-16XS-2XQ-RM aggregates service VLANs in RouterOS. Its sixteen 25GbE SFP28 ports can receive up to 400 Gb/s. Two 100GbE QSFP28 uplinks carry up to 200 Gb/s toward the partner’s backhaul. The oversubscription ratio rises from 2∶1 to 4∶1 if one uplink fails.\n\nLine-rate switching depends on hardware support for the selected VLAN and filtering rules. Hot-swappable power supplies cover a supply failure. A second switch would cover a chassis failure.",
+   [
+    "access_mt",
+    103,
+    118
+   ],
+   "MikroTik CRS518-16XS-2XQ-RM · RouterOS · 16×25G + 2×100G"
+  ],
+  [
+   "access_transport",
+   6,
+   4,
+   "Partner backhaul",
+   "Ethernet · protected paths",
+   "dia",
+   "example",
+   "The partner’s Ethernet backhaul carries three service VLANs from aggregation switches to a 100GbE Orange handoff. The protection path must carry the same VLANs and aggregate demand if the working path fails. Shared ducts can expose both paths to a single fibre cut.\n\nWith active bitstream the partner runs the access electronics and activates lines. With a passive loop lease the retail provider takes over those functions.",
+   [
+    24,
+    27,
+    28,
+    29,
+    117
+   ]
+  ],
+  [
+   "access_bsa",
+   7,
+   4,
+   "Bitstream handoff",
+   "Orange rBSA · PSS",
+   "nni",
+   "fact",
+   "The access partner installs and maintains the line, OLT and customer ONT. Orange manages the retail equipment beyond the ONT. At the point of interconnection (PSS), the partner hands three service VLANs to Orange over a 10GbE or 100GbE port.\n\nA fault report links the subscriber order, ONT and physical port to the affected handoff. Under ordinary BSA the wholesale relationship runs the other way, with Orange providing active access for a different retailer.",
+   [
+    29,
+    27,
+    30
+   ]
+  ],
+  [
+   "access_s33",
+   0,
+   5,
+   "Cable modem",
+   "DOCSIS · coax to Ethernet",
+   "ont",
+   "example",
+   "The ARRIS SURFboard S33 is a North American DOCSIS 3.1 modem. It exchanges radio-frequency signals with the cable network over coax and presents Ethernet to the home router. It has one 2.5GbE and one 1GbE port. The active port and the operator’s provisioned service profile limit the subscriber’s speed.",
+   [
+    "access_modem",
+    123
+   ],
+   "ARRIS SURFboard S33 · DOCSIS 3.1 · 2.5GbE"
+  ],
+  [
+   "access_rpd",
+   1,
+   5,
+   "Remote PHY node",
+   "Coax to packet transport",
+   "olt",
+   "example",
+   "The Vecima Entra EN9000 is a four-port cable access node. In Remote PHY mode it converts digital downstream traffic into radio-frequency signals for the coax network and sends digitised upstream traffic back to the virtual cable core. This puts the physical layer near subscribers while leaving service control in the core.",
+   [
+    "access_rpd",
+    124
+   ],
+   "Vecima Entra EN9000"
+  ],
+  [
+   "access_cin",
+   2,
+   5,
+   "Cable interconnect",
+   "Ethernet · R-DEPI / R-UEPI",
+   "lan",
+   "example",
+   "The converged interconnect network carries Remote PHY traffic between the virtual cable core and the field node. R-DEPI carries downstream traffic and R-UEPI carries upstream traffic. The Ethernet network also distributes timing so the two ends can coordinate transmissions. The channel plan and number of service groups drive capacity requirements.",
+   [
+    "access_cmts",
+    124
+   ]
+  ],
+  [
+   "access_vcmts",
+   3,
+   5,
+   "Virtual cable core",
+   "vCMTS · DOCSIS scheduling",
+   "compute",
+   "example",
+   "Vecima’s virtual cable modem termination system (vCMTS) runs DOCSIS media access control in software. It registers modems, sets up service flows and allocates upstream capacity. The Remote PHY node handles the coax signals. On the other side the vCMTS hands subscriber IP traffic to the cable operator’s routed network.",
+   [
+    "access_cmts",
+    "access_rpd",
+    124
+   ],
+   "Vecima Entra vCMTS"
+  ],
+  [
+   "access_modem",
+   4,
+   5,
+   "DSL modem",
+   "VDSL · copper loop",
+   "ont",
+   "fact",
+   "The Orange FunBox 2.0 supports VDSL over a copper telephone pair. With fibre to the cabinet, fibre carries aggregated traffic to a street cabinet and each customer has a separate copper loop from there. Attenuation, crosstalk and noise on that loop limit the modem’s synchronisation rate.",
+   [
+    "access_fun",
+    83,
+    116
+   ],
+   "Orange FunBox 2.0"
+  ],
+  [
+   "access_dsl",
+   5,
+   5,
+   "DSL multiplexer",
+   "DSLAM · Ethernet uplink",
+   "olt",
+   "example",
+   "The Zyxel VES1724-55C terminates 24 VDSL2 copper lines and aggregates them onto Gigabit Ethernet uplinks. Vectoring reduces crosstalk among compatible lines under common control. The line profile limits each subscriber’s speed while the uplinks limit the combined traffic from the cabinet.",
+   [
+    "access_dsl",
+    116,
+    118
+   ],
+   "Zyxel VES1724-55C · 24 VDSL2 lines · vectoring"
+  ],
+  [
+   "access_nano",
+   6,
+   5,
+   "Subscriber radio",
+   "Fixed wireless access",
+   "dish",
+   "example",
+   "The UISP Wave Nano bridges a building’s Gigabit Ethernet connection to a wireless ISP over a directional 60 GHz link. A clear line of sight and adequate signal margin matter in heavy rain. The radio can fall back to 5 GHz, but both paths still share the same mount and power supply.",
+   [
+    "access_radio",
+    "access_wap"
+   ],
+   "Ubiquiti UISP Wave Nano · 60 GHz CPE · 5 GHz backup"
+  ],
+  [
+   "access_wave",
+   7,
+   5,
+   "Base station",
+   "Point-to-multipoint",
+   "ran",
+   "example",
+   "A Ubiquiti Wave AP Micro serves multiple Wave Nano terminals in a wireless ISP sector. The terminals share airtime on the sector, and the base station forwards their combined traffic onto its Ethernet backhaul. An individual link can have a strong signal while congestion on the shared radio or backhaul limits throughput.",
+   [
+    "access_wap",
+    "access_radio",
+    88
+   ],
+   "Ubiquiti Wave AP Micro"
+  ]
+ ],
+ "edges": [
+  [
+   "access_inea",
+   "access_echo",
+   "admin",
+   "fact",
+   "CPE guide",
+   "The EchoLife optical terminal connects an INEA subscriber’s home network to the fibre line.",
+   [
+    "access_huawei",
+    "access_address"
+   ]
+  ],
+  [
+   "access_echo",
+   "access_fx",
+   "physical",
+   "example",
+   "GPON",
+   "The passive tree joins the home terminal to a GPON port on the OLT. The OLT provisions a compatible terminal over OMCI.",
+   [
+    "access_huawei",
+    "access_fx",
+    113,
+    119
+   ]
+  ],
+  [
+   "access_fx",
+   "access_bng",
+   "data",
+   "example",
+   "IPoE",
+   "The OLT maps subscriber frames to Ethernet VLANs. The BNG uses the access circuit to identify the IPoE session.",
+   [
+    118,
+    119,
+    121
+   ]
+  ],
+  [
+   "access_bng",
+   "access_p",
+   "data",
+   "example",
+   "100GbE",
+   "The BNG forwards authorised subscriber traffic onto the 100GbE metro uplink. A surviving uplink must absorb the load after failover.",
+   [
+    121,
+    "access_mx"
+   ]
+  ],
+  [
+   "access_p",
+   "access_border",
+   "data",
+   "example",
+   "IGP path",
+   "The interior forwarding table resolves the selected external next hop to the regional edge.",
+   [
+    305,
+    313,
+    "access_mx"
+   ]
+  ],
+  [
+   "access_border",
+   "access_cross",
+   "physical",
+   "example",
+   "SFP+",
+   "The regional router uses one 10GbE port for the wholesale handoff.",
+   [
+    "access_mx",
+    103
+   ]
+  ],
+  [
+   "access_cross",
+   "access_nni",
+   "physical",
+   "example",
+   "10GbE",
+   "A duplex fibre pair terminates at the Multiport Ethernet interface. Tagged VLANs separate the services carried over the link.",
+   [
+    23,
+    103
+   ]
+  ],
+  [
+   "access_pzu",
+   "access_user",
+   "admin",
+   "example",
+   "Site model",
+   "In the campus example, a staff laptop starts its connection on the corporate Wi-Fi network.",
+   [
+    "access_pzu",
+    7
+   ]
+  ],
+  [
+   "access_user",
+   "access_ap",
+   "data",
+   "example",
+   "802.11ax",
+   "The station shares Wi-Fi 6 airtime with other clients. The AP places its frames on the staff VLAN.",
+   [
+    104,
+    "access_ap",
+    "access_wc"
+   ]
+  ],
+  [
+   "access_ap",
+   "access_lan",
+   "data",
+   "example",
+   "5GBASE-T",
+   "A powered Ethernet trunk carries the locally switched client VLANs, with separate AP management.",
+   [
+    "access_ap",
+    "access_lan",
+    "access_wc"
+   ]
+  ],
+  [
+   "access_lan",
+   "access_dist",
+   "data",
+   "example",
+   "10GbE",
+   "Protected 10GbE uplinks carry selected VLANs from the access switches to their default gateways.",
+   [
+    "access_lan",
+    "access_dist"
+   ]
+  ],
+  [
+   "access_dist",
+   "access_fw",
+   "data",
+   "example",
+   "L3 transit",
+   "The campus gateway routes public traffic through the firewall, keeping guest and staff traffic in separate routing contexts.",
+   [
+    "access_dist",
+    "access_fg"
+   ]
+  ],
+  [
+   "access_fw",
+   "access_ce",
+   "data",
+   "example",
+   "1GbE",
+   "The customer router receives filtered public traffic and private traffic on distinct logical interfaces. The LTE device beside this link is an alternate path.",
+   [
+    "access_fg",
+    "access_ce",
+    1,
+    3
+   ]
+  ],
+  [
+   "access_fw",
+   "access_backup",
+   "data",
+   "example",
+   "Standby LTE",
+   "An alternate mobile route can preserve selected services after failure of the fixed WAN.",
+   [
+    "access_ext",
+    4,
+    6
+   ]
+  ],
+  [
+   "access_pzu",
+   "access_project",
+   "admin",
+   "fact",
+   "Group WAN",
+   "PZU selected Orange and Fortinet for its managed SD-WAN project.",
+   [
+    7,
+    "access_pzu"
+   ]
+  ],
+  [
+   "access_wc",
+   "access_ap",
+   "control",
+   "example",
+   "WLAN policy",
+   "Controller and AP exchange management traffic. The example uses local switching for station frames.",
+   [
+    "access_wc",
+    "access_ap"
+   ]
+  ],
+  [
+   "access_kea",
+   "access_dist",
+   "control",
+   "example",
+   "Leases",
+   "The Layer 3 switch relays requests and returns server responses. Ordinary user flows bypass the lease server.",
+   [
+    "access_kea",
+    341,
+    342,
+    "access_dist"
+   ]
+  ],
+  [
+   "access_manager",
+   "access_fw",
+   "control",
+   "example",
+   "Templates",
+   "FortiManager sends policy templates to the campus firewall and collects its operational state.",
+   [
+    "access_mgt",
+    "access_fg"
+   ]
+  ],
+  [
+   "access_manager",
+   "access_branchce",
+   "control",
+   "example",
+   "SD-WAN",
+   "FortiManager deploys SD-WAN rules to the branch FortiGate and receives telemetry about the available links.",
+   [
+    "access_mgt",
+    7
+   ]
+  ],
+  [
+   "access_branch",
+   "access_blan",
+   "private",
+   "example",
+   "Ethernet",
+   "An office computer or phone joins a network segment chosen for that device class.",
+   [
+    "access_lan",
+    103
+   ]
+  ],
+  [
+   "access_blan",
+   "access_branchce",
+   "private",
+   "example",
+   "802.1Q",
+   "The tagged link carries permitted branch VLANs to the managed edge.",
+   [
+    "access_fg",
+    "access_lan"
+   ]
+  ],
+  [
+   "access_branchce",
+   "access_breakout",
+   "data",
+   "example",
+   "Local exit",
+   "The FortiGate can send permitted SaaS traffic through the branch ISP, avoiding an extra trip through headquarters.",
+   [
+    7,
+    6,
+    "access_sla"
+   ]
+  ],
+  [
+   "access_offer",
+   "access_ont",
+   "admin",
+   "fact",
+   "Product",
+   "The FunBox 10 terminates XGS-PON and provides home routing for the Orange 8 Gb/s service.",
+   [
+    32
+   ]
+  ],
+  [
+   "access_home",
+   "access_ont",
+   "data",
+   "example",
+   "10GBASE-T",
+   "A 10GBASE-T adapter and Cat 6A cable connect the workstation to the router’s 10GbE LAN port.",
+   [
+    32,
+    "access_nic"
+   ]
+  ],
+  [
+   "access_ont",
+   "access_drop",
+   "physical",
+   "example",
+   "XGS-PON",
+   "The ONT couples the customer interface to the single-mode drop.",
+   [
+    114,
+    "access_drop",
+    32
+   ]
+  ],
+  [
+   "access_drop",
+   "access_split",
+   "physical",
+   "example",
+   "Branch",
+   "Each dwelling has an assigned splitter output and drop. The feeder remains shared.",
+   [
+    106,
+    "access_split"
+   ]
+  ],
+  [
+   "access_split",
+   "access_feeder",
+   "physical",
+   "example",
+   "ODN",
+   "Downstream and upstream signals share the feeder on different wavelengths. The splitter consumes up to 17.6 dB of the optical budget.",
+   [
+    "access_split",
+    114
+   ]
+  ],
+  [
+   "access_feeder",
+   "access_olt",
+   "physical",
+   "example",
+   "XGEM",
+   "The OLT transmits downstream and schedules burst-mode upstream transmissions over the feeder.",
+   [
+    114,
+    "access_fx"
+   ]
+  ],
+  [
+   "access_olt",
+   "access_metro",
+   "data",
+   "example",
+   "Ethernet",
+   "The OLT maps the subscriber’s XGEM flows to Ethernet frames and VLANs on its metro uplink.",
+   [
+    118,
+    119,
+    "access_fx"
+   ]
+  ],
+  [
+   "access_router",
+   "access_gpon",
+   "data",
+   "example",
+   "1GbE",
+   "The customer router receives a Gigabit Ethernet service from the access partner’s bridge ONT.",
+   [
+    "access_gpon",
+    "access_flint",
+    29
+   ]
+  ],
+  [
+   "access_gpon",
+   "access_tree",
+   "physical",
+   "example",
+   "GPON",
+   "Upstream allocation and downstream frames share the passive distribution network.",
+   [
+    "access_gpon",
+    111,
+    112
+   ]
+  ],
+  [
+   "access_tree",
+   "access_partner",
+   "physical",
+   "example",
+   "GPON",
+   "The GPON optical line terminal schedules the upstream and terminates the optical link.",
+   [
+    112,
+    "access_fx"
+   ]
+  ],
+  [
+   "access_partner",
+   "access_tag",
+   "data",
+   "example",
+   "GEM → VLAN",
+   "The partner OLT maps GPON service flows to Ethernet VLANs for delivery to Orange.",
+   [
+    119,
+    29
+   ]
+  ],
+  [
+   "access_tag",
+   "access_sw",
+   "data",
+   "example",
+   "Tagged",
+   "The switch carries the three service VLANs on a shared trunk.",
+   [
+    29,
+    "access_mt"
+   ]
+  ],
+  [
+   "access_sw",
+   "access_transport",
+   "data",
+   "example",
+   "100GbE",
+   "A 100GbE uplink carries the combined traffic from multiple GPON trees into the protected backhaul.",
+   [
+    "access_mt",
+    24
+   ]
+  ],
+  [
+   "access_transport",
+   "access_bsa",
+   "data",
+   "example",
+   "PSS",
+   "A partner delivers service VLANs at the wholesale Ethernet boundary.",
+   [
+    29,
+    24
+   ]
+  ],
+  [
+   "access_s33",
+   "access_rpd",
+   "physical",
+   "example",
+   "Coax",
+   "A shared RF plant carries DOCSIS between the subscriber modem and the field node.",
+   [
+    "access_modem",
+    "access_rpd",
+    124
+   ]
+  ],
+  [
+   "access_rpd",
+   "access_cin",
+   "data",
+   "example",
+   "R-PHY",
+   "The field node exchanges encapsulated downstream and upstream traffic with the virtual core over Ethernet.",
+   [
+    "access_rpd",
+    "access_cmts"
+   ]
+  ],
+  [
+   "access_cin",
+   "access_vcmts",
+   "data",
+   "example",
+   "DEPI / UEPI",
+   "Entra vCMTS sends downstream traffic through R-DEPI and receives upstream traffic through R-UEPI.",
+   [
+    "access_cmts",
+    124
+   ]
+  ],
+  [
+   "access_modem",
+   "access_dsl",
+   "physical",
+   "example",
+   "Copper",
+   "The modem and DSLAM synchronise over the copper pair. Their negotiated line rate depends on loop conditions and the configured VDSL2 profile.",
+   [
+    "access_fun",
+    "access_dsl",
+    116
+   ]
+  ],
+  [
+   "access_nano",
+   "access_wave",
+   "physical",
+   "example",
+   "60 GHz",
+   "The subscriber and base radios use directional 60 GHz links with a 5 GHz alternate. Performance depends on installation and channel conditions.",
+   [
+    "access_radio",
+    "access_wap"
+   ]
+  ]
+ ],
+ "boxes": [
+  [
+   3,
+   0,
+   3,
+   1,
+   "AS13110 · INEA / regional routing example",
+   "as"
+  ],
+  [
+   0,
+   1,
+   8,
+   2,
+   "PZU Group · managed SD-WAN and campus example",
+   "group"
+  ],
+  [
+   0,
+   3,
+   8,
+   1,
+   "Orange FTTH · XGS-PON access design",
+   "group"
+  ],
+  [
+   0,
+   4,
+   8,
+   1,
+   "Wholesale partner · GPON reverse bitstream",
+   "group"
+  ],
+  [
+   0,
+   5,
+   4,
+   1,
+   "DOCSIS 3.1 · Remote PHY",
+   "group"
+  ],
+  [
+   4,
+   5,
+   2,
+   1,
+   "Copper · VDSL2",
+   "group"
+  ],
+  [
+   6,
+   5,
+   2,
+   1,
+   "Fixed wireless access",
+   "group"
+  ]
+ ],
+ "routes": [
+  [
+   "INEA · regional handoff",
+   "access_echo access_fx access_bng access_p access_border access_cross access_nni",
+   "In this regional ISP example the Huawei terminal sends traffic over GPON to the Nokia OLT. Junos authorises the IPoE session at the BNG. The metro and border routers forward traffic to the Orange wholesale port."
+  ],
+  [
+   "Branch · direct cloud exit",
+   "access_branch access_blan access_branchce access_breakout",
+   "In this branch example, FortiOS sends a SaaS request directly to the local ISP while private corporate prefixes use the VPN."
+  ],
+  [
+   "GPON · partner bitstream",
+   "access_router access_gpon access_tree access_partner access_tag access_sw access_transport access_bsa",
+   "In this reverse bitstream example a Nokia ONT bridges the customer’s Ethernet traffic onto GPON. The partner OLT maps services to VLANs, and a MikroTik switch aggregates them for the Orange handoff."
+  ],
+  [
+   "Cable · Remote PHY",
+   "access_s33 access_rpd access_cin access_vcmts",
+   "An ARRIS modem sends DOCSIS traffic over coax to a Vecima Remote PHY node. The node forwards it over Ethernet to Entra vCMTS, where software manages service flows and upstream grants."
+  ]
+ ]
+}

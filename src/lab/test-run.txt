@@ -1,0 +1,73 @@
+Internet Atlas • isolated lab validation • 20 December 2026 UTC
+
+Run in QEMU 11.0.2 (arm64 virt, 2 vCPUs, 1000 MiB RAM, -nic none,
+no disks). A disposable Debian Bookworm initramfs ran Linux 6.1.0-50,
+FRR 8.4.4, Python 3.11.2, iproute2 6.1.0, dnsmasq 2.90 and traceroute
+2.1.2. Guest console command: python3 -I -u lab.py run
+
+The default guest namespace had only lo before and after the test.
+The post-run ip netns list was empty. Elapsed times and kernel next-hop
+IDs are guest-specific. During startup Zebra reported missing MPLS and
+bgpd logged early ZAPI next-hop send failures. The exercise uses IPv4
+unicast. All subsequent BGP, forwarding, DNS and HTTP checks passed.
+
+Serial console from configuration check through shutdown
+--------------------------------------------------------
+Configuration manifest consistent.
+2026/12/20 12:52:20 ZEBRA: [NNACN-54BDA][EC 4043309110] Disabling MPLS support (no kernel support)
+2026/12/20 12:52:20 ZEBRA: [NNACN-54BDA][EC 4043309110] Disabling MPLS support (no kernel support)
+2026/12/20 12:52:21 BGP: [WVAM7-7ZYKQ][EC 33554499] sendmsg_nexthop: zclient_send_message() failed
+2026/12/20 12:52:21 ZEBRA: [NNACN-54BDA][EC 4043309110] Disabling MPLS support (no kernel support)
+2026/12/20 12:52:22 ZEBRA: [NNACN-54BDA][EC 4043309110] Disabling MPLS support (no kernel support)
+2026/12/20 12:52:23 ZEBRA: [NNACN-54BDA][EC 4043309110] Disabling MPLS support (no kernel support)
+2026/12/20 12:52:23 ZEBRA: [NNACN-54BDA][EC 4043309110] Disabling MPLS support (no kernel support)
+2026/12/20 12:52:24 ZEBRA: [NNACN-54BDA][EC 4043309110] Disabling MPLS support (no kernel support)
+2026/12/20 12:52:25 ZEBRA: [NNACN-54BDA][EC 4043309110] Disabling MPLS support (no kernel support)
+2026/12/20 12:52:26 ZEBRA: [NNACN-54BDA][EC 4043309110] Disabling MPLS support (no kernel support)
+2026/12/20 12:52:26 ZEBRA: [NNACN-54BDA][EC 4043309110] Disabling MPLS support (no kernel support)
+2026/12/20 12:52:27 BGP: [WVAM7-7ZYKQ][EC 33554499] sendmsg_nexthop: zclient_send_message() failed
+
+1. Direct peering
+Serving HTTP on 203.0.113.10 port 8080 (http://203.0.113.10:8080/) ...
+reg selected AS_PATH 65020 65040
+west 203.0.113.0/24 nhid 16 via 198.51.100.18 dev ixp proto bgp metric 20
+host 192.0.2.0/24 nhid 16 via 198.51.100.17 dev ixp proto bgp metric 20
+traceroute to 203.0.113.10 (203.0.113.10), 9 hops max, 60 byte packets
+ 1  192.0.2.1  1.115 ms
+ 2  198.51.100.2  0.151 ms
+ 3  198.51.100.18  0.163 ms
+ 4  203.0.113.10  0.155 ms
+192.0.2.10 - - [20/Dec/2026 12:52:31] "GET / HTTP/1.1" 200 -
+DNS www.atlas.test A 203.0.113.10  ·  HTTP 200  ·  body verified
+
+2. Peering link down, transit active
+reg selected AS_PATH 65020 65030 65040
+west 203.0.113.0/24 nhid 18 via 198.51.100.6 dev e proto bgp metric 20
+host 192.0.2.0/24 nhid 14 via 198.51.100.13 dev u proto bgp metric 20
+traceroute to 203.0.113.10 (203.0.113.10), 9 hops max, 60 byte packets
+ 1  192.0.2.1  0.361 ms
+ 2  198.51.100.2  0.108 ms
+ 3  198.51.100.6  0.121 ms
+ 4  198.51.100.10  0.166 ms
+ 5  198.51.100.14  0.186 ms
+ 6  203.0.113.10  0.167 ms
+192.0.2.10 - - [20/Dec/2026 12:52:38] "GET / HTTP/1.1" 200 -
+DNS www.atlas.test A 203.0.113.10  ·  HTTP 200  ·  body verified
+
+3. Peering restored
+reg selected AS_PATH 65020 65040
+west 203.0.113.0/24 nhid 22 via 198.51.100.18 dev ixp proto bgp metric 20
+host 192.0.2.0/24 nhid 16 via 198.51.100.17 dev ixp proto bgp metric 20
+traceroute to 203.0.113.10 (203.0.113.10), 9 hops max, 60 byte packets
+ 1  192.0.2.1  0.361 ms
+ 2  198.51.100.2  0.176 ms
+ 3  198.51.100.18  0.181 ms
+ 4  203.0.113.10  0.280 ms
+192.0.2.10 - - [20/Dec/2026 12:52:41] "GET / HTTP/1.1" 200 -
+DNS www.atlas.test A 203.0.113.10  ·  HTTP 200  ·  body verified
+PASS  All three paths verified
+Removed lab namespaces and stopped children.
+TEST RESULT 0
+1: lo: <LOOPBACK> mtu 65536 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+[   28.918658] reboot: Power down

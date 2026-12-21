@@ -1,0 +1,20 @@
+options {
+    directory "@DIR@";
+    pid-file "@DIR@/named.pid";
+    session-keyfile "@DIR@/session.key";
+    statistics-file "@DIR@/stats";
+    managed-keys-directory "@DIR@";
+    listen-on { none; };
+    listen-on-v6 { @ADDR@; };
+    recursion no;
+    allow-query { 2001:db8:10::/48; 2001:db8:40::/48; ::1; };
+    allow-transfer { none; };
+    dnssec-validation no;
+    notify no;
+    minimal-responses yes;
+};
+controls {};
+zone "@ZONE@" {
+    type primary;
+    file "@FILE@";
+};

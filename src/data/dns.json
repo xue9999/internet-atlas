@@ -1,0 +1,1268 @@
+{
+ "title": "DNS, addressing & trust",
+ "subtitle": "Name resolution, certificate issuance, address allocation and Internet governance",
+ "sources": {
+  "dns_opl": [
+   "Orange Polska",
+   "Neostrada resolver addresses",
+   "https://www.orange.pl/omnibook/konfiguracja-wlasnego-routera-adsl-vdsl",
+   "Orange identifies two IPv4 and two IPv6 DNS endpoints for its ADSL/VDSL service."
+  ],
+  "dns_nask": [
+   "NASK · .pl RDAP",
+   "nask.pl • registration data",
+   "https://rdap.dns.pl/domain/nask.pl",
+   "NASK’s RDAP response on 20 December 2026 lists five nameservers and reports delegationSigned false. This live link can change."
+  ],
+  "dns_dpl": [
+   "NASK · .pl RDAP",
+   "dns.pl • registration data",
+   "https://rdap.dns.pl/domain/dns.pl",
+   "The registry listed four nameservers, a signed delegation and DS key tags 9575 and 1262 on 20 December 2026. Data can change."
+  ],
+  "dns_host": [
+   "RIPE NCC",
+   "K-root and AuthDNS hosting architecture",
+   "https://hosted-dns.ripe.net/",
+   "Documents AS25152 and AS197000, service prefixes, geographies and BIND, Knot DNS and NSD."
+  ],
+  "dns_hardware": [
+   "RIPE NCC",
+   "Requirements to host a DNS node",
+   "https://hosted-dns.ripe.net/requirements/",
+   "Publishes host specifications for K-root and AuthDNS, hardware examples, virtual alternatives, interface and storage requirements."
+  ],
+  "dns_ksk": [
+   "IANA",
+   "DNSSEC trust anchors and rollovers",
+   "https://www.iana.org/dnssec/files",
+   "The root publication lists the signing role and key tag of KSK-2024."
+  ],
+  "dns_glue": [
+   "RFC Editor",
+   "RFC 9471 • Glue in referrals",
+   "https://www.rfc-editor.org/rfc/rfc9471.html",
+   "Authoritative servers include available in-domain glue in referral responses or indicate truncation."
+  ],
+  "dns_prime": [
+   "RFC Editor",
+   "RFC 9609 • Resolver priming",
+   "https://www.rfc-editor.org/rfc/rfc9609.html",
+   "Resolvers can refresh root names and addresses using a priming query for the root NS set."
+  ],
+  "dns_validate": [
+   "RFC Editor",
+   "RFC 4035 • DNSSEC protocol",
+   "https://www.rfc-editor.org/rfc/rfc4035.html",
+   "Defines signed referrals, trust chains, authenticated denial of existence and validation."
+  ],
+  "dns_tcp": [
+   "RFC Editor",
+   "RFC 7766 • DNS over TCP",
+   "https://www.rfc-editor.org/rfc/rfc7766.html",
+   "General DNS implementations support TCP, including the handling of truncated replies."
+  ],
+  "dns_isrg": [
+   "Let’s Encrypt",
+   "Chains of trust",
+   "https://letsencrypt.org/certificates/",
+   "Offline roots and their intermediate signing authorities have distinct roles."
+  ],
+  "dns_firefox": [
+   "Let’s Encrypt",
+   "Certificate compatibility",
+   "https://letsencrypt.org/docs/certificate-compatibility/",
+   "Published compatibility list for ISRG Root X1 and X2, including Firefox."
+  ],
+  "dns_certbot": [
+   "Electronic Frontier Foundation",
+   "Certbot • deployment questions",
+   "https://certbot.eff.org/faq/",
+   "Certbot can install certificates in NGINX and Apache and automate renewal."
+  ],
+  "dns_nginx": [
+   "NGINX",
+   "Configuring HTTPS servers",
+   "https://nginx.org/en/docs/http/configuring_https_servers.html",
+   "Explains how a web server supplies the certificate and intermediate chain during TLS."
+  ],
+  "dns_id": [
+   "RFC Editor",
+   "RFC 9525 • Service identity in TLS",
+   "https://www.rfc-editor.org/rfc/rfc9525.html",
+   "Specifies matching a reference identity against a presented service identity."
+  ],
+  "dns_registry": [
+   "RFC Editor",
+   "RFC 8126 • IANA considerations",
+   "https://www.rfc-editor.org/rfc/rfc8126.html",
+   "Protocol standards can create registries and define rules for allocating code points."
+  ],
+  "dns_ukeaddress": [
+   "UKE",
+   "Warsaw office",
+   "https://uke.gov.pl/kontakt/",
+   "UKE lists Giełdowa 7/9, Warsaw as its contact address."
+  ],
+  "dns_member": [
+   "RIPE NCC",
+   "Orange Polska • LIR entry",
+   "https://www.ripe.net/membership/member-support/list-of-members/pl/tpsa/",
+   "Lists Orange Polska as a local Internet registry, including its Warsaw office address."
+  ],
+  "dns_as": [
+   "RIPE Database",
+   "AS5617 • aut-num object",
+   "https://apps.db.ripe.net/db-web-ui/query?searchtext=AS5617&types=aut-num",
+   "The TPNET identifier belongs to Orange Polska. A registry object describes administrative information and declared policy."
+  ],
+  "dns_ris": [
+   "RIPEstat · RIS",
+   "Network info • 194.204.159.1",
+   "https://stat.ripe.net/data/network-info/data.json?resource=194.204.159.1",
+   "RIPEstat response on 20 December 2026 at 12:46:03 UTC identified AS5617 and 194.204.159.0/24. This endpoint refreshes."
+  ],
+  "dns_risdoc": [
+   "RIPEstat",
+   "Network Info • data source",
+   "https://stat.ripe.net/docs/data-api/api-endpoints/network-info.html",
+   "Maps an address to a covering prefix and announcing AS using RIPE RIS information."
+  ],
+  "dns_rovstat": [
+   "RIPEstat",
+   "RPKI result • AS5617 and 194.204.159.0/24",
+   "https://stat.ripe.net/data/rpki-validation/data.json?resource=AS5617&prefix=194.204.159.0/24",
+   "At 12:46:07 UTC on 20 December 2026, the RIS validator returned Valid. The /24 matched while a /18 covering authorisation allowed only /18. The live result can change."
+  ],
+  "dns_ca": [
+   "RIPE NCC",
+   "Hosted and delegated resource certificates",
+   "https://www.ripe.net/manage-ips-and-asns/resource-management/rpki/using-the-rpki-system/",
+   "Holders can choose RIPE NCC hosting or run a delegated certification authority."
+  ],
+  "dns_krill": [
+   "NLnet Labs",
+   "Krill • delegated CA and publisher",
+   "https://krill.docs.nlnetlabs.nl/en/stable/",
+   "Documents parent relationships, child CAs, authorisations and publication choices."
+  ],
+  "dns_repo": [
+   "RIPE NCC",
+   "RIPE NCC RPKI repository",
+   "https://rpki.ripe.net/",
+   "The RIPE NCC publishes resource certificates, manifests, ROAs and other signed objects."
+  ],
+  "dns_paas": [
+   "RIPE NCC",
+   "RRDP • Publication as a Service",
+   "https://rrdp.int.paas.rpki.ripe.net/",
+   "The RIPE NCC offers an RPKI repository to delegated CA operators."
+  ],
+  "dns_routinator": [
+   "NLnet Labs",
+   "Routinator • data processing",
+   "https://routinator.docs.nlnetlabs.nl/en/stable/data-processing.html",
+   "Details RRDP and rsync retrieval, validation from trust anchors, VRP tuples and RTR."
+  ],
+  "dns_frr": [
+   "FRRouting",
+   "BGP • RPKI module and policy",
+   "https://docs.frrouting.org/en/latest/bgp.html#enabling-rpki",
+   "Documents the RPKI client, cache sessions and route-map policy in bgpd. This is a reference implementation."
+  ],
+  "dns_sites": [
+   "RIPE NCC",
+   "Hosted DNS • K-root sites in Poland",
+   "https://hosted-dns.ripe.net/nodes/",
+   "The public operator list identifies active K-root instances in Warsaw, Gdynia and Poznań."
+  ],
+  "dns_ieee": [
+   "IETF",
+   "IETF and IEEE 802 • coordination",
+   "https://datatracker.ietf.org/group/ietfieee/about/",
+   "IEEE 802 and the IETF coordinate work where network protocols and link-layer standards interact."
+  ]
+ },
+ "nodes": [
+  [
+   "dns_browser",
+   0,
+   0,
+   "Web browser",
+   "HTTPS · name & chain checks",
+   "app",
+   "fact",
+   "Firefox checks that the server certificate covers the hostname in the URL, even when many sites share the same IP address. It checks the validity period and builds a chain through intermediate certificates to a trusted root such as ISRG Root X1. The root certificate is already in the local trust store.\n\nTLS 1.3 protects the connection. For HTTP/3, QUIC carries the TLS handshake.",
+   [
+    "dns_firefox",
+    "dns_id",
+    380,
+    358,
+    379,
+    357
+   ],
+   "Mozilla Firefox"
+  ],
+  [
+   "dns_rootca",
+   1,
+   0,
+   "Root authority",
+   "Offline trust anchor",
+   "ca",
+   "fact",
+   "Internet Security Research Group (ISRG) operates Let’s Encrypt. Its Root X1 certificate anchors a chain of trust for Let’s Encrypt certificates. ISRG keeps the root private key offline and uses it to certify intermediate authorities. An intermediate signs the website certificate that NGINX presents to a browser.\n\nA client must trust a root at the end of the chain it builds. Support for X1 and X2 varies across clients. DNSSEC and RPKI each use their own trust anchors.",
+   [
+    "dns_isrg",
+    "dns_firefox",
+    380,
+    370,
+    328
+   ],
+   "ISRG Root X1"
+  ],
+  [
+   "dns_acme",
+   2,
+   0,
+   "Certificate issuer",
+   "ACME · domain validation",
+   "auth",
+   "fact",
+   "Let’s Encrypt uses ACME to automate certificate issuance. A client such as Certbot requests a certificate and proves control of each domain. With HTTP-01 the CA checks a response on the web server. With DNS-01 it looks for a TXT record at the challenge name.\n\nAn intermediate CA signs the certificate. The web server can use it for many HTTPS sessions between renewals.",
+   [
+    381,
+    "dns_isrg"
+   ],
+   "Let’s Encrypt"
+  ],
+  [
+   "dns_certbot",
+   3,
+   0,
+   "TLS reverse proxy",
+   "Certificate renewal · HTTPS",
+   "web",
+   "example",
+   "Certbot requests and renews certificates through ACME and can install them in NGINX. The operator keeps the private key on the server. NGINX terminates TLS and presents the website certificate with its intermediate chain to the browser.\n\nIn this example NGINX also acts as a reverse proxy. It can open a separate TLS connection to the application server.",
+   [
+    "dns_certbot",
+    "dns_nginx",
+    381,
+    375,
+    358
+   ],
+   "Certbot + NGINX"
+  ],
+  [
+   "dns_public",
+   0,
+   1,
+   "Public resolver",
+   "DNSSEC · threat blocking",
+   "resolver",
+   "fact",
+   "Quad9 provides recursive DNS with DNSSEC validation and threat blocking at 9.9.9.9 and 149.112.112.112, or 2620:fe::fe and 2620:fe::9 over IPv6. Its other service profiles use different filtering policies.\n\nChoosing Quad9, Google Public DNS or Cloudflare 1.1.1.1 changes who receives the query and can influence which CDN edge answers. DNS over TLS or HTTPS encrypts the connection to the resolver. DNSSEC verifies signatures on the DNS data.",
+   [
+    273,
+    268,
+    270,
+    271,
+    371,
+    372,
+    370
+   ],
+   "Quad9 · 9.9.9.9 · 2620:fe::fe"
+  ],
+  [
+   "dns_kroot",
+   1,
+   1,
+   "Root nameserver",
+   "K-root · anycast · AS25152",
+   "root",
+   "fact",
+   "K-root serves the root zone using BIND, Knot DNS or NSD. For a lookup under .pl it directs the resolver to the .pl nameservers. A resolver starting with root hints can first query for the complete root NS set.\n\nRIPE NCC operates K-root in AS25152. Multiple sites announce the same anycast addresses, 193.0.14.129 and 2001:7fd::1. BGP policy helps determine which instance receives a query.\n\nPolish instances\n• Warsaw · ATM S.A. · ns1.pl-waw.k.ripe.net\n• Gdynia · Aplitt S.A. · ns1.pl-gdy.k.ripe.net\n• Poznań · PSNC · ns1.pl-poz.k.ripe.net\n\nA hosted node needs at least 4 CPUs, 8 GB of RAM and 250 GB of storage, with separate management and service interfaces. Example platforms include a Dell PowerEdge R240 or R340 with mirrored disks, or a Linux virtual machine with fixed resources.",
+   [
+    "dns_sites",
+    231,
+    241,
+    246,
+    247,
+    "dns_host",
+    "dns_hardware",
+    "dns_prime",
+    248,
+    249,
+    250,
+    251,
+    252,
+    253
+   ],
+   "k.root-servers.net · BIND, Knot DNS or NSD"
+  ],
+  [
+   "dns_ksk",
+   2,
+   1,
+   "DNSSEC root key",
+   "Root trust anchor",
+   "rpki",
+   "fact",
+   "A validating resolver uses the root key signing key (KSK) as a trust anchor to authenticate the root DNSKEY set. To continue into .pl, the resolver checks the signed delegation signer (DS) record in the root, matches it to a .pl key and authenticates the .pl DNSKEY set. It can then verify signatures on .pl records.\n\nIf the parent supplies signed proof that a delegation has no DS, the resolver treats the delegation as insecure. A bogus result means an expected signature or chain of trust failed validation. DNSSEC protects the origin and integrity of signed data while leaving queries visible on ordinary DNS connections.",
+   [
+    "dns_ksk",
+    235,
+    "dns_validate",
+    370
+   ],
+   "KSK-2024 · key tag 38696"
+  ],
+  [
+   "dns_nask",
+   3,
+   1,
+   ".pl registry",
+   "NASK · domain delegations",
+   "tld",
+   "fact",
+   "Naukowa i Akademicka Sieć Komputerowa (NASK) runs Poland’s .pl domain registry. Registrars send it the nameservers that should handle each domain and, for a signed delegation, the DS records that connect the parent and child DNSSEC keys.\n\nA domain owner can use a separate hosting provider to run the authoritative servers. The .pl servers tell resolvers where to ask. The child servers supply records for the domain itself.",
+   [
+    233,
+    287,
+    288,
+    289,
+    255,
+    272
+   ]
+  ],
+  [
+   "dns_stub",
+   0,
+   2,
+   "Subscriber stub",
+   "Local DNS API · resolver choice",
+   "lan",
+   "example",
+   "The stub resolver accepts a lookup from an application and sends a recursive query to a DNS service. Here it uses Orange directly. A home router could forward the query, or the application could select a different resolver.\n\nClassic DNS uses UDP or TCP port 53. If a UDP reply is truncated, the stub can retry over TCP. Applications can also use DNS over TLS or HTTPS. After resolution the client connects to the selected IP address using its own routing table.",
+   [
+    367,
+    368,
+    "dns_tcp",
+    369,
+    371,
+    372,
+    373,
+    244,
+    243,
+    "dns_opl"
+   ]
+  ],
+  [
+   "dns_orange",
+   1,
+   2,
+   "ISP resolver",
+   "Orange · Neostrada DNS",
+   "resolver",
+   "fact",
+   "Orange’s Neostrada ADSL/VDSL resolvers handle recursive DNS queries. A cache hit returns an answer immediately. On a miss, the resolver can follow referrals from the root to .pl and then to a domain’s authoritative servers, or forward the query upstream. Orange also uses DNS filtering in CyberTarcza.\n\nNeostrada resolver addresses\n• IPv4 · 194.204.159.1 and 194.204.152.34\n• IPv6 · 2a01:1700:2:ffff::9f01 and 2a01:1700:3:ffff::9822\n\nThe primary IPv4 address falls within 194.204.159.0/24, the AS5617 route used in the origin validation example.",
+   [
+    "dns_opl",
+    366,
+    367,
+    269,
+    374,
+    "dns_ris",
+    "dns_risdoc"
+   ],
+   "dns.tpsa.pl · 194.204.159.1"
+  ],
+  [
+   "dns_pl",
+   2,
+   2,
+   ".pl nameserver",
+   "Delegations & glue",
+   "auth",
+   "fact",
+   "a-dns.pl serves the signed .pl zone. For nask.pl it can return a referral with the child’s nameservers and their available in-domain addresses. These addresses, called glue, let the resolver reach a server such as kirdan.nask.pl without having to ask that server for its own address.\n\nThe six .pl nameservers\na-dns.pl  •  192.102.225.53  •  2001:7f9::53\nb-dns.pl  •  192.195.72.53  •  2001:7f9:c::53\nd-dns.pl  •  185.159.197.48  •  2620:10a:80aa::48\nf-dns.pl  •  194.0.25.29  •  2001:678:20::29\nh-dns.pl  •  185.159.198.48  •  2620:10a:80ab::48\nj-dns.pl  •  204.61.217.4  •  2001:500:14:7004:ad::1",
+   [
+    233,
+    367,
+    "dns_glue",
+    "dns_nask"
+   ],
+   "a-dns.pl · 192.102.225.53 · 2001:7f9::53"
+  ],
+  [
+   "dns_rdap",
+   3,
+   2,
+   "Registry API",
+   "NASK · RDAP over HTTPS",
+   "holder",
+   "fact",
+   "NASK’s RDAP service returns domain registration data as JSON over HTTPS. Use it to compare the nameservers and DNSSEC delegations for nask.pl and dns.pl. Both have registered nameservers, but only dns.pl has DS records in this snapshot.\n\nA recursive resolver gets referrals and signatures through DNS. RDAP lets an operator check the registry settings separately when diagnosing a delegation problem.",
+   [
+    288,
+    233,
+    "dns_nask",
+    "dns_dpl"
+   ],
+   "rdap.dns.pl"
+  ],
+  [
+   "dns_unbound",
+   0,
+   3,
+   "Local resolver",
+   "Recursive cache · DNSSEC",
+   "resolver",
+   "fact",
+   "Unbound caches DNS answers and validates DNSSEC signatures. In a local installation it can use root hints to start a lookup and trust anchors to verify signatures. It can also forward queries to an upstream resolver.\n\nWith QNAME minimisation, Unbound sends each authority only the part of the name it needs for the next referral. BIND 9 also supports recursive DNS. NSD serves authoritative zones.",
+   [
+    275,
+    274,
+    276,
+    374,
+    "dns_prime",
+    "dns_ksk"
+   ],
+   "NLnet Labs Unbound"
+  ],
+  [
+   "dns_kirdan",
+   1,
+   3,
+   "Domain nameserver",
+   "nask.pl · in-domain host",
+   "auth",
+   "observed",
+   "kirdan.nask.pl is one of five registered nameservers for nask.pl. Because the server name itself ends in nask.pl, the .pl referral can include its address, 195.187.244.8, as glue. The resolver can then ask kirdan directly for the domain’s authoritative NS records.\n\nThe other four nameservers are eomer.nask.pl (193.59.201.24), bilbo.nask.pl (195.187.245.51), ns.tpnet.pl (80.50.50.50) and nms.cyf-kr.edu.pl (149.156.1.3). The registry marked this delegation as unsigned. Without a DS record at .pl, the resolver cannot build a chain of trust to nask.pl through the parent.",
+   [
+    "dns_nask",
+    288,
+    "dns_glue",
+    "dns_validate"
+   ],
+   "kirdan.nask.pl · 195.187.244.8"
+  ],
+  [
+   "dns_tpnet",
+   2,
+   3,
+   "Alternate server",
+   "nask.pl · out-of-zone host",
+   "auth",
+   "observed",
+   "ns.tpnet.pl (80.50.50.50) is a registered authoritative nameserver for nask.pl. A resolver can choose it based on response times and reachability. Because the server name lies outside nask.pl, the resolver may need a separate lookup under tpnet.pl to obtain its address.\n\nCompare Orange’s recursive service at 194.204.159.1, which accepts a subscriber’s question and follows referrals on the subscriber’s behalf.",
+   [
+    "dns_nask",
+    "dns_opl",
+    367,
+    369,
+    "dns_glue"
+   ],
+   "ns.tpnet.pl · 80.50.50.50"
+  ],
+  [
+   "dns_signed",
+   3,
+   3,
+   "Signed delegation",
+   "dns.pl · DNSSEC chain",
+   "auth",
+   "observed",
+   "The signed delegation for dns.pl connects its DNSKEY records to the .pl parent. In this example two DS records carry key tags 9575 and 1262, algorithm 8 and digest type 2. A resolver matches a DS digest to a child key, authenticates the child’s DNSKEY set and uses it to verify the answer.\n\nRegistered authorities were frodo.nask.net.pl (193.59.201.37), eomer.nask.net.pl (193.59.201.24, 2001:a10:1:ffff::2:c918), bilbo.nask.org.pl (195.187.245.51) and kirdan.nask.net.pl (195.187.244.8, 2001:a10:1:ffff::1:f408). Names can share service addresses across zones.",
+   [
+    "dns_dpl",
+    288,
+    289,
+    "dns_validate"
+   ],
+   "frodo.nask.net.pl · 193.59.201.37"
+  ],
+  [
+   "dns_ietf",
+   4,
+   0,
+   "Internet standards",
+   "IETF · IESG · IAB",
+   "standards",
+   "fact",
+   "IETF working groups design protocols such as BGP, IPv6, DNS, QUIC and TLS. The Internet Engineering Steering Group oversees the standards process. The Internet Architecture Board considers long-term architectural issues.\n\nAn RFC can define a standard, describe operational practice or report an experiment. A protocol specification can also ask IANA to maintain a registry of values that implementations need to interpret consistently.",
+   [
+    277,
+    278,
+    279,
+    280,
+    "dns_registry",
+    305,
+    351,
+    356,
+    358
+   ]
+  ],
+  [
+   "dns_iana",
+   5,
+   0,
+   "Global registries",
+   "ICANN · PTI / IANA",
+   "iana",
+   "fact",
+   "Public Technical Identifiers, an ICANN affiliate, performs the IANA functions. It processes changes to root-zone delegations such as .pl, coordinates IP address and AS number resources and maintains protocol registries.\n\nThe registries give independent implementations a shared meaning for values such as a DNS record type, an IP protocol number or a service port.",
+   [
+    240,
+    254,
+    234,
+    232,
+    233,
+    230,
+    236,
+    243,
+    244,
+    245
+   ]
+  ],
+  [
+   "dns_ripe",
+   6,
+   0,
+   "Regional registry",
+   "RIPE NCC · Europe",
+   "rir",
+   "fact",
+   "The RIPE NCC administers IP addresses and AS numbers in a region that includes Poland. It provides registration and resource certification services. Local Internet Registries assign addresses to users under regional policy.\n\nRIPE NCC also runs AuthDNS in AS197000. Its core sites in Amsterdam, London, Stockholm and Tokyo distribute queries across BIND, Knot DNS and NSD servers for reverse DNS and other authoritative zones. AuthDNS announces 193.0.9.0/24 and 2001:67c:e0::/48. The K-root service uses AS25152.",
+   [
+    257,
+    263,
+    264,
+    265,
+    242,
+    "dns_host",
+    "dns_member"
+   ]
+  ],
+  [
+   "dns_holder",
+   7,
+   0,
+   "Local IP registry",
+   "Orange Polska · AS5617",
+   "holder",
+   "fact",
+   "Orange Polska manages Internet number resources as a Local Internet Registry in the RIPE NCC region. It also operates TPNET (AS5617), which originates routes in BGP.\n\nThe Neostrada resolver at 194.204.159.1 illustrates how the two roles fit together. In the routing snapshot, AS5617 originated the covering prefix 194.204.159.0/24. A router can use RPKI to check whether the address holder authorised that AS to announce the prefix.",
+   [
+    "dns_member",
+    "dns_as",
+    "dns_ris",
+    "dns_risdoc",
+    399,
+    263,
+    264,
+    304
+   ]
+  ],
+  [
+   "dns_bodies",
+   4,
+   1,
+   "Telecom standards",
+   "IEEE · 3GPP · ITU",
+   "standards",
+   "fact",
+   "IEEE 802.3 defines Ethernet and 802.11 defines wireless LANs. 3GPP specifies cellular radio systems, mobile core functions and the interfaces between them. ITU-T develops telecommunications recommendations, including optical interfaces. ITU-R coordinates international spectrum and satellite matters.\n\nA single web request can use several of these technologies. A phone can send IP packets over a 3GPP radio link to a base station with an Ethernet uplink running over optical fibre.",
+   [
+    282,
+    283,
+    128,
+    284,
+    285,
+    281,
+    286
+   ]
+  ],
+  [
+   "dns_regions",
+   5,
+   1,
+   "Number registries",
+   "Five RIRs · IP addresses & ASNs",
+   "rir",
+   "fact",
+   "AFRINIC, APNIC, ARIN, LACNIC and the RIPE NCC administer IP addresses and autonomous system numbers in their respective regions. They allocate blocks to registries and make assignments to end users under regional policies. The Number Resource Organization coordinates work across all five.\n\nFor diagrams and configuration examples, AS64496–AS64511, 203.0.113.0/24 and 2001:db8::/32 are reserved for documentation. The Orange resolver example uses an announced prefix.",
+   [
+    230,
+    237,
+    238,
+    239,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    363,
+    392,
+    393,
+    394
+   ]
+  ],
+  [
+   "dns_hosted",
+   6,
+   1,
+   "Hosted RPKI CA",
+   "RIPE NCC · member portal",
+   "rpki",
+   "fact",
+   "RIPE NCC’s hosted certificate authority lets a resource holder create route origin authorisations (ROAs) through a portal. The holder chooses the origin AS, prefix and maximum prefix length. The hosted service manages the keys, signs the objects and publishes them for validators.\n\nA holder that wants to manage its own CA can instead run delegated CA software such as Krill.",
+   [
+    "dns_ca",
+    265,
+    266,
+    328
+   ]
+  ],
+  [
+   "dns_krill",
+   7,
+   1,
+   "Delegated RPKI CA",
+   "ROA signing & publication",
+   "auth",
+   "fact",
+   "Krill lets a resource holder operate a delegated RPKI certificate authority under one or more regional registries. The operator can create route origin authorisations through the web interface or API and delegate resources to customers.\n\nKrill signs objects and can publish them locally or use an external publication service. A validator such as Routinator retrieves those objects and checks them before sending the results to routers.",
+   [
+    "dns_krill",
+    "dns_ca",
+    "dns_paas"
+   ],
+   "NLnet Labs Krill"
+  ],
+  [
+   "dns_eu",
+   4,
+   2,
+   "EU regulation",
+   "Open Internet · NIS2",
+   "gov",
+   "fact",
+   "Regulation (EU) 2015/2120 governs open Internet access. Article 3 addresses end-user rights, equal traffic treatment and conditions for traffic management. NIS2 addresses cybersecurity obligations for covered entities, with DNS, data centre, cloud and content delivery services among the relevant sectors.",
+   [
+    293,
+    294,
+    290
+   ]
+  ],
+  [
+   "dns_pllaw",
+   5,
+   2,
+   "Polish telecom law",
+   "Electronic Communications Act",
+   "gov",
+   "fact",
+   "Poland’s Electronic Communications Act (Prawo komunikacji elektronicznej) sets the national framework for communications providers and spectrum administration. The President of UKE is the sector regulator, supported by the Office of Electronic Communications.\n\nAn operator obtains radio spectrum rights and access to infrastructure through separate processes. IP addresses and AS numbers follow the Internet registry system.",
+   [
+    292,
+    286,
+    230
+   ]
+  ],
+  [
+   "dns_repo",
+   6,
+   2,
+   "RPKI repository",
+   "Publication · RRDP / rsync",
+   "origin",
+   "fact",
+   "The RIPE NCC repository supplies resource certificates, manifests, revocation lists and route origin authorisations to validators. A validator follows the publication points in certificates and repository metadata.\n\nWith RRDP, Routinator checks an HTTPS notification and downloads a snapshot or just the changes since its last update. It can also retrieve objects via rsync from rpki.ripe.net. Routinator independently verifies the objects before sending validated payloads to routers.",
+   [
+    "dns_repo",
+    "dns_paas",
+    "dns_routinator",
+    328
+   ],
+   "rpki.ripe.net"
+  ],
+  [
+   "dns_roa",
+   7,
+   2,
+   "Origin authorisation",
+   "AS5617 · 194.204.159.0/24",
+   "rpki",
+   "observed",
+   "AS5617’s announcement of 194.204.159.0/24 was Valid because one authorisation matched both the AS and the prefix, with a maximum length of 24. A second authorisation covered the address range 194.204.128.0/18 but allowed only a /18. The router needs just one match.\n\nThe result applies to the origin and length of this route. The router still uses BGP policy to choose between paths that reach it.",
+   [
+    "dns_rovstat",
+    "dns_ris",
+    329,
+    330,
+    331
+   ]
+  ],
+  [
+   "dns_uke",
+   4,
+   3,
+   "Telecom regulator",
+   "UKE · spectrum & access",
+   "uke",
+   "fact",
+   "The President of UKE regulates Polish telecommunications and manages radio frequencies. UKE also monitors how providers deliver Internet access under EU open Internet rules.\n\nA radio permit identifies an authorised use of spectrum. To assess coverage, an engineer also needs to know which transmitters are on air and how their signals reach users.",
+   [
+    286,
+    "dns_ukeaddress",
+    290,
+    291,
+    292,
+    293
+   ]
+  ],
+  [
+   "dns_cert",
+   5,
+   3,
+   "Routing security",
+   "CERT Orange Polska · ROV",
+   "soc",
+   "fact",
+   "Route origin validation (ROV) helps limit the spread of unauthorised BGP announcements. A border router checks each BGP announcement against validated RPKI data. Its import policy can reject an unauthorised origin or a prefix more specific than the holder permits.\n\nOrange’s rollout plan covered AS5617, AS29535 and AS21395. Orange reported enabling validation on customer sessions in 2022. The FRRouting example shows how a router can apply this policy.",
+   [
+    361,
+    95,
+    365,
+    330,
+    331,
+    "records_rpl"
+   ]
+  ],
+  [
+   "dns_rov",
+   6,
+   3,
+   "Border router",
+   "BGP import · origin checks",
+   "border",
+   "example",
+   "FRRouting’s bgpd uses its RPKI module and RTRlib to receive validated prefix, maximum length and origin AS tuples from a cache such as Routinator. It checks incoming BGP routes against those tuples.\n\n• Valid · At least one authorisation matches the origin and permits the prefix length.\n• Invalid · One or more authorisations cover the prefix, but none match the route.\n• NotFound · No authorisation covers the prefix.\n\nIn this example a route map rejects Invalid announcements at import. BGP then applies its path selection rules to the remaining candidates.",
+   [
+    "dns_frr",
+    330,
+    331,
+    332,
+    305,
+    267
+   ],
+   "FRRouting · bgpd · RTRlib"
+  ],
+  [
+   "dns_validator",
+   7,
+   3,
+   "RPKI validator",
+   "Validated prefixes via RTR",
+   "rr",
+   "example",
+   "Routinator retrieves RPKI objects through RRDP or rsync. Starting from the regional registries’ trust anchors, it verifies the resource certificate chains, manifests, revocation data and signed route origin authorisations.\n\nEach validated ROA payload contains a prefix, a maximum prefix length and an origin ASN. Routinator supplies these to routers over RPKI-to-Router (RTR). Each router checks incoming BGP routes locally. A router can connect to redundant caches for availability.",
+   [
+    "dns_routinator",
+    328,
+    329,
+    332,
+    361
+   ],
+   "NLnet Labs Routinator"
+  ]
+ ],
+ "edges": [
+  [
+   "dns_rootca",
+   "dns_browser",
+   "admin",
+   "fact",
+   "Trust store",
+   "Firefox builds a chain from the website certificate to a trusted root such as ISRG Root X1 in its local store.",
+   [
+    "dns_firefox",
+    "dns_isrg",
+    380
+   ]
+  ],
+  [
+   "dns_rootca",
+   "dns_acme",
+   "admin",
+   "fact",
+   "CA path",
+   "ISRG uses its offline root key to certify intermediates. Their keys sign website certificates.",
+   [
+    "dns_isrg",
+    380
+   ]
+  ],
+  [
+   "dns_acme",
+   "dns_certbot",
+   "control",
+   "example",
+   "ACME",
+   "Certbot requests a certificate through ACME. After validating domain control, Let’s Encrypt returns the certificate and intermediate chain.",
+   [
+    "dns_certbot",
+    "dns_isrg",
+    381
+   ]
+  ],
+  [
+   "dns_browser",
+   "dns_stub",
+   "dns",
+   "example",
+   "OS lookup",
+   "Firefox can pass a hostname to the operating system resolver or send an encrypted query directly to a DNS provider.",
+   [
+    369,
+    372
+   ]
+  ],
+  [
+   "dns_stub",
+   "dns_public",
+   "dns",
+   "example",
+   "DoH / DoT",
+   "A client may choose Quad9 directly, including https://dns.quad9.net/dns-query or DNS over TLS at dns.quad9.net.",
+   [
+    273,
+    371,
+    372
+   ]
+  ],
+  [
+   "dns_stub",
+   "dns_unbound",
+   "dns",
+   "example",
+   "Local DNS",
+   "The stub sends a recursive query to a local Unbound instance, which can answer from cache or follow referrals.",
+   [
+    275,
+    367
+   ]
+  ],
+  [
+   "dns_stub",
+   "dns_orange",
+   "dns",
+   "example",
+   "DNS",
+   "The stub sends a recursive query to 194.204.159.1. Orange’s resolver returns the result once it has an answer.",
+   [
+    "dns_opl",
+    367,
+    368
+   ]
+  ],
+  [
+   "dns_orange",
+   "dns_kroot",
+   "dns",
+   "example",
+   "Root NS",
+   "The resolver can prime its root server list by asking K-root for the root NS set. A separate query obtains the referral to .pl.",
+   [
+    "dns_prime",
+    231,
+    233,
+    374
+   ]
+  ],
+  [
+   "dns_orange",
+   "dns_pl",
+   "dns",
+   "example",
+   "Referral",
+   "The resolver follows a .pl referral and queries a-dns.pl. The authority can return delegated nameserver records plus available glue, and DNSSEC material when requested.",
+   [
+    233,
+    "dns_glue",
+    367,
+    "dns_validate"
+   ]
+  ],
+  [
+   "dns_orange",
+   "dns_kirdan",
+   "dns",
+   "example",
+   "Child NS",
+   "The resolver uses the glue address 195.187.244.8 to ask kirdan.nask.pl for the authoritative NS records at the apex of nask.pl.",
+   [
+    "dns_nask",
+    367,
+    "dns_glue"
+   ]
+  ],
+  [
+   "dns_orange",
+   "dns_tpnet",
+   "dns",
+   "example",
+   "Alternate NS",
+   "The resolver can choose ns.tpnet.pl instead of kirdan.nask.pl. It first needs an address for ns.tpnet.pl.",
+   [
+    "dns_nask",
+    367
+   ]
+  ],
+  [
+   "dns_ksk",
+   "dns_kroot",
+   "control",
+   "fact",
+   "Root keys",
+   "K-root serves the signed root DNSKEY set. The resolver checks it using a locally configured trust anchor.",
+   [
+    "dns_ksk",
+    231,
+    235,
+    "dns_validate"
+   ]
+  ],
+  [
+   "dns_ksk",
+   "dns_pl",
+   "control",
+   "standard",
+   "DS chain",
+   "A validated root DNSKEY set enables checking the parent DS for .pl and authenticating the .pl DNSKEY set. The resolver performs these checks.",
+   [
+    233,
+    235,
+    "dns_validate"
+   ]
+  ],
+  [
+   "dns_nask",
+   "dns_pl",
+   "admin",
+   "fact",
+   ".pl NS",
+   "NASK manages the .pl registry. The a-dns.pl server answers queries for the .pl zone.",
+   [
+    233
+   ]
+  ],
+  [
+   "dns_nask",
+   "dns_rdap",
+   "admin",
+   "fact",
+   "Registry",
+   "NASK publishes domain registration records using RDAP over HTTPS.",
+   [
+    288,
+    233
+   ]
+  ],
+  [
+   "dns_rdap",
+   "dns_signed",
+   "admin",
+   "observed",
+   "DS listed",
+   "The dns.pl delegation includes DS records with key tags 9575 and 1262. A validator can match their digests against the child’s DNSKEY records.",
+   [
+    "dns_dpl",
+    288,
+    "dns_validate"
+   ]
+  ],
+  [
+   "dns_rdap",
+   "dns_tpnet",
+   "admin",
+   "observed",
+   "NS listed",
+   "The nask.pl registration names ns.tpnet.pl as one of five authoritative servers for the domain.",
+   [
+    "dns_nask",
+    288
+   ]
+  ],
+  [
+   "dns_ietf",
+   "dns_iana",
+   "admin",
+   "standard",
+   "Registries",
+   "IETF specifications define parameters and registry procedures. IANA maintains the corresponding registries.",
+   [
+    "dns_registry",
+    236,
+    243,
+    244,
+    245
+   ]
+  ],
+  [
+   "dns_iana",
+   "dns_nask",
+   "admin",
+   "fact",
+   "Delegate",
+   "The .pl delegation assigns management of Poland’s country-code domain to NASK.",
+   [
+    234,
+    233
+   ]
+  ],
+  [
+   "dns_iana",
+   "dns_regions",
+   "admin",
+   "fact",
+   "Allocation",
+   "IANA allocates number resource pools to regional registries under global policies.",
+   [
+    230,
+    237,
+    238,
+    239,
+    257
+   ]
+  ],
+  [
+   "dns_regions",
+   "dns_ripe",
+   "admin",
+   "fact",
+   "Europe",
+   "RIPE NCC administers Internet number resources for a region that includes Poland.",
+   [
+    230,
+    257,
+    "dns_member"
+   ]
+  ],
+  [
+   "dns_ripe",
+   "dns_holder",
+   "admin",
+   "fact",
+   "LIR",
+   "Orange Polska serves as a Local Internet Registry in the RIPE NCC region and operates AS5617.",
+   [
+    "dns_member",
+    "dns_as",
+    263,
+    264
+   ]
+  ],
+  [
+   "dns_ripe",
+   "dns_hosted",
+   "admin",
+   "fact",
+   "Hosted CA",
+   "RIPE NCC can host a resource holder’s CA, managing its keys and publishing signed objects.",
+   [
+    "dns_ca",
+    265,
+    266
+   ]
+  ],
+  [
+   "dns_holder",
+   "dns_roa",
+   "control",
+   "observed",
+   "Origin",
+   "AS5617 originated 194.204.159.0/24, which contains the resolver at 194.204.159.1. A matching route origin authorisation permitted that /24.",
+   [
+    "dns_ris",
+    "dns_risdoc",
+    "dns_rovstat"
+   ]
+  ],
+  [
+   "dns_krill",
+   "dns_repo",
+   "control",
+   "example",
+   "Publish",
+   "A delegated CA may use RIPE NCC’s publication service. Delegated and hosted CAs can publish via separate repositories.",
+   [
+    "dns_krill",
+    "dns_paas",
+    "dns_ca"
+   ]
+  ],
+  [
+   "dns_hosted",
+   "dns_repo",
+   "control",
+   "fact",
+   "Publish",
+   "The hosted CA publishes resource certificates and signed objects through RIPE NCC infrastructure.",
+   [
+    "dns_ca",
+    "dns_repo"
+   ]
+  ],
+  [
+   "dns_repo",
+   "dns_validator",
+   "control",
+   "example",
+   "RRDP / rsync",
+   "Routinator downloads signed objects from publication points using RRDP or rsync and checks the updates locally.",
+   [
+    "dns_repo",
+    "dns_routinator"
+   ]
+  ],
+  [
+   "dns_roa",
+   "dns_validator",
+   "control",
+   "example",
+   "Validate",
+   "In this example Routinator verifies the signed authorisation for AS5617 and converts it into a payload for 194.204.159.0/24 with maximum length 24.",
+   [
+    "dns_rovstat",
+    329,
+    "dns_routinator"
+   ]
+  ],
+  [
+   "dns_validator",
+   "dns_rov",
+   "control",
+   "example",
+   "RTR",
+   "The router opens an RTR session to the cache. The cache supplies validated payloads and sends subsequent changes.",
+   [
+    "dns_routinator",
+    "dns_frr",
+    332
+   ]
+  ],
+  [
+   "dns_eu",
+   "dns_uke",
+   "admin",
+   "fact",
+   "Neutrality",
+   "The President of UKE monitors compliance with the EU open Internet rules and publishes the national report.",
+   [
+    290,
+    293
+   ]
+  ],
+  [
+   "dns_pllaw",
+   "dns_uke",
+   "admin",
+   "fact",
+   "Mandate",
+   "Polish law defines the national framework within which the independent President of UKE performs regulatory duties.",
+   [
+    286,
+    292
+   ]
+  ],
+  [
+   "dns_ietf",
+   "dns_bodies",
+   "admin",
+   "fact",
+   "Liaison",
+   "The IETF and IEEE 802 coordinate changes where Internet protocols depend on link-layer standards.",
+   [
+    "dns_ieee"
+   ]
+  ],
+  [
+   "dns_cert",
+   "dns_rov",
+   "admin",
+   "example",
+   "ROV model",
+   "An FRRouting route map can implement this policy by rejecting incoming BGP routes with an Invalid origin validation result.",
+   [
+    361,
+    95,
+    "dns_frr"
+   ]
+  ]
+ ],
+ "boxes": [
+  [
+   0,
+   0,
+   4,
+   1,
+   "Web certificates · issuance and TLS verification",
+   "group"
+  ],
+  [
+   0,
+   1,
+   4,
+   3,
+   "DNS resolution · resolvers, delegation and authoritative servers",
+   "group"
+  ],
+  [
+   4,
+   0,
+   2,
+   2,
+   "Protocol standards & registries",
+   "group"
+  ],
+  [
+   4,
+   2,
+   2,
+   2,
+   "Telecoms regulation & routing security",
+   "group"
+  ],
+  [
+   6,
+   0,
+   2,
+   4,
+   "IP address allocation & BGP origin validation",
+   "group"
+  ]
+ ],
+ "routes": [
+  [
+   "Cold DNS · nask.pl NS",
+   "dns_stub dns_orange dns_kroot dns_orange dns_kroot dns_orange dns_pl dns_orange dns_kirdan dns_orange dns_stub",
+   "With an empty cache, the Orange resolver refreshes its root server list, then asks K-root for the .pl delegation. It asks a-dns.pl for nask.pl and uses the glue address to reach kirdan.nask.pl. That server supplies the authoritative NS records, which the resolver returns to the client. DNSSEC checks and retries can add more queries."
+  ],
+  [
+   "DNS · warm cache hit",
+   "dns_stub dns_orange dns_stub",
+   "A second client asks for the same records before their time to live (TTL) expires. The Orange resolver returns the cached answer with the remaining TTL and skips the root, .pl and nask.pl queries."
+  ],
+  [
+   "RPKI · published objects to BGP policy",
+   "dns_hosted dns_repo dns_validator dns_rov",
+   "In this example RIPE NCC’s hosted CA signs and publishes route origin authorisations. Routinator verifies them and sends the allowed prefixes, lengths and origin ASNs to FRRouting over RTR. The bgpd process can then reject Invalid announcements as they arrive."
+  ]
+ ]
+}

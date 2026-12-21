@@ -1,0 +1,1141 @@
+{
+  "title": "Hosting & content delivery",
+  "subtitle": "Web servers, email, video caches, data centres and research networks",
+  "sources": {
+    "hosting_tpix": [
+      "Orange Polska",
+      "TPIX participant list",
+      "https://hurt-orange.pl/tpix/uczestnicy-tpix/",
+      "The AS24940 and AS13335 rows give their public TPIX interfaces and peering policies."
+    ],
+    "hosting_peers": [
+      "Hetzner",
+      "Backbone, transit and private peers",
+      "https://www.hetzner.com/unternehmen/rechenzentrum/",
+      "Lists TPIX in Warsaw, transit by metro, and Cloudflare private peering including Frankfurt."
+    ],
+    "hosting_backbone": [
+      "Hetzner",
+      "Data centres and connection",
+      "https://docs.hetzner.com/general/infrastructure-and-availability/data-centers-and-connection/",
+      "The operator publishes its German backbone triangle and a sample route through NBG1 and FSN1-DC3."
+    ],
+    "hosting_webtest": [
+      "Hetzner",
+      "FSN1 public download endpoint",
+      "https://fsn1-speed.hetzner.com/",
+      "Names the Falkenstein service and files offered to visitors."
+    ],
+    "hosting_ax": [
+      "Hetzner",
+      "AX102 at Falkenstein",
+      "https://www.hetzner.com/pressroom/new-amd-ryzen-7950-server/",
+      "The April 2023 design combines a Ryzen 9 7950X3D, ECC RAM and a pair of NVMe drives."
+    ],
+    "hosting_axspec": [
+      "Hetzner",
+      "AX102 technical data",
+      "https://www.hetzner.com/dedicated-rootserver/ax102/",
+      "Published port speed, processor, ECC memory and storage options."
+    ],
+    "hosting_cfmap": [
+      "Cloudflare",
+      "Global network map",
+      "https://www.cloudflare.com/network/",
+      "Lists Warsaw and Frankfurt as Cloudflare locations."
+    ],
+    "hosting_cfhw": [
+      "Cloudflare",
+      "Generation 12 servers",
+      "https://blog.cloudflare.com/gen-12-servers/",
+      "The 2024 deployment article describes processor, memory channels, NVMe, network cards and power supplies."
+    ],
+    "hosting_cfproxy": [
+      "Cloudflare",
+      "How Pingora connects to origins",
+      "https://blog.cloudflare.com/how-we-built-pingora-the-proxy-that-connects-cloudflare-to-the-internet/",
+      "Describes the Rust HTTP proxy and upstream connection reuse."
+    ],
+    "hosting_cflog": [
+      "Cloudflare",
+      "Diagnosing requests with Tiered Cache",
+      "https://developers.cloudflare.com/cache/troubleshooting/investigating-tiered-cache-latency/",
+      "Documents lower and upper tier roles, common outcomes and log fields."
+    ],
+    "hosting_ng": [
+      "NGINX",
+      "Static files and proxying",
+      "https://nginx.org/en/docs/beginners_guide.html",
+      "NGINX can serve resources directly or proxy requests to an application."
+    ],
+    "hosting_gun": [
+      "Gunicorn",
+      "Deploying behind NGINX",
+      "https://gunicorn.org/deploy/",
+      "Provides a deployment with a Unix socket between NGINX and Gunicorn."
+    ],
+    "hosting_wsgi": [
+      "Gunicorn",
+      "Python application server",
+      "https://gunicorn.org/",
+      "Describes Python web application interfaces and worker options."
+    ],
+    "hosting_pg": [
+      "PostgreSQL",
+      "Architectural fundamentals",
+      "https://www.postgresql.org/docs/current/tutorial-arch.html",
+      "Client processes connect to the database server, which manages files and queries."
+    ],
+    "hosting_wal": [
+      "PostgreSQL",
+      "Write-ahead logging",
+      "https://www.postgresql.org/docs/current/wal-intro.html",
+      "WAL, crash recovery and point-in-time recovery from a base backup and archived logs."
+    ],
+    "hosting_google": [
+      "Google",
+      "Gmail client endpoints and TLS",
+      "https://developers.google.com/workspace/gmail/imap/imap-smtp",
+      "Authenticated client submission uses smtp.gmail.com on port 465 or 587."
+    ],
+    "hosting_fmnames": [
+      "Fastmail",
+      "Server names and ports",
+      "https://www.fastmail.com/help/articles/1500000278342/",
+      "Fastmail publishes imap.fastmail.com on TCP 993 with implicit TLS."
+    ],
+    "hosting_fmmx": [
+      "Fastmail",
+      "MX records for a hosted domain",
+      "https://www.fastmail.com/help/articles/1500000280261/",
+      "Fastmail lists the two public mail exchangers for its default custom domain setup."
+    ],
+    "hosting_fmstore": [
+      "Fastmail",
+      "Storage architecture",
+      "https://www.fastmail.com/help/articles/1500000278242/",
+      "Describes 2U storage nodes, isolated Cyrus instances, ZFS, the NGINX proxy, replication and failover."
+    ],
+    "hosting_fmcyrus": [
+      "Fastmail",
+      "Cyrus and open source",
+      "https://www.fastmail.com/company/open-source/",
+      "Explains Cyrus server software for mail, contacts and calendars."
+    ],
+    "hosting_sub": [
+      "RFC Editor",
+      "RFC 6409 · Message submission",
+      "https://www.rfc-editor.org/rfc/rfc6409.html",
+      "Separates authenticated submission from relay."
+    ],
+    "hosting_tls": [
+      "RFC Editor",
+      "RFC 8314 · TLS for email clients",
+      "https://www.rfc-editor.org/rfc/rfc8314.html",
+      "Specifies implicit TLS for submission and mail access."
+    ],
+    "hosting_starttls": [
+      "RFC Editor",
+      "RFC 3207 · SMTP STARTTLS",
+      "https://www.rfc-editor.org/rfc/rfc3207.html",
+      "Defines the SMTP extension that negotiates TLS on an existing connection."
+    ],
+    "hosting_sts": [
+      "RFC Editor",
+      "RFC 8461 · MTA-STS",
+      "https://www.rfc-editor.org/rfc/rfc8461.html",
+      "A destination domain may publish TLS expectations for sending mail servers."
+    ],
+    "hosting_fill": [
+      "Netflix",
+      "Open Connect fill patterns",
+      "https://openconnect.zendesk.com/hc/en-us/articles/360035618071-Fill-patterns",
+      "Documents scheduled fill, peer and tier fill, bandwidth budgets and exceptional events."
+    ],
+    "hosting_fr": [
+      "Equinix",
+      "Frankfurt FR5",
+      "https://www.equinix.com/data-centers/europe-colocation/germany-colocation/frankfurt-data-centers/fr5",
+      "Confirms Kleyerstrasse 90 and facility resilience specifications."
+    ],
+    "hosting_dc": [
+      "Equinix",
+      "Washington metro DC2",
+      "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/washington-dc-data-centers/dc2",
+      "Locates DC2 in Ashburn, Virginia and states the facility specifications."
+    ],
+    "hosting_ixmap": [
+      "Equinix",
+      "Internet Exchange product availability",
+      "https://docs.equinix.com/internet-exchange/ix-availability/",
+      "Lists metro facilities and IX port classes, including WA1, FR5 and DC2."
+    ],
+    "hosting_ixinfo": [
+      "Equinix",
+      "Internet Exchange technical FAQ",
+      "https://docs.equinix.com/internet-exchange/ix-faq/",
+      "Describes cross-connects, Metro Connect, switching, peering and route servers."
+    ],
+    "hosting_eqports": [
+      "Equinix",
+      "Fabric port types and availability",
+      "https://docs.equinix.com/fabric/port-interface-availability/",
+      "Lists Fabric availability for Warsaw, Frankfurt and the Washington metro."
+    ],
+    "hosting_dci": [
+      "Equinix",
+      "Fabric data centre interconnect",
+      "https://docs.equinix.com/fabric/fabric-dci/",
+      "Describes the EVPL and EPL service options and inter-metro transport."
+    ],
+    "hosting_cab": [
+      "Equinix",
+      "Secure Cabinet Express",
+      "https://docs.equinix.com/colocation/secure-cabinet-express/colo-secure-cabinet-express/",
+      "Illustrates a cabinet demarcation with a fibre panel and the A and Z ends of a cross-connect."
+    ],
+    "hosting_tb": [
+      "Fastmail",
+      "Setting up Thunderbird",
+      "https://www.fastmail.com/help/articles/360058753054/how-to-set-up-thunderbird/",
+      "Documents Mozilla Thunderbird as a client of Fastmail’s IMAP service."
+    ],
+    "hosting_k": [
+      "FreeBSD Foundation",
+      "Netflix engineering case study",
+      "https://freebsdfoundation.org/wp-content/uploads/2024/04/netflix-CASE-STUDY.pdf#page=4",
+      "Illustrates memory and PCIe bandwidth, data movement and kernel TLS in a separate Netflix performance study."
+    ],
+    "hosting_plix": [
+      "Equinix",
+      "Equinix EMEA · Poland",
+      "https://www.equinix.com/about/leadership/emea",
+      "The Poland managing director profile confirms PLIX as the former name of Equinix Internet Exchange in Warsaw."
+    ],
+    "hosting_ris": [
+      "RIPE NCC · RIPE RIS",
+      "213.239.192.0/18 · 19 Dec 2026 at 08:00 UTC",
+      "https://stat.ripe.net/data/bgp-state/data.json?resource=213.239.192.0%2F18&timestamp=2026-12-19T08%3A00%3A00",
+      "The archived RRC01 views from AS3320 and AS1299 show adjacent AS24940 for this covering prefix."
+    ],
+    "hosting_state": [
+      "RIPE NCC",
+      "BGP State · RIB reconstruction",
+      "https://stat.ripe.net/docs/data-api/api-endpoints/bgp-state.html",
+      "Explains the timestamp, route collector and source fields, prefix and AS path."
+    ],
+    "hosting_ipc": [
+      "Linux man-pages",
+      "unix(7) · local IPC",
+      "https://man7.org/linux/man-pages/man7/unix.7.html",
+      "AF_UNIX transports local messages between processes on the same host. There is no intervening Ethernet or routed network."
+    ],
+    "hosting_pgipc": [
+      "PostgreSQL",
+      "Local Unix-domain socket settings",
+      "https://www.postgresql.org/docs/current/runtime-config-connection.html#GUC-UNIX-SOCKET-DIRECTORIES",
+      "The server can listen on Unix-domain sockets. Directory access, peer authentication and database roles are separate controls."
+    ]
+  },
+  "boxes": [
+    [
+      0,
+      0,
+      2,
+      2,
+      "AS24940  ·  Hetzner backbone",
+      "as"
+    ],
+    [
+      2,
+      0,
+      4,
+      1,
+      "AS13335  ·  Cloudflare",
+      "as"
+    ],
+    [
+      2,
+      1,
+      3,
+      1,
+      "AS24940  ·  Web origin, application and database on one host",
+      "as"
+    ],
+    [
+      5,
+      1,
+      1,
+      1,
+      "AS24940  ·  Frankfurt",
+      "as"
+    ],
+    [
+      0,
+      2,
+      6,
+      1,
+      "Gmail to Fastmail  ·  submission, transfer & mailbox access",
+      "group"
+    ],
+    [
+      0,
+      3,
+      6,
+      1,
+      "Netflix Open Connect  ·  steering, streaming & cache fill",
+      "group"
+    ],
+    [
+      0,
+      4,
+      6,
+      1,
+      "Equinix  ·  colocation, exchange ports and private circuits",
+      "group"
+    ]
+  ],
+  "nodes": [
+    [
+      "hosting_waw",
+      0,
+      0,
+      "Peering router",
+      "Hetzner · TPIX Warsaw",
+      "border",
+      "fact",
+      "Hetzner connects AS24940 to TPIX in Warsaw at 100 Gb/s. Its router uses 195.149.234.109 and 2001:7f8:27::2:4940:1 on the open-peering LAN to exchange routes with peers. A browser sends packets to the web service’s IP address. The peering interface can serve as the next hop on the way there.\n\nWhich traffic crosses this interface depends on the prefixes the networks advertise and the routes their routers select. Many flows share the port’s capacity.",
+      [
+        "hosting_tpix",
+        "hosting_peers",
+        320
+      ]
+    ],
+    [
+      "hosting_nbg",
+      1,
+      0,
+      "Nuremberg core",
+      "Hetzner · backbone",
+      "core",
+      "fact",
+      "Nuremberg connects two sides of Hetzner’s backbone triangle, one toward Frankfurt and the other toward Falkenstein. In a sample traceroute through Core-Backbone, core11.nbg1.hetzner.com (213.239.229.161) answers at hop 8. Hetzner uses Juniper EX core switches in its data centres.\n\nThe prefix 213.239.192.0/18 covers this interface and core22.fsn1 in Falkenstein. Two BGP announcements at RRC01 show different routes to that same prefix.\n\n195.66.224.137 → 3320 3320 3320 24940\n195.66.227.163 → 1299 24940 24940 24940\n\nThe repeated AS numbers are prepends. These paths describe reachability from the peers’ perspectives on 19 December 2026 at 08:00 UTC. Orange chooses its own route.",
+      [
+        "hosting_backbone",
+        "hosting_peers",
+        "hosting_ris",
+        "hosting_state",
+        305
+      ],
+      "core11.nbg1 · 213.239.229.161"
+    ],
+    [
+      "hosting_fsn",
+      1,
+      1,
+      "Falkenstein core",
+      "Hetzner · data centre",
+      "core",
+      "fact",
+      "At Falkenstein the path turns from the intercity backbone toward data centre DC3. In the sample traceroute, core22.fsn1.hetzner.com (213.239.245.213) answers at hop 9, followed by ex9k2.dc3.fsn1.hetzner.com (213.239.229.246). The sequence shows the transition to the data centre network. Several optical spans can lie between consecutive IP hops.\n\nHetzner’s data centre parks use two power paths, N+1 uninterruptible power and diesel generators to keep equipment running during a mains outage.",
+      [
+        "hosting_backbone"
+      ],
+      "core22.fsn1 · 213.239.245.213"
+    ],
+    [
+      "hosting_web",
+      0,
+      1,
+      "Download server",
+      "Falkenstein · HTTPS",
+      "web",
+      "fact",
+      "The Falkenstein download service at fsn1-speed.hetzner.com offers 100MB.bin and 1GB.bin over HTTPS. A client resolves the name, selects an address and negotiates a secure connection before requesting a file. The same service name can point to different servers over time.\n\nThe protocol negotiated by the endpoints determines the transport. HTTP/2 commonly runs over TLS and TCP. HTTP/3 carries HTTP streams over QUIC and UDP.",
+      [
+        "hosting_webtest",
+        "hosting_backbone",
+        354,
+        356,
+        357,
+        358,
+        375,
+        378
+      ],
+      "fsn1-speed.hetzner.com"
+    ],
+    [
+      "hosting_cf",
+      2,
+      0,
+      "Anycast ingress",
+      "Cloudflare · Warsaw",
+      "border",
+      "fact",
+      "A proxied website can resolve to a shared Cloudflare anycast address. BGP policy directs the visitor to one of Cloudflare’s sites, which may be Warsaw. The address the browser uses belongs to the website’s service.\n\nAt TPIX, AS13335 uses separate exchange interfaces for peering by agreement. Their IPv4 addresses are 195.149.232.128 and 195.149.233.103. Their IPv6 addresses are 2001:7f8:27::1:3335:1 and 2001:7f8:27::1:3335:2.",
+      [
+        "hosting_cfmap",
+        "hosting_tpix",
+        172,
+        359
+      ]
+    ],
+    [
+      "hosting_cdn",
+      3,
+      0,
+      "Edge cache",
+      "Local lookup · lower tier",
+      "cdn",
+      "fact",
+      "A Cloudflare edge server terminates the client connection, computes a cache key and checks whether it can reuse the response. A fresh hit lets the edge reply immediately. Expiry, validation and bypass rules can trigger a request to an upper tier or the origin.\n\nCloudflare’s Gen 12 server design packs a 96-core AMD EPYC 9684X, 384 GB of DDR5 across 12 channels and two 7.68 TB E1.S NVMe drives into 2U. Dual 25 GbE links use an Intel E810-XXVDA2 or Mellanox ConnectX-6 Lx adapter. Two 800 W supplies power the system. This is a fleet design example for the Warsaw scenario.",
+      [
+        166,
+        376,
+        "hosting_cfhw",
+        "hosting_cflog"
+      ],
+      "Cloudflare Gen 12 · fleet example · AMD EPYC 9684X"
+    ],
+    [
+      "hosting_tier",
+      4,
+      0,
+      "Upper-tier cache",
+      "Frankfurt · origin shield",
+      "shield",
+      "example",
+      "Smart Tiered Cache uses connectivity and latency to the origin to select an upper tier. In this example a Warsaw edge miss goes to Frankfurt. A hit there fills the Warsaw cache and saves a trip to the German origin.\n\nIf both tiers miss, the upper tier sends a new request to the origin. Pingora, Cloudflare’s HTTP proxy written in Rust, can reuse an existing upstream connection. To follow a cache fill in logs, compare EdgeColoCode for the lower tier with UpperTierColoID for the upper tier.",
+      [
+        166,
+        "hosting_cfmap",
+        "hosting_cflog",
+        "hosting_cfproxy"
+      ],
+      "Cloudflare Tiered Cache · Pingora"
+    ],
+    [
+      "hosting_pni",
+      5,
+      0,
+      "Private peering",
+      "Cloudflare · Frankfurt",
+      "border",
+      "fact",
+      "Cloudflare and Hetzner exchange traffic directly over private peering in Frankfurt. Hetzner’s aggregate capacity entry for this connection is 1,200 Gb/s, shared across traffic using the interconnect.\n\nWhen a cache miss reaches the upper tier, the proxy opens or reuses a separate connection to the origin. The origin prefix and routing policy determine whether that request crosses this peering link.",
+      [
+        "hosting_peers",
+        "hosting_cfmap",
+        "hosting_cfproxy"
+      ]
+    ],
+    [
+      "hosting_fra",
+      5,
+      1,
+      "Border router",
+      "Hetzner · Frankfurt",
+      "border",
+      "fact",
+      "Hetzner’s Frankfurt border connects AS24940 to Cloudflare by private peering. Other routes can enter through DE-CIX or transit providers. From Frankfurt, Hetzner’s backbone reaches Falkenstein and Nuremberg.\n\nA packet can pass through several cities and routers inside AS24940 while the BGP path shows only one AS hop for Hetzner.",
+      [
+        "hosting_peers",
+        "hosting_backbone",
+        305
+      ]
+    ],
+    [
+      "hosting_nginx",
+      4,
+      1,
+      "Origin web server",
+      "TLS · reverse proxy",
+      "origin",
+      "example",
+      "NGINX terminates TLS from the upstream proxy, serves static files and forwards dynamic requests to Gunicorn. In this example the customer runs NGINX, the Python application and PostgreSQL on one rented Linux server in Falkenstein.\n\nThe AX102 launch configuration pairs a 16-core, 32-thread AMD Ryzen 9 7950X3D with 128 GB of DDR5 ECC, two 1.92 TB Gen4 NVMe drives and a 1 Gb/s uplink. Mirroring the drives leaves about 1.92 TB before formatting and overhead. Recovering a deleted file still requires a separate backup.",
+      [
+        "hosting_ax",
+        "hosting_axspec",
+        "hosting_ng",
+        "hosting_gun",
+        358
+      ],
+      "NGINX on AX102 · AMD Ryzen 9 7950X3D"
+    ],
+    [
+      "hosting_app",
+      3,
+      1,
+      "Application server",
+      "WSGI · local socket",
+      "app",
+      "example",
+      "Gunicorn accepts HTTP requests from NGINX over a Unix-domain socket on the AX102. A Python worker runs the WSGI application, queries PostgreSQL if needed and builds the response. These calls stay on the Linux host.\n\nA cacheable response can fill both the upper and lower tiers. Personalised pages need explicit cache rules to keep private state separate. A worker timeout can cause an HTTP error even when every network link is healthy.",
+      [
+        "hosting_gun",
+        "hosting_wsgi",
+        375,
+        376
+      ],
+      "Gunicorn · Python"
+    ],
+    [
+      "hosting_sql",
+      2,
+      1,
+      "Database server",
+      "Local socket · recovery log",
+      "db",
+      "example",
+      "The application opens a database session to a separate PostgreSQL process. Here both processes run on the AX102 and use a local socket. The public website needs no public database endpoint.\n\nPostgreSQL records changes in its write-ahead log before writing corresponding database pages. Recovery replays log records after a crash. A separate base backup and archived logs enable recovery to a chosen point. The single-host design shares CPU, power and storage failure risks across all three services.",
+      [
+        "hosting_pg",
+        "hosting_wal",
+        "hosting_ax"
+      ],
+      "PostgreSQL · WAL + NVMe"
+    ],
+    [
+      "hosting_submit",
+      0,
+      2,
+      "Mail submission",
+      "Gmail · authenticated SMTP",
+      "web",
+      "fact",
+      "A mail client submits outgoing messages to smtp.gmail.com. It can start TLS immediately on TCP 465 or issue STARTTLS over TCP 587, then authenticate and send the message. Gmail queues the message for a separate SMTP connection to the recipient domain’s mail exchanger.\n\nThe SMTP envelope carries routing addresses. The From field belongs to the message headers and can differ from the envelope return address.",
+      [
+        "hosting_google",
+        "hosting_sub",
+        "hosting_tls",
+        382,
+        384
+      ],
+      "smtp.gmail.com · TCP 465 or 587"
+    ],
+    [
+      "hosting_mta",
+      1,
+      2,
+      "Outbound queue",
+      "Gmail · SMTP relay",
+      "order",
+      "example",
+      "A sending mail transfer agent looks up the recipient domain’s MX records and tries lower preference values first. It resolves the chosen exchanger to an IP address, connects on TCP 25 and transfers the envelope and message.\n\nThe queue lets Gmail retry after a temporary refusal without asking the sender’s client to resubmit. A permanent refusal can trigger a delivery report.",
+      [
+        382,
+        "hosting_google",
+        "hosting_sub",
+        "hosting_fmmx"
+      ]
+    ],
+    [
+      "hosting_mx",
+      2,
+      2,
+      "Mail exchanger",
+      "Fastmail · inbound SMTP",
+      "web",
+      "fact",
+      "Fastmail’s standard custom-domain setup sends mail to in1-smtp.messagingengine.com at preference 10, with in2-smtp.messagingengine.com at preference 20 as a fallback. Each name can resolve to several addresses.\n\nSMTP delivery typically uses TCP 25. STARTTLS can secure this hop. When the destination publishes MTA-STS and the sender enforces it, delivery must meet that policy. Once the MX accepts a message, the receiving system takes responsibility for filtering and mailbox delivery.",
+      [
+        "hosting_fmmx",
+        382,
+        "hosting_starttls",
+        "hosting_sts"
+      ],
+      "in1-smtp.messagingengine.com"
+    ],
+    [
+      "hosting_store",
+      3,
+      2,
+      "Mailbox storage",
+      "Fastmail · replication",
+      "storage",
+      "fact",
+      "Fastmail runs up to 100 independently managed Cyrus instances on a 2U storage server. Each instance has a ZFS dataset with native encryption and a RAM filesystem for recent search indexes. A mailbox store normally spans three slots, one active and two replicas.\n\nCyrus logs which mailboxes changed. A sync process compares state with each replica and propagates the changes. A planned migration can wait for synchronisation. A sudden failure can leave the newest changes on the failed primary.",
+      [
+        "hosting_fmstore",
+        "hosting_fmcyrus"
+      ],
+      "Cyrus · 2U nodes · NVMe slots · ZFS"
+    ],
+    [
+      "hosting_imap",
+      4,
+      2,
+      "Mailbox access",
+      "Fastmail · IMAP over TLS",
+      "gateway",
+      "fact",
+      "An IMAP client connects to imap.fastmail.com on TCP 993 and starts TLS before authenticating. Fastmail’s NGINX frontend uses a Perl library to locate the active Cyrus instance. The public name stays stable when a mailbox moves to another server.\n\nIMAP synchronises folders, messages and flags across devices. SMTP handles outgoing mail. Fastmail also supports JMAP for application access.",
+      [
+        "hosting_fmnames",
+        "hosting_fmstore",
+        "hosting_fmcyrus",
+        383,
+        "hosting_tls"
+      ],
+      "imap.fastmail.com · NGINX · TCP 993"
+    ],
+    [
+      "hosting_reader",
+      5,
+      2,
+      "Mail client",
+      "Mailbox synchronisation",
+      "app",
+      "example",
+      "A recipient’s Mozilla Thunderbird client opens its own IMAP session to Fastmail. The mail reader requests folder and message changes and can cache them locally. SMTP carriage from the sending domain finished earlier. These are separate connections, which can run minutes or days apart.\n\nThe client may be behind a residential gateway, carrier NAT or enterprise firewall. Outbound access to IMAP does not require opening an inbound mail server at home.",
+      [
+        "hosting_tb",
+        "hosting_fmnames",
+        383,
+        340
+      ],
+      "Mozilla Thunderbird"
+    ],
+    [
+      "hosting_steering",
+      0,
+      3,
+      "Cache selection",
+      "Netflix · playback control",
+      "cloudgw",
+      "fact",
+      "Netflix’s playback control service returns candidate Open Connect Appliances (OCAs) that can serve the requested file. It considers file availability, appliance health, load and subscriber routes. The ranking favours more specific subscriber prefixes, then compares AS path length, adjusted BGP MED and geographical distance. Deployment policies can override that order.\n\nThe player uses the resulting candidates to request media. The ISP’s routers choose the path to the selected appliance using their own forwarding tables.",
+      [
+        162,
+        163
+      ],
+      "Netflix Open Connect · AWS"
+    ],
+    [
+      "hosting_tv",
+      1,
+      3,
+      "Video player",
+      "Netflix · adaptive playback",
+      "app",
+      "example",
+      "The application obtains instructions for a title and starts fetching audio and video from an eligible appliance. The player can change representation according to conditions such as buffered media and throughput. The playback control session and the much larger media transfers may end at different networks.\n\nA particular title, device, codec or account may need other services. An embedded cache can shorten a video delivery path without localising login, licence or other application traffic.",
+      [
+        161,
+        162,
+        163,
+        389
+      ]
+    ],
+    [
+      "hosting_subscriber",
+      2,
+      3,
+      "ISP cache router",
+      "Subscriber routes · media",
+      "pe",
+      "example",
+      "The ISP router advertises subscriber prefixes to the embedded Open Connect Appliance over BGP. Once Netflix selects that appliance, the router forwards video requests and responses between the player and the local cache.\n\nThe ISP provides rack space, power and connectivity. Netflix supplies equipment to qualifying partners and manages the appliance. Local delivery can reduce external traffic even when a fixed transit commitment keeps the monthly bill unchanged.",
+      [
+        161,
+        162,
+        163,
+        397
+      ]
+    ],
+    [
+      "hosting_oca",
+      3,
+      3,
+      "Video cache",
+      "Netflix · local delivery",
+      "cache",
+      "fact",
+      "A Netflix Storage OCA serves video from flash inside the ISP network. FreeBSD runs NGINX for HTTP delivery and BIRD for BGP. Video bytes move from flash through memory to the network card. BIRD supplies routing information for appliance selection.\n\nThe 2U Storage OCA design uses an AMD processor on a Tyan board, Micron memory and up to 120 TB of raw Kioxia or Micron solid-state storage. Network options include six aggregated 10 Gb/s links or up to two 100 Gb/s interfaces from Mellanox or Broadcom. The faster configuration targets about 200 Gb/s. Redundant hot-swappable supplies support a peak draw of roughly 400 W.\n\nA separate FreeBSD performance study explores how memory and PCIe bandwidth affect delivery at 400 Gb/s.",
+      [
+        161,
+        162,
+        "hosting_k"
+      ],
+      "Netflix Storage OCA · FreeBSD · NGINX · 2U"
+    ],
+    [
+      "hosting_bird",
+      4,
+      3,
+      "BGP process",
+      "Subscriber routes · AS40027",
+      "rr",
+      "fact",
+      "BIRD runs on the embedded appliance and uses AS40027 to peer with the ISP. It collects customer routes for the Open Connect control service. Embedded sessions accept IPv4 prefixes from /8 through /31 and IPv6 prefixes from /19 through /64. Netflix’s separate Open Connect peering service uses different limits.\n\nAdvertising a prefix makes those subscribers eligible for local delivery. File availability and capacity determine which appliances can serve the request. NGINX sends the video.",
+      [
+        162,
+        163
+      ],
+      "BIRD · AS40027"
+    ],
+    [
+      "hosting_fill",
+      5,
+      3,
+      "Cache fill source",
+      "Netflix · peer or upstream",
+      "origin",
+      "fact",
+      "Open Connect loads files onto storage appliances ahead of playback. A storage appliance can download up to 6.5 TB during a 12-hour off-peak window, with a bandwidth budget of up to 1.2 Gb/s. Netflix and the ISP coordinate timing. Live events or urgent updates can require additional transfers.\n\nA peer fill uses a neighbouring appliance in the same cluster or subnet. A tier fill uses another reachable OCA. Other transfers can cross external peering or transit. Until a file is available locally, Netflix can direct the player elsewhere.",
+      [
+        "hosting_fill",
+        161,
+        162,
+        163
+      ]
+    ],
+    [
+      "hosting_plix",
+      0,
+      4,
+      "Warsaw exchange",
+      "Equinix IX · PLIX",
+      "ix",
+      "fact",
+      "Equinix Internet Exchange in Warsaw, formerly PLIX, supplies routes to Orange’s Internet.optimum service. A member connects a router to the Layer 2 exchange LAN and sets policy for bilateral or multilateral peering. Each member chooses the routes it exports.\n\nWA1 and WA3 offer 400G LR4 access. An operator joining both Equinix IX and TPIX configures peering policies on two separate fabrics.",
+      [
+        16,
+        "hosting_ixmap",
+        "hosting_ixinfo",
+        "hosting_plix"
+      ]
+    ],
+    [
+      "hosting_wa1",
+      1,
+      4,
+      "Warsaw colocation",
+      "Equinix WA1",
+      "colo",
+      "fact",
+      "Equinix WA1 houses tenant equipment, exchange access and private interconnection services. A fibre cross-connect joins the tenant’s A-side patch panel to a Z-side endpoint, such as a carrier port. Equinix Fabric and Equinix Internet Exchange are separately ordered services.\n\nThe Warsaw facility at Aleje Jerozolimskie 65/79 has 9,978 ft² of space and N+1 power and cooling. Competing carriers can share the same building.",
+      [
+        176,
+        184,
+        "hosting_cab",
+        "hosting_eqports",
+        "hosting_ixmap"
+      ]
+    ],
+    [
+      "hosting_fr5",
+      2,
+      4,
+      "Frankfurt colocation",
+      "Equinix FR5",
+      "colo",
+      "fact",
+      "Equinix FR5 provides access to both Equinix Internet Exchange and Equinix Fabric in Frankfurt. A tenant can carry several private Ethernet circuits on one Fabric port by giving each a separate VLAN tag. A dedicated port can instead carry a single untagged service.\n\nThe facility at Kleyerstrasse 90 has 78,114 ft² and N+1 power and cooling. VLANs sharing a port also share its capacity and failure risk.",
+      [
+        "hosting_fr",
+        "hosting_ixmap",
+        "hosting_eqports",
+        "hosting_dci"
+      ]
+    ],
+    [
+      "hosting_frix",
+      3,
+      4,
+      "Frankfurt exchange",
+      "Equinix IX · Frankfurt",
+      "ix",
+      "fact",
+      "A router can join Equinix IX Frankfurt from FR2, FR4, FR5, FR6, FR7 or FR8. Metro access options include 1G LX, 10G single-mode fibre and 100G LR4. The access circuit can extend to an exchange switch in a different building.\n\nA router joining both Equinix IX Frankfurt and DE-CIX can learn the same prefix at both exchanges. Its routing policy determines the egress.",
+      [
+        "hosting_ixmap",
+        "hosting_ixinfo",
+        52,
+        305
+      ]
+    ],
+    [
+      "hosting_dc2",
+      4,
+      4,
+      "Ashburn colocation",
+      "Equinix DC2",
+      "colo",
+      "fact",
+      "Equinix DC2 offers exchange access and private connections through Equinix Fabric. The facility serves the Washington, D.C. metro from 21715 Filigree Court in Ashburn, Virginia. It has 118,446 ft² of space and N+1 power and cooling.\n\nA circuit from Europe would also need terrestrial backhaul and submarine transport to reach this building.",
+      [
+        "hosting_dc",
+        "hosting_eqports",
+        "hosting_ixmap"
+      ]
+    ],
+    [
+      "hosting_dcix",
+      5,
+      4,
+      "Washington IX",
+      "Equinix IX · DC metro",
+      "ix",
+      "fact",
+      "Member routers exchange traffic over the Washington metro Ethernet LAN. An optional pair of route servers distributes BGP routes for multilateral peering. Members can order 400G LR4 exchange access at DC2 and DC5.\n\nWashington, Frankfurt and Warsaw operate separate exchange fabrics. An ISP wishing to exchange traffic in all three metros needs an attachment to each.",
+      [
+        "hosting_ixmap",
+        "hosting_ixinfo",
+        320
+      ]
+    ]
+  ],
+  "edges": [
+    [
+      "hosting_waw",
+      "hosting_nbg",
+      "data",
+      "example",
+      "Backbone",
+      "In this example, traffic entering Hetzner at TPIX crosses its backbone from Warsaw toward Nuremberg. The sample traceroute to Falkenstein joins the backbone through a different provider.",
+      [
+        "hosting_tpix",
+        "hosting_peers",
+        "hosting_backbone"
+      ]
+    ],
+    [
+      "hosting_nbg",
+      "hosting_fsn",
+      "data",
+      "fact",
+      "NBG–FSN",
+      "Hetzner’s backbone links Nuremberg and Falkenstein. In the sample traceroute core11.nbg1 and core22.fsn1 answer at consecutive IP hops. Optical equipment between them can be invisible to traceroute.",
+      [
+        "hosting_backbone"
+      ]
+    ],
+    [
+      "hosting_fsn",
+      "hosting_web",
+      "data",
+      "example",
+      "HTTPS",
+      "The client’s HTTPS session reaches the FSN1 download service through the Falkenstein network in this example. The service name can resolve to different frontend addresses over time.",
+      [
+        "hosting_backbone",
+        "hosting_webtest"
+      ]
+    ],
+    [
+      "hosting_cf",
+      "hosting_cdn",
+      "data",
+      "example",
+      "HTTPS",
+      "A visitor reaches an edge service in Warsaw. The particular site and cache state depend on routing, the URL and configuration.",
+      [
+        "hosting_cfmap",
+        166,
+        172,
+        375
+      ]
+    ],
+    [
+      "hosting_cdn",
+      "hosting_tier",
+      "data",
+      "example",
+      "Edge miss",
+      "After a cache miss in Warsaw, the edge requests the object from the Frankfurt upper tier in this example. A hit there can refill Warsaw’s cache.",
+      [
+        166,
+        "hosting_cfmap",
+        "hosting_cflog"
+      ]
+    ],
+    [
+      "hosting_tier",
+      "hosting_pni",
+      "data",
+      "example",
+      "Shield miss",
+      "In this scenario the upper tier also misses, so the proxy contacts the origin via the Frankfurt private interconnection.",
+      [
+        166,
+        "hosting_cfproxy",
+        "hosting_peers"
+      ]
+    ],
+    [
+      "hosting_pni",
+      "hosting_fra",
+      "data",
+      "fact",
+      "FRA PNI",
+      "The private peering link in Frankfurt lets Cloudflare exchange traffic directly with Hetzner. Routing policy selects which origin requests use it.",
+      [
+        "hosting_peers"
+      ]
+    ],
+    [
+      "hosting_fra",
+      "hosting_nginx",
+      "data",
+      "example",
+      "HTTPS",
+      "The proxy’s HTTPS connection enters Hetzner in Frankfurt and crosses its backbone to the example NGINX origin in Falkenstein.",
+      [
+        "hosting_backbone",
+        "hosting_ng",
+        "hosting_cfproxy"
+      ]
+    ],
+    [
+      "hosting_nginx",
+      "hosting_app",
+      "local",
+      "example",
+      "HTTP · UDS",
+      "NGINX sends an HTTP request to Gunicorn over a Unix-domain socket on the AX102. The Linux kernel passes the bytes locally, so the exchange consumes no uplink bandwidth. NGINX can buffer the response for a slow client.",
+      [
+        "hosting_gun",
+        "hosting_ipc"
+      ]
+    ],
+    [
+      "hosting_app",
+      "hosting_sql",
+      "local",
+      "example",
+      "SQL · UDS",
+      "Gunicorn’s worker queries PostgreSQL over a Unix-domain socket on the same host. Socket directory permissions, peer authentication and database roles can restrict access without exposing a network listener.",
+      [
+        "hosting_pg",
+        "hosting_ipc",
+        "hosting_pgipc"
+      ]
+    ],
+    [
+      "hosting_submit",
+      "hosting_mta",
+      "data",
+      "example",
+      "Queue",
+      "After accepting a submission, Gmail queues the message for onward delivery. The sender can disconnect while the mail transfer agent handles retries.",
+      [
+        "hosting_google",
+        "hosting_sub",
+        382
+      ]
+    ],
+    [
+      "hosting_mta",
+      "hosting_mx",
+      "data",
+      "example",
+      "SMTP · 25",
+      "The sending mail server looks up the recipient’s MX records, connects to a Fastmail exchanger on TCP 25 and can upgrade the SMTP connection to TLS with STARTTLS.",
+      [
+        382,
+        "hosting_starttls",
+        "hosting_fmmx"
+      ]
+    ],
+    [
+      "hosting_mx",
+      "hosting_store",
+      "private",
+      "example",
+      "Delivery",
+      "After the receiving server accepts the message and applies filtering rules, it can deposit the message in the recipient’s Cyrus mailbox.",
+      [
+        382,
+        "hosting_fmstore",
+        "hosting_fmmx"
+      ]
+    ],
+    [
+      "hosting_store",
+      "hosting_imap",
+      "private",
+      "fact",
+      "Proxy",
+      "Fastmail’s NGINX proxy sends IMAP requests to the active Cyrus instance and returns the mailbox data through the same frontend.",
+      [
+        "hosting_fmstore"
+      ]
+    ],
+    [
+      "hosting_imap",
+      "hosting_reader",
+      "data",
+      "example",
+      "IMAPS · 993",
+      "Thunderbird initiates this independent IMAP session to fetch messages and synchronise state with Fastmail.",
+      [
+        "hosting_tb",
+        "hosting_fmnames",
+        383
+      ]
+    ],
+    [
+      "hosting_steering",
+      "hosting_tv",
+      "control",
+      "fact",
+      "Candidates",
+      "The Netflix control system sends candidate streaming locations in response to a client request. This is application control over IP.",
+      [
+        162,
+        163
+      ]
+    ],
+    [
+      "hosting_tv",
+      "hosting_subscriber",
+      "data",
+      "example",
+      "Media",
+      "An eligible viewer requests media from a selected local source via the ISP. The high-volume direction carries encoded media back to the device.",
+      [
+        161,
+        162,
+        163
+      ]
+    ],
+    [
+      "hosting_subscriber",
+      "hosting_oca",
+      "data",
+      "example",
+      "HTTP video",
+      "A local Netflix appliance serves prepositioned video to an eligible subscriber over the ISP’s own network. This example keeps the media transfer inside the ISP.",
+      [
+        161,
+        162,
+        163
+      ]
+    ],
+    [
+      "hosting_subscriber",
+      "hosting_bird",
+      "control",
+      "fact",
+      "BGP",
+      "The ISP advertises customer prefixes to BIRD on the appliance over BGP. Those routes identify subscribers eligible for local delivery.",
+      [
+        162,
+        163
+      ]
+    ],
+    [
+      "hosting_bird",
+      "hosting_steering",
+      "control",
+      "fact",
+      "Routes",
+      "BIRD supplies subscriber reachability to Netflix’s playback control service in AWS. The service uses this information to choose candidate appliances.",
+      [
+        162,
+        163
+      ]
+    ],
+    [
+      "hosting_fill",
+      "hosting_oca",
+      "data",
+      "fact",
+      "Prefill",
+      "The OCA downloads updates from an available fill source. The large data transfer typically runs before an individual viewer requests the object.",
+      [
+        "hosting_fill"
+      ]
+    ],
+    [
+      "hosting_plix",
+      "hosting_wa1",
+      "physical",
+      "fact",
+      "IX access",
+      "An operator can connect a router at WA1 to the Warsaw exchange LAN and establish peering sessions with other members.",
+      [
+        176,
+        "hosting_ixmap",
+        "hosting_ixinfo"
+      ]
+    ],
+    [
+      "hosting_wa1",
+      "hosting_fr5",
+      "private",
+      "example",
+      "Fabric EVPL",
+      "A tenant can carry a private Ethernet virtual circuit between Warsaw and Frankfurt on Equinix Fabric. VLAN tags separate circuits sharing a port. The two public IX LANs remain independent.",
+      [
+        "hosting_eqports",
+        "hosting_dci",
+        398
+      ]
+    ],
+    [
+      "hosting_fr5",
+      "hosting_frix",
+      "physical",
+      "fact",
+      "IX access",
+      "FR5 provides an attachment to the Frankfurt exchange LAN. The access circuit can extend across the metro to reach an exchange switch.",
+      [
+        "hosting_fr",
+        "hosting_ixmap",
+        "hosting_ixinfo"
+      ]
+    ],
+    [
+      "hosting_dc2",
+      "hosting_dcix",
+      "physical",
+      "fact",
+      "IX access",
+      "At DC2 a member can connect to the Washington metro exchange LAN using a 400G LR4 interface.",
+      [
+        "hosting_dc",
+        "hosting_ixmap",
+        "hosting_ixinfo"
+      ]
+    ]
+  ],
+  "routes": [
+    [
+      "HTTP · fresh edge hit",
+      "hosting_cf hosting_cdn hosting_cf",
+      "A fresh, reusable response in the edge cache goes straight back to the visitor. The edge can skip both the upper tier and the origin."
+    ],
+    [
+      "HTTP · upper-tier hit",
+      "hosting_cf hosting_cdn hosting_tier hosting_cdn hosting_cf",
+      "The lower tier misses. The upper tier can return a cached copy, enabling the lower tier to fill without an origin call."
+    ],
+    [
+      "HTTP · both tiers miss",
+      "hosting_cf hosting_cdn hosting_tier hosting_pni hosting_fra hosting_nginx hosting_app hosting_sql hosting_app hosting_nginx hosting_fra hosting_pni hosting_tier hosting_cdn hosting_cf",
+      "Both Cloudflare caches miss. NGINX forwards the request to Gunicorn, which queries PostgreSQL on the same host. The response can fill both caches as it returns to the visitor. The return IP route can differ from the outbound route."
+    ],
+    [
+      "Gmail to Fastmail",
+      "hosting_submit hosting_mta hosting_mx hosting_store hosting_imap hosting_reader",
+      "Gmail queues the submission, looks up the recipient’s MX and sends the message to Fastmail over SMTP. After delivery to Cyrus, Thunderbird opens its own IMAP connection to fetch the message."
+    ],
+    [
+      "Netflix · selecting a source",
+      "hosting_subscriber hosting_bird hosting_steering hosting_tv",
+      "BIRD learns customer routes from the ISP. Netflix combines those routes with file availability and appliance capacity to send the player a list of candidate streaming sources."
+    ],
+    [
+      "Netflix · local playback",
+      "hosting_tv hosting_subscriber hosting_oca hosting_subscriber hosting_tv",
+      "The TV requests media from an eligible OCA. Media returns over the ISP’s access network without crossing the playback control system."
+    ],
+    [
+      "Netflix · fill window",
+      "hosting_fill hosting_oca",
+      "Before playback, the appliance downloads files from another local cache or a remote source. Staging content off peak reduces demand on upstream links during viewing hours."
+    ]
+  ]
+}

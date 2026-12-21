@@ -1,0 +1,1415 @@
+{
+ "title": "Cloud platforms & supercomputing",
+ "subtitle": "Cloud routing, virtual machines, databases and high-performance clusters",
+ "sources": {
+  "cloud_providers": [
+   "Google Cloud",
+   "Partner Interconnect service providers",
+   "https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/service-providers",
+   "The Warsaw table lists Orange Poland as a Layer 2 and Layer 3 provider."
+  ],
+  "cloud_inter": [
+   "Google Cloud",
+   "Partner Interconnect overview",
+   "https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/partner-overview",
+   "The BGP customer depends on whether the service provider supplies a Layer 2 or a routed Layer 3 connection."
+  ],
+  "cloud_sites": [
+   "Google Cloud",
+   "Dedicated Interconnect facilities",
+   "https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/choosing-colocation-facilities",
+   "Warsaw has two Google edge domains at each of Atman WAW-1 and Equinix WA1."
+  ],
+  "cloud_activate": [
+   "Google Cloud",
+   "Creating Partner Interconnect VLAN attachments",
+   "https://docs.cloud.google.com/network-connectivity/docs/interconnect/how-to/partner/creating-vlan-attachments",
+   "A Partner Interconnect attachment requires a Cloud Router using AS16550 in the selected region and VPC."
+  ],
+  "cloud_ha": [
+   "Google Cloud",
+   "99.99% Partner Interconnect design",
+   "https://docs.cloud.google.com/network-connectivity/docs/interconnect/tutorials/partner-creating-9999-availability",
+   "The topology spans two metros, two regions and separate edge availability domains, with global dynamic routing."
+  ],
+  "cloud_rates": [
+   "Google Cloud",
+   "Network Connectivity pricing",
+   "https://cloud.google.com/network-connectivity/pricing",
+   "Partner attachment capacity hours, outbound traffic and the carrier bill are distinct."
+  ],
+  "cloud_andromeda": [
+   "Google Cloud",
+   "Cloud Router overview",
+   "https://docs.cloud.google.com/network-connectivity/docs/router/concepts/overview",
+   "Andromeda implements forwarding while managed BGP processes exchange routes."
+  ],
+  "cloud_proxy": [
+   "Google Cloud",
+   "Internal Application Load Balancer",
+   "https://docs.cloud.google.com/load-balancing/docs/l7-internal",
+   "A regional internal application load balancer uses managed Envoy proxies with regional backends."
+  ],
+  "cloud_ingress": [
+   "Google Cloud",
+   "GKE Ingress and internal load balancing",
+   "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/internal-load-balance-ingress",
+   "GKE exposes internal application backends through network endpoint groups."
+  ],
+  "cloud_gke": [
+   "Google Cloud",
+   "Regional GKE clusters",
+   "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/regional-clusters",
+   "Regional control-plane replicas and multi-zone worker pools provide separate layers of resilience."
+  ],
+  "cloud_front": [
+   "Google Cloud",
+   "Google infrastructure security design",
+   "https://docs.cloud.google.com/docs/security/infrastructure/design",
+   "The Google Front End reverse proxy handles public service addresses, TLS and application forwarding."
+  ],
+  "cloud_zones": [
+   "Google Cloud",
+   "Compute Engine regions and zones",
+   "https://docs.cloud.google.com/compute/docs/regions-zones",
+   "Per-zone tables identify Polish, Belgian and US deployments with their available hardware families."
+  ],
+  "cloud_accelerators": [
+   "Google Cloud",
+   "Compute Engine GPU locations",
+   "https://docs.cloud.google.com/compute/docs/regions-zones/gpu-regions-zones",
+   "N1 with NVIDIA T4 is listed in Warsaw zones b and c. GPU offerings differ across Saint-Ghislain zones."
+  ],
+  "cloud_sql": [
+   "Google Cloud",
+   "Cloud SQL for PostgreSQL high availability",
+   "https://docs.cloud.google.com/sql/docs/postgres/high-availability",
+   "Regional HA synchronously replicates writes to two zones before commit acknowledgement."
+  ],
+  "cloud_sqlloc": [
+   "Google Cloud",
+   "Cloud SQL for PostgreSQL locations",
+   "https://docs.cloud.google.com/sql/docs/postgres/locations",
+   "Cloud SQL lists Warsaw as europe-central2."
+  ],
+  "cloud_auth": [
+   "Google Cloud",
+   "Connect to Cloud SQL from GKE",
+   "https://docs.cloud.google.com/sql/docs/postgres/connect-kubernetes-engine",
+   "An application pod can use a Cloud SQL Auth Proxy sidecar and private addressing."
+  ],
+  "cloud_restore": [
+   "Google Cloud",
+   "Cloud SQL backups",
+   "https://docs.cloud.google.com/sql/docs/postgres/backup-recovery/backups",
+   "The backup service supports restoration to a different instance and distinguishes available retention options."
+  ],
+  "cloud_gcsapi": [
+   "Google Cloud",
+   "Cloud Storage endpoints",
+   "https://docs.cloud.google.com/storage/docs/request-endpoints",
+   "The public object storage API uses storage.googleapis.com for HTTPS requests."
+  ],
+  "cloud_bucket": [
+   "Google Cloud",
+   "Cloud Storage bucket locations",
+   "https://docs.cloud.google.com/storage/docs/locations",
+   "Warsaw is an available regional bucket location."
+  ],
+  "cloud_atman": [
+   "Atman",
+   "WAW-1 facility parameters",
+   "https://www.atman.pl/wp-content/uploads/2024/02/atman-dc-waw-1-parameters-mobile-format.pdf#page=1",
+   "The Warsaw-1 facility is at ul. Grochowska 21A."
+  ],
+  "cloud_dx": [
+   "AWS",
+   "AWS Direct Connect locations",
+   "https://aws.amazon.com/directconnect/locations/",
+   "Warsaw WA1 is a Direct Connect location offering 1 and 10 Gb/s ports."
+  ],
+  "cloud_local": [
+   "AWS",
+   "Available Local Zones",
+   "https://docs.aws.amazon.com/local-zones/latest/ug/available-local-zones.html",
+   "The Warsaw Local Zone has parent region eu-central-1 and zone ID euc1-waw1-az1."
+  ],
+  "cloud_express": [
+   "Microsoft",
+   "ExpressRoute locations and connectivity providers",
+   "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-locations-providers",
+   "Warsaw Equinix WA1 is a peering site serving Poland Central. Microsoft lists Orange Poland."
+  ],
+  "cloud_azure": [
+   "Microsoft",
+   "Azure regions list",
+   "https://learn.microsoft.com/en-us/azure/reliability/regions-list",
+   "Poland Central is a three-zone region in Warsaw with resource name polandcentral."
+  ],
+  "cloud_jupiter": [
+   "Google Cloud",
+   "Production Jupiter fabric at 13 petabits per second",
+   "https://cloud.google.com/blog/products/networking/speed-scale-reliability-25-years-of-data-center-networking",
+   "Google documents a 400 Gb/s production network generation and the optical switching architecture."
+  ],
+  "cloud_helios": [
+   "Cyfronet AGH",
+   "Helios operator guide",
+   "https://docs.hpc.cyfronet.pl/supercomputers/helios",
+   "The guide specifies public login hosts, Rocky Linux, Slurm queues and CPU and GPU node configurations."
+  ],
+  "cloud_switch": [
+   "HPE · Cray User Group",
+   "Slingshot and the Rosetta ASIC · CUG 2022",
+   "https://cug.org/proceedings/cug2022_proceedings/includes/files/pap121s2-file1.pdf#page=1",
+   "A reference Slingshot switch integrates 64 ports of 200 Gb/s on one ASIC. Exact local SKUs can differ."
+  ],
+  "cloud_rbd": [
+   "Ceph",
+   "Block devices and OpenStack",
+   "https://docs.ceph.com/en/latest/rbd/rbd-openstack/",
+   "The documented integration uses libvirt and QEMU with librbd for Ceph block devices."
+  ],
+  "cloud_ceph": [
+   "Ceph",
+   "Ceph architecture",
+   "https://docs.ceph.com/en/latest/architecture/",
+   "RADOS placement uses placement groups, the CRUSH algorithm and storage daemons."
+  ],
+  "cloud_members": [
+   "Orange Wholesale",
+   "TPIX participants and peering policy",
+   "https://hurt-orange.pl/tpix/uczestnicy-tpix/",
+   "Google LLC is identified as AS15169 with peering by agreement at TPIX."
+  ],
+  "cloud_localdx": [
+   "AWS",
+   "Direct Connect in Local Zones",
+   "https://docs.aws.amazon.com/local-zones/latest/ug/local-zones-connectivity-direct-connect.html",
+   "AWS documents private Direct Connect access to workloads in a Local Zone."
+  ],
+  "cloud_proxyonly": [
+   "Google Cloud",
+   "Proxy-only subnets",
+   "https://docs.cloud.google.com/load-balancing/docs/proxy-only-subnets",
+   "Google recommends starting with a /23 range for Envoy proxies. The frontend virtual IP comes from a distinct subnet."
+  ],
+  "cloud_advert": [
+   "Google Cloud",
+   "Cloud Router advertised routes",
+   "https://docs.cloud.google.com/network-connectivity/docs/router/concepts/advertised-routes",
+   "A Cloud Router or a single BGP session can advertise specific custom IP ranges instead of all eligible subnet routes."
+  ],
+  "cloud_thinx": [
+   "Atman",
+   "Thinx exchange access locations · December 2022",
+   "https://atman.pl/wp-content/uploads/2022/12/punkt-wymiany-ruchu-thinx-122022.pdf#page=2",
+   "Atman listed Equinix WA1 and Atman WAW-1 as equivalent access points to its Thinx exchange."
+  ]
+ },
+ "nodes": [
+  [
+   "cloud_wa1",
+   0,
+   0,
+   "Equinix WA1",
+   "Warsaw · cloud handoffs",
+   "colo",
+   "fact",
+   "At Equinix WA1 in Warsaw’s Centrum LIM, a fibre cross-connect in a meet-me room links a customer router to a cloud provider or carrier. AWS Direct Connect, Azure ExpressRoute and Google Dedicated Interconnect are available here.\n\nGoogle offers 10 and 100 Gb/s connections in two edge availability domains, waw-zone1-509 and waw-zone2-509. Both share the building, so a building-wide power or access failure could affect both paths.\n\nThe facility is at Aleje Jerozolimskie 65/79, 00-697 Warsaw.",
+   [
+    176,
+    "cloud_sites",
+    "cloud_dx",
+    "cloud_express",
+    184,
+    "cloud_providers"
+   ]
+  ],
+  [
+   "cloud_waw1",
+   1,
+   0,
+   "Atman WAW-1",
+   "Warsaw · dedicated access",
+   "dc",
+   "fact",
+   "Atman WAW-1 provides a second Warsaw site for Google Dedicated Interconnect. Customers can reach europe-central2 over 10 or 100 Gb/s links in edge availability domains waw-zone1-2570 and waw-zone2-2570.\n\nThese domains group network equipment for maintenance and redundancy. Compute zones such as europe-central2-a define where workloads run. A design can spread both its access circuits and its workloads across failure domains.\n\nThe facility is at Grochowska 21A, 04-186 Warsaw.",
+   [
+    "cloud_atman",
+    "cloud_sites",
+    "cloud_zones"
+   ]
+  ],
+  [
+   "cloud_partner",
+   2,
+   0,
+   "Partner access",
+   "Orange Poland · L2 / L3",
+   "private",
+   "fact",
+   "Orange Poland connects enterprise networks in Warsaw to Google Cloud through Layer 2 or Layer 3 Partner Interconnect. With Layer 2, the customer router exchanges BGP routes directly with Google Cloud Router over the partner circuit. With Layer 3, Orange handles the Google-facing BGP session.\n\nOrange also offers dedicated Ethernet access through Cloud Gateway. In the example, the private path carries HTTPS requests to an enterprise application. The application still handles authentication and transport encryption.\n\nGoogle charges for the VLAN attachment by capacity and time plus applicable outbound data transfer. The carrier bills separately for access and managed routing.",
+   [
+    "cloud_providers",
+    13,
+    "cloud_inter",
+    "cloud_rates"
+   ],
+   "Google Cloud Partner Interconnect"
+  ],
+  [
+   "cloud_attach",
+   3,
+   0,
+   "VLAN attachment",
+   "Regional · europe-central2",
+   "gateway",
+   "standard",
+   "A VLAN attachment connects a partner circuit to a Google VPC in one region. The provider uses a pairing key to provision its end. Once activated, the attachment carries packets while Cloud Router exchanges the routes.\n\nThe example shows one leg of a connection with a 1,460-byte IP MTU. A full-size packet must fit across the on-premises interfaces, provider network and VPC, including room on the carrier link for encapsulation.\n\nGoogle’s 99.99% reference topology uses at least four attachments across two metros and two regions. Each pair spans different edge availability domains. Regional Cloud Routers share routes through global dynamic routing. Surviving links must have capacity for the failover load.",
+   [
+    "cloud_inter",
+    "cloud_activate",
+    "cloud_ha",
+    220,
+    "cloud_activate"
+   ]
+  ],
+  [
+   "cloud_vpc",
+   4,
+   0,
+   "VPC forwarding",
+   "Warsaw · packet delivery",
+   "vpc",
+   "standard",
+   "Andromeda is Google’s virtual networking software. It forwards packets using routes installed in each region of a global virtual private cloud (VPC). The subnets and VLAN attachment in this example are in Warsaw.\n\nThe branch needs a route to the frontend subnet 10.74.0.0/20. For the reply, Google needs a route back to the branch through the attachment. Firewall rules determine which connections may cross that path.\n\nEnvoy proxies use a dedicated range, 10.74.16.0/23. In this example both ranges must stay clear of Kubernetes node, pod and service addresses and the connected enterprise networks.",
+   [
+    209,
+    224,
+    "cloud_andromeda",
+    "cloud_proxy",
+    337,
+    "cloud_proxyonly"
+   ],
+   "Google Andromeda"
+  ],
+  [
+   "cloud_lb",
+   5,
+   0,
+   "Load balancer",
+   "Private HTTPS frontend",
+   "lb",
+   "example",
+   "In this example, a branch client opens an HTTPS connection to 10.74.0.10 on TCP port 443. A regional forwarding rule selects the target proxy for the internal Application Load Balancer. A managed Envoy proxy terminates TLS and uses the URL map and backend service to choose a healthy pod.\n\nEnvoy opens a second connection from the proxy-only subnet 10.74.16.0/23 to that pod. Backend firewall rules must admit both proxy traffic and health checks. If this connection also uses HTTPS, it has its own TLS configuration.",
+   [
+    "cloud_proxy",
+    "cloud_ingress",
+    "cloud_proxyonly",
+    337
+   ],
+   "Google Cloud internal Application Load Balancer · Envoy"
+  ],
+  [
+   "cloud_api",
+   6,
+   0,
+   "Orders API",
+   "Regional Kubernetes cluster",
+   "app",
+   "example",
+   "The example orders API runs on Google Kubernetes Engine (GKE) in Warsaw. A Kubernetes Service selects order-processing pods. Internal Ingress maps their IP addresses and ports into network endpoint groups so the proxy can reach a healthy pod.\n\nThe API server, scheduler and controllers coordinate placement. The kubelet on each worker maintains its pods. GKE replicates the regional control plane across zones. The application also needs replicas and spare worker capacity to survive a zone failure.\n\nEach pod talks to a local Cloud SQL Auth Proxy sidecar, which authenticates to PostgreSQL over a private connection. If the connection drops during failover, the application can use the order ID to check whether the database committed the transaction before retrying.",
+   [
+    "cloud_gke",
+    "cloud_ingress",
+    193,
+    "cloud_auth",
+    214,
+    "cloud_sql"
+   ],
+   "Google Kubernetes Engine (GKE) · Cloud SQL Auth Proxy"
+  ],
+  [
+   "cloud_public",
+   7,
+   0,
+   "Public HTTPS proxy",
+   "Google · TLS termination",
+   "web",
+   "fact",
+   "Google Front End (GFE) is a reverse proxy for public HTTPS services. It terminates TLS, helps absorb denial-of-service traffic and forwards authorised requests to internal services as remote procedure calls (RPCs).\n\nBGP policy determines how a request reaches Google’s public network, AS15169. TPIX is one possible entry point when the two networks exchange suitable routes. A cloud workload reaching Google APIs can use a separate Cloud Front End.",
+   [
+    "cloud_front",
+    208,
+    "cloud_gcsapi",
+    "cloud_members"
+   ],
+   "Google Front End (GFE)"
+  ],
+  [
+   "cloud_dx",
+   0,
+   1,
+   "AWS access",
+   "Private and public routes",
+   "private",
+   "fact",
+   "A fibre cross-connect at Equinix WA1 gives a customer router a 1 or 10 Gb/s Ethernet port into AWS. BGP runs on virtual interfaces (VIFs) that select which networks the customer can reach.\n\nA private VIF reaches VPC resources through a virtual private gateway or Direct Connect gateway. A transit VIF leads through a Direct Connect gateway to Transit Gateway. A public VIF reaches AWS public prefixes.\n\nSeveral VIFs can share the capacity and failure risk of one physical port. An independent recovery path needs a separate handoff with enough spare capacity.",
+   [
+    "cloud_dx",
+    216,
+    217,
+    222,
+    396
+   ],
+   "AWS Direct Connect · WA1 · 1 or 10 Gb/s"
+  ],
+  [
+   "cloud_express",
+   1,
+   1,
+   "Azure access",
+   "WA1 · redundant BGP",
+   "gateway",
+   "fact",
+   "An ExpressRoute circuit connects an enterprise or provider network to Microsoft’s edge. Orange Poland offers connectivity in Warsaw, where Equinix WA1 is an ExpressRoute peering site. Each peering has redundant BGP sessions.\n\nAzure private peering exchanges routes to virtual networks through an ExpressRoute gateway. Microsoft peering uses public addressing and route policy for eligible Microsoft services.",
+   [
+    "cloud_express",
+    218,
+    219
+   ],
+   "Azure ExpressRoute · Orange Poland"
+  ],
+  [
+   "cloud_bgp",
+   2,
+   1,
+   "BGP peer · L2 or L3",
+   "Customer CE or provider PE",
+   "border",
+   "standard",
+   "The BGP peer advertises enterprise prefixes to Cloud Router and learns eligible VPC routes in return. A customer edge router owns this session for Layer 2 delivery. A provider edge router handles it for a managed Layer 3 service and can connect the enterprise through a VPN.\n\nIn this example the provider advertises branch 10.77.0.0/24 and HQ 10.78.0.0/24 to Google. Cloud Router advertises only the frontend subnet 10.74.0.0/20 in return. The enterprise routing table should exclude default and management routes from this exchange, even during failover.",
+   [
+    "cloud_inter",
+    "cloud_providers",
+    305,
+    306,
+    "cloud_advert",
+    337
+   ]
+  ],
+  [
+   "cloud_router",
+   3,
+   1,
+   "Cloud BGP router",
+   "Partner peering · AS16550",
+   "cloudgw",
+   "standard",
+   "Cloud Router runs regional BGP processes that exchange prefixes and routing attributes with the customer or provider edge. Partner Interconnect uses AS16550 on Cloud Router. Google uses AS15169 for public interconnection.\n\nAttachments in different edge availability domains can use separate BGP processes. Those processes update routing state. Application packets cross the VLAN attachment and use Andromeda for forwarding.",
+   [
+    "cloud_activate",
+    224,
+    "cloud_andromeda"
+   ],
+   "Google Cloud Router"
+  ],
+  [
+   "cloud_ctrl",
+   4,
+   1,
+   "Route control plane",
+   "Dynamic routes → VPC policy",
+   "rr",
+   "standard",
+   "Google’s regional route controller processes prefixes learned by Cloud Router. With global dynamic routing, controllers share reachability across regions. Each region’s VPC control plane applies quotas and programs the eligible routes into its data plane.\n\nIf a link fails and BGP withdraws a route, many hosts can switch to another eligible path. The traffic itself crosses a VLAN attachment and travels through Andromeda.",
+   [
+    224,
+    209
+   ]
+  ],
+  [
+   "cloud_standby",
+   5,
+   1,
+   "Standby database",
+   "Zone b · failover",
+   "db",
+   "example",
+   "The example keeps a Cloud SQL standby in europe-central2-b. Regional high availability replicates storage writes synchronously across two zones. If the primary fails, Cloud SQL can promote the standby and reroute connections. The application must reconnect and handle retries.\n\nA separate read replica can serve queries. Backups protect against a different failure, such as an accidental deletion that has already reached both zones.",
+   [
+    "cloud_sql",
+    "cloud_sqlloc",
+    "cloud_restore"
+   ],
+   "Cloud SQL for PostgreSQL · europe-central2-b"
+  ],
+  [
+   "cloud_sql",
+   6,
+   1,
+   "Primary database",
+   "Zone a · order transactions",
+   "db",
+   "example",
+   "In this design, PostgreSQL records orders on a Cloud SQL primary in Warsaw zone a. The application connects over a private network through its Cloud SQL Auth Proxy. The incoming HTTPS session ends at the application’s load balancer.\n\nWith regional high availability, Cloud SQL acknowledges a commit after persisting writes synchronously across zones a and b. Both zones share regional dependencies, so recovery from regional loss requires a separate data copy and recovery plan.",
+   [
+    "cloud_sql",
+    "cloud_sqlloc",
+    "cloud_auth"
+   ],
+   "Cloud SQL for PostgreSQL · europe-central2-a"
+  ],
+  [
+   "cloud_wan",
+   7,
+   1,
+   "Google backbone",
+   "Inter-site transport",
+   "wancloud",
+   "fact",
+   "Google Global Network (GGN) carries traffic between Google sites. For example, an edge proxy serving an uncached request can use this network to reach the service holding the object.\n\nGGN combines the roles of the earlier B2 and B4 networks in a software-defined WAN. Regional core partitions limit how far an equipment failure can spread. Modular control interfaces support equipment from multiple vendors.",
+   [
+    187,
+    181,
+    208,
+    "cloud_front"
+   ],
+   "Google Global Network (GGN)"
+  ],
+  [
+   "cloud_local",
+   0,
+   2,
+   "AWS Local Zone",
+   "Warsaw · local workloads",
+   "region",
+   "fact",
+   "AWS lets customers extend a Frankfurt VPC into Warsaw by creating a subnet in the Warsaw Local Zone, euc1-waw1-az1. A latency-sensitive application tier can run close to Polish users while using other services in the parent region, eu-central-1.\n\nDirect Connect provides a private path to the Local Zone subnet. The service choices available locally determine which parts of an application can run in Warsaw.",
+   [
+    "cloud_local",
+    175,
+    202,
+    "cloud_localdx",
+    194
+   ],
+   "eu-central-1-waw-1a · euc1-waw1-az1"
+  ],
+  [
+   "cloud_poland",
+   1,
+   2,
+   "Azure region",
+   "Warsaw · three zones",
+   "region",
+   "fact",
+   "Azure Poland Central spans three availability zones around Warsaw. Each zone groups one or more data centres with independent power, cooling and networking.\n\nA customer can connect an ExpressRoute circuit to an Azure virtual network through its gateway. To survive the loss of a zone, an application needs replicated state, a failover mechanism and enough capacity in the surviving zones.",
+   [
+    215,
+    "cloud_azure",
+    210,
+    "cloud_express",
+    218
+   ],
+   "Poland Central · polandcentral"
+  ],
+  [
+   "cloud_zonea",
+   2,
+   2,
+   "Compute zone A",
+   "Warsaw · CPU workloads",
+   "zone",
+   "fact",
+   "Warsaw zone a offers N2D and Arm-based C4A virtual machines. The workload’s binaries and runtime must support the processor architecture of the selected machine family.\n\nIn the orders example, zone a hosts the initial PostgreSQL primary. Cloud SQL replicates writes to zone b so another zone can take over if the primary fails.",
+   [
+    "cloud_zones",
+    214,
+    "cloud_sqlloc",
+    "cloud_sql"
+   ],
+   "europe-central2-a · N2D / C4A"
+  ],
+  [
+   "cloud_zoneb",
+   3,
+   2,
+   "Compute zone B",
+   "Warsaw · GPU workers",
+   "gpu",
+   "fact",
+   "Warsaw zone b supports N1 virtual machines with NVIDIA T4 accelerators. Quotas, reservations and available hardware determine how many GPU workers a cluster can start.\n\nIn the orders example, zone b also hosts the Cloud SQL standby. Losing zone a leaves a synchronous copy in zone b. Both copies remain in the Warsaw region.",
+   [
+    "cloud_zones",
+    "cloud_accelerators",
+    "cloud_gke",
+    "cloud_sql"
+   ],
+   "europe-central2-b · N1 with NVIDIA T4"
+  ],
+  [
+   "cloud_zonec",
+   4,
+   2,
+   "Compute zone C",
+   "Warsaw · CPU and GPU",
+   "compute",
+   "fact",
+   "Warsaw zone c offers C4 and N2D virtual machines and N1 instances with NVIDIA T4 accelerators. A regional GKE cluster can spread its workers across the Warsaw zones to retain application capacity during an outage.\n\nFilestore is available in all three zones. The example places a zonal file share in zone c, giving it different failure behaviour from the two-zone database.",
+   [
+    "cloud_zones",
+    "cloud_accelerators",
+    364,
+    "cloud_gke"
+   ],
+   "europe-central2-c · C4 / N2D / N1 + T4"
+  ],
+  [
+   "cloud_restore",
+   5,
+   2,
+   "Database recovery",
+   "Backups · recovery points",
+   "storage",
+   "example",
+   "Retained backups and point-in-time recovery let the operator recover orders from before an accidental deletion. A synchronous standby would also contain the deletion.\n\nA restore exercise can recover the database to a separate instance, reconnect the application and verify access permissions. Measuring the age of the last recoverable order and the time to resume service tests both data loss and downtime.",
+   [
+    "cloud_restore",
+    "cloud_sql"
+   ],
+   "Cloud SQL · point-in-time recovery"
+  ],
+  [
+   "cloud_files",
+   6,
+   2,
+   "Shared file storage",
+   "Warsaw · managed NFS",
+   "storage",
+   "fact",
+   "Google Filestore provides a managed NFS server. Multiple clients can mount a shared directory tree and perform file operations. In Warsaw, zones a, b and c support Filestore. The tier determines location scope and failover behaviour.\n\nThe storage interface matters to software. A file client opens paths, a block client addresses blocks on a volume and an object client requests a bucket and object name.",
+   [
+    211,
+    364,
+    205,
+    206
+   ],
+   "Google Filestore"
+  ],
+  [
+   "cloud_gcs",
+   7,
+   2,
+   "Object storage",
+   "Buckets · HTTPS API",
+   "storage",
+   "fact",
+   "Cloud Storage accepts HTTPS requests for named objects through storage.googleapis.com. A bucket in EUROPE-CENTRAL2 stores its data in Warsaw.\n\nThe client connects to the API frontend. On a cache miss, Google can fetch the object across its internal network. A nearby frontend can therefore serve a bucket in a different region.",
+   [
+    "cloud_gcsapi",
+    "cloud_bucket",
+    "cloud_front",
+    179
+   ],
+   "Google Cloud Storage · storage.googleapis.com"
+  ],
+  [
+   "cloud_helios",
+   0,
+   3,
+   "Helios login nodes",
+   "Kraków · job submission",
+   "web",
+   "fact",
+   "Researchers use PLGrid allocations to submit jobs to Helios at Cyfronet AGH in Kraków. The login hosts are login01.helios.cyfronet.pl and login02.helios.cyfronet.pl. Slurm assigns compute nodes to run each job.\n\nThis HPE Cray EX4000 system has AMD x86-64 CPU nodes and NVIDIA Grace Hopper nodes with Arm CPUs. Binaries and runtime libraries must match the partition that runs the job.",
+   [
+    "cloud_helios",
+    191
+   ],
+   "HPE Cray EX4000 · login01.helios.cyfronet.pl"
+  ],
+  [
+   "cloud_slurm",
+   1,
+   3,
+   "Job scheduler",
+   "CPU and GPU allocation",
+   "order",
+   "fact",
+   "Slurm queues jobs by requested nodes, CPU cores, accelerators, memory and time limit. Its controller selects eligible nodes under the project allocation and scheduling policies. Node daemons launch the assigned work.\n\nOn Helios, plgrid and plgrid-bigmem serve CPU jobs. The plgrid-gpu-gh200 partition runs Grace Hopper jobs. Once a job starts, its processes exchange data over the cluster fabric.",
+   [
+    "cloud_helios",
+    192
+   ],
+   "Slurm · Helios"
+  ],
+  [
+   "cloud_cpu",
+   2,
+   3,
+   "CPU compute node",
+   "Helios · x86-64 jobs",
+   "compute",
+   "fact",
+   "Each Helios x86-64 compute node runs Rocky Linux 9 on two 96-core AMD EPYC 9654 processors. The plgrid partition has 384 GB of RAM per node. The plgrid-bigmem partition doubles that to 768 GB.\n\nSlurm allocates CPU and memory to each job. Distributed processes use Slingshot to exchange messages and access shared storage.",
+   [
+    "cloud_helios",
+    191
+   ],
+   "2 × AMD EPYC 9654 · 2 × 96 Zen 4 cores · Rocky Linux 9"
+  ],
+  [
+   "cloud_lustre",
+   0,
+   4,
+   "Helios storage",
+   "Parallel scratch and project files",
+   "storage",
+   "fact",
+   "Helios uses two parallel Lustre file systems. Temporary scratch storage provides 1.5 PB at over 1.8 TB/s for intensive job I/O. Project storage provides 16 PB at nearly 200 GB/s.\n\nThese are aggregate rates across concurrent transfers. A job that produces large intermediate files can use scratch space and stage selected results to project storage for later use.",
+   [
+    191,
+    "cloud_helios"
+   ],
+   "Helios · Lustre · 1.5 PB scratch / 16 PB project"
+  ],
+  [
+   "cloud_sling",
+   1,
+   4,
+   "Helios fabric",
+   "Cluster messages and I/O",
+   "lan",
+   "fact",
+   "HPE Slingshot carries messages between Helios compute nodes and connects them to parallel storage over 200 Gb/s links. A job can exchange data across many nodes entirely inside the cluster.\n\nFor comparison, HPE’s reference top-of-rack switch uses a single ASIC and 32 QSFP-DD connectors to provide 64 ports at 200 Gb/s. That gives 12.8 Tb/s in each direction, or 25.6 Tb/s counting both directions.",
+   [
+    191,
+    "cloud_helios",
+    "cloud_switch"
+   ],
+   "HPE Slingshot · 200 Gb/s"
+  ],
+  [
+   "cloud_gh",
+   2,
+   4,
+   "Helios GPU node",
+   "Arm and GPU jobs",
+   "gpu",
+   "fact",
+   "Each Helios GPU compute node has four NVIDIA GH200 superchips. Each combines a 72-core Arm Grace CPU with a Hopper GPU and 96 GB of high-bandwidth GPU memory. The node has 288 CPU cores and 480 GB of host RAM.\n\nThe node runs Rocky Linux 9 for aarch64. Jobs moving from the x86-64 CPU partition need compatible binaries and libraries. A separate interactive partition uses H100 accelerators and local NVMe storage.",
+   [
+    "cloud_helios",
+    191
+   ],
+   "NVIDIA Grace Hopper · 4 × GH200 · 96 GB HBM each"
+  ],
+  [
+   "cloud_frontier",
+   3,
+   3,
+   "Frontier login pool",
+   "Oak Ridge · job submission",
+   "hosting",
+   "fact",
+   "Researchers connect to frontier.olcf.ornl.gov to reach a login host at Oak Ridge in Tennessee. Slurm allocates the compute nodes that execute each parallel job.\n\nFrontier is an HPE Cray EX system with 77 cabinets of 128 compute nodes each, or 9,856 nodes. The Cray operating environment uses SUSE Linux Enterprise Server.",
+   [
+    189
+   ],
+   "HPE Cray EX · frontier.olcf.ornl.gov"
+  ],
+  [
+   "cloud_mi",
+   4,
+   3,
+   "Frontier GPU node",
+   "Multi-GPU jobs",
+   "gpu",
+   "fact",
+   "A Frontier compute node pairs a 64-core AMD EPYC processor and 512 GB of DDR4 memory with four AMD Instinct MI250X accelerators. Each package has two graphics compute dies, so Slurm and ROCm expose eight devices with 64 GB of high-bandwidth memory each.\n\nAMD Infinity Fabric connects dies within the node. Network interfaces carry traffic between nodes. Jobs can use local NVMe for scratch files or Orion for shared data.",
+   [
+    189
+   ],
+   "AMD EPYC · 4 dual-die AMD Instinct MI250X GPUs"
+  ],
+  [
+   "cloud_orion",
+   3,
+   4,
+   "Frontier storage",
+   "Parallel file system",
+   "storage",
+   "fact",
+   "Frontier jobs and Oak Ridge transfer nodes share Orion, a 679 PB Lustre file system backed by HPE ClusterStor. Progressive File Layout changes how Lustre stripes a file across storage targets as the file grows.\n\nWorking files on Orion are subject to a purge policy. Kronos provides separate nearline archival storage for data that needs longer retention.",
+   [
+    189
+   ],
+   "Orion · HPE ClusterStor · 679 PB Lustre"
+  ],
+  [
+   "cloud_frnet",
+   4,
+   4,
+   "Frontier fabric",
+   "Cluster messages and I/O",
+   "lan",
+   "fact",
+   "Each Frontier compute node connects to HPE Slingshot through four 200 Gb/s interfaces. Together they can inject up to 800 Gb/s, or 100 GB/s, into the fabric before protocol overhead. Message patterns, contention and the destination affect throughput.\n\nSlingshot carries traffic between nodes and to shared storage. GPUs inside one node can communicate over AMD Infinity Fabric.",
+   [
+    189
+   ],
+   "HPE Slingshot · 4 × 200 Gb/s NICs per node"
+  ],
+  [
+   "cloud_nova",
+   5,
+   3,
+   "VM provisioning",
+   "Compute and guest setup",
+   "compute",
+   "standard",
+   "In this private-cloud example, OpenStack Nova provisions virtual machines and uses libvirt to configure QEMU. Glance supplies boot images and Cinder manages persistent block volumes.\n\nProvisioning separates compute from storage. Once a Ceph-backed disk is attached, QEMU can read and write it through librbd while Nova and Cinder manage the instance and volume.",
+   [
+    199,
+    "cloud_rbd",
+    12
+   ],
+   "OpenStack Nova · libvirt · QEMU"
+  ],
+  [
+   "cloud_ceph",
+   5,
+   4,
+   "Distributed storage",
+   "Block, file and object I/O",
+   "storage",
+   "standard",
+   "QEMU uses librbd to access a Ceph block device. RADOS stores the data as objects on Object Storage Daemons. The CRUSH algorithm uses a cluster map and placement rules to select storage targets for each placement group. A monitor quorum maintains the cluster state.\n\nCephFS provides file access and RADOS Gateway exposes an object API. Replication or erasure coding can protect data against equipment failures. Recovering a deleted file still requires a retained version or backup.",
+   [
+    "cloud_rbd",
+    "cloud_ceph",
+    197
+   ],
+   "Ceph · RADOS · RBD · CephFS · RGW"
+  ],
+  [
+   "cloud_jupiter",
+   6,
+   3,
+   "Server fabric",
+   "Packet switching",
+   "core",
+   "fact",
+   "Jupiter connects servers within Google data centres. In its 400 Gb/s generation, one aggregation block has 512 host-facing ports and matching capacity toward the fabric. That gives 204.8 Tb/s per block. Google rates a 64-block fabric at 13.1 Pb/s of bisection bandwidth.\n\nEarly Jupiter networks used multistage Clos fabrics built from commodity switch chips. Later designs combine electronic packet switches with reconfigurable optical paths between blocks.",
+   [
+    "cloud_jupiter",
+    182,
+    188
+   ],
+   "Google Jupiter · 512 × 400 Gb/s per aggregation block"
+  ],
+  [
+   "cloud_apollo",
+   7,
+   3,
+   "Optical switch",
+   "Fibre path selection",
+   "dwdm",
+   "fact",
+   "Apollo uses steerable micro-electromechanical mirrors to connect input fibres to selected output fibres. Google’s Orion software-defined networking controller can change these optical circuits between Jupiter aggregation blocks as traffic patterns change.\n\nElectronic switches make the forwarding decision for each packet. The optical switch carries the resulting traffic across the selected fibre path.",
+   [
+    "cloud_jupiter",
+    182
+   ],
+   "Google Apollo · MEMS mirrors · Orion SDN"
+  ],
+  [
+   "cloud_belgium",
+   6,
+   4,
+   "Saint-Ghislain",
+   "Belgium · compute region",
+   "dc",
+   "fact",
+   "Google’s europe-west1 region in Saint-Ghislain, Belgium, has zones b, c and d. Accelerator options vary by zone. Zone b offers A4 machines and zone c offers A3 Mega.\n\nA Warsaw application could use this second European region for recovery. A workload that needs GPUs must have compatible machine types and enough capacity in the recovery zone.",
+   [
+    "cloud_zones",
+    "cloud_accelerators",
+    178
+   ],
+   "Google Cloud · europe-west1"
+  ],
+  [
+   "cloud_iowa",
+   7,
+   4,
+   "Council Bluffs",
+   "Iowa · replica destination",
+   "dc",
+   "fact",
+   "Google’s us-central1 region in Council Bluffs, Iowa, spans zones a, b, c and f. The example copies selected objects from Europe to this US region.\n\nCross-region replication adds data transfer costs and delay. The application’s replication policy determines which objects cross the Atlantic and where a second copy resides.",
+   [
+    "cloud_zones",
+    178,
+    179
+   ],
+   "Google Cloud · us-central1"
+  ]
+ ],
+ "edges": [
+  [
+   "cloud_wa1",
+   "cloud_dx",
+   "physical",
+   "fact",
+   "Cross-link",
+   "At WA1 a fibre cross-connect links the customer router to an AWS Direct Connect Ethernet port.",
+   [
+    "cloud_dx",
+    216,
+    176
+   ]
+  ],
+  [
+   "cloud_wa1",
+   "cloud_express",
+   "physical",
+   "fact",
+   "Peering site",
+   "WA1 provides a Warsaw handoff where a connectivity provider can connect an enterprise circuit to Microsoft’s edge.",
+   [
+    "cloud_express",
+    176
+   ]
+  ],
+  [
+   "cloud_dx",
+   "cloud_local",
+   "private",
+   "example",
+   "Private VIF",
+   "A private virtual interface reaches a Direct Connect gateway linked to the VPC’s virtual private gateway. The Warsaw Local Zone subnet belongs to that VPC.",
+   [
+    "cloud_localdx",
+    217,
+    "cloud_local"
+   ]
+  ],
+  [
+   "cloud_express",
+   "cloud_poland",
+   "private",
+   "example",
+   "VNet gateway",
+   "An ExpressRoute gateway connects Azure private peering to the selected virtual network in Poland Central.",
+   [
+    "cloud_express",
+    218,
+    219
+   ]
+  ],
+  [
+   "cloud_partner",
+   "cloud_attach",
+   "private",
+   "standard",
+   "VLAN",
+   "The partner uses the pairing key to provision the VLAN. Activating the attachment enables forwarding into the VPC.",
+   [
+    "cloud_inter",
+    "cloud_activate"
+   ]
+  ],
+  [
+   "cloud_partner",
+   "cloud_bgp",
+   "admin",
+   "standard",
+   "BGP owner",
+   "The customer router exchanges BGP routes with Google for Layer 2 service. The provider router takes that role for Layer 3.",
+   [
+    "cloud_inter"
+   ]
+  ],
+  [
+   "cloud_bgp",
+   "cloud_router",
+   "control",
+   "standard",
+   "eBGP",
+   "The peer advertises customer prefixes to Cloud Router and learns eligible VPC routes in return.",
+   [
+    "cloud_inter",
+    "cloud_activate",
+    305
+   ]
+  ],
+  [
+   "cloud_attach",
+   "cloud_router",
+   "admin",
+   "standard",
+   "Binding",
+   "The attachment binds a regional interface to Cloud Router for BGP. Packets cross the attachment itself.",
+   [
+    "cloud_activate",
+    224
+   ]
+  ],
+  [
+   "cloud_router",
+   "cloud_ctrl",
+   "control",
+   "standard",
+   "Prefixes",
+   "Cloud Router passes learned prefixes to the regional route controller and advertises eligible routes back to its peer.",
+   [
+    224
+   ]
+  ],
+  [
+   "cloud_ctrl",
+   "cloud_vpc",
+   "control",
+   "standard",
+   "Program",
+   "The VPC control plane installs dynamic routes in the regional data plane so hosts can forward packets to learned destinations.",
+   [
+    224
+   ]
+  ],
+  [
+   "cloud_attach",
+   "cloud_vpc",
+   "private",
+   "standard",
+   "Forward",
+   "The VLAN attachment carries application packets into the VPC. Andromeda forwards them using installed routes.",
+   [
+    "cloud_andromeda",
+    "cloud_inter",
+    224
+   ]
+  ],
+  [
+   "cloud_vpc",
+   "cloud_lb",
+   "private",
+   "example",
+   "TCP 443",
+   "The branch opens a TCP connection to 10.74.0.10 on port 443. The VPC needs a return route to the client through Interconnect.",
+   [
+    "cloud_proxy",
+    209
+   ]
+  ],
+  [
+   "cloud_lb",
+   "cloud_api",
+   "private",
+   "example",
+   "Proxy",
+   "Envoy opens a second connection to a healthy pod using its IP address and port from a network endpoint group.",
+   [
+    "cloud_proxy",
+    "cloud_ingress"
+   ]
+  ],
+  [
+   "cloud_api",
+   "cloud_sql",
+   "private",
+   "example",
+   "SQL proxy",
+   "The pod connects over loopback to its Cloud SQL Auth Proxy sidecar. The proxy opens an authenticated connection to the PostgreSQL instance.",
+   [
+    "cloud_auth"
+   ]
+  ],
+  [
+   "cloud_sql",
+   "cloud_standby",
+   "private",
+   "example",
+   "Sync disks",
+   "Regional storage replicates writes synchronously to both zones before Cloud SQL acknowledges a commit.",
+   [
+    "cloud_sql"
+   ]
+  ],
+  [
+   "cloud_sql",
+   "cloud_restore",
+   "admin",
+   "example",
+   "Retention",
+   "Backups retain recovery points so an operator can restore an earlier database state even after both zones have applied a deletion.",
+   [
+    "cloud_restore"
+   ]
+  ],
+  [
+   "cloud_api",
+   "cloud_files",
+   "private",
+   "example",
+   "NFS",
+   "A file-processing job mounts an NFS share to exchange files independently of the SQL transaction.",
+   [
+    211,
+    364
+   ]
+  ],
+  [
+   "cloud_sql",
+   "cloud_zonea",
+   "admin",
+   "example",
+   "Primary",
+   "The example starts with the primary in zone a. A failover can change which zone serves database requests.",
+   [
+    "cloud_sql",
+    "cloud_zones"
+   ]
+  ],
+  [
+   "cloud_standby",
+   "cloud_zoneb",
+   "admin",
+   "example",
+   "Standby",
+   "The standby in zone b can take over if the primary in zone a fails.",
+   [
+    "cloud_sql",
+    "cloud_zones"
+   ]
+  ],
+  [
+   "cloud_files",
+   "cloud_zonec",
+   "admin",
+   "example",
+   "File share",
+   "A zonal Filestore share in zone c gives multiple clients access to one directory tree. Its availability depends on that zone.",
+   [
+    364,
+    211
+   ]
+  ],
+  [
+   "cloud_public",
+   "cloud_wan",
+   "data",
+   "example",
+   "RPC",
+   "On a cache miss, the public proxy can issue an internal remote procedure call across Google’s backbone.",
+   [
+    "cloud_front",
+    187
+   ]
+  ],
+  [
+   "cloud_wan",
+   "cloud_gcs",
+   "data",
+   "example",
+   "Object read",
+   "An internal request can reach the regional storage service to read an object. A fresh edge cache hit can avoid this exchange.",
+   [
+    "cloud_front",
+    "cloud_gcsapi",
+    "cloud_bucket",
+    187
+   ]
+  ],
+  [
+   "cloud_helios",
+   "cloud_slurm",
+   "control",
+   "fact",
+   "Job request",
+   "A researcher submits a job from a Helios login host. Slurm queues it until the requested resources become available.",
+   [
+    "cloud_helios",
+    192
+   ]
+  ],
+  [
+   "cloud_slurm",
+   "cloud_cpu",
+   "control",
+   "fact",
+   "CPU job",
+   "Slurm allocates x86-64 nodes from plgrid or plgrid-bigmem according to the job’s processor and memory requirements.",
+   [
+    "cloud_helios",
+    192
+   ]
+  ],
+  [
+   "cloud_slurm",
+   "cloud_gh",
+   "control",
+   "fact",
+   "GPU job",
+   "Slurm assigns Grace Hopper nodes to eligible jobs in the plgrid-gpu-gh200 partition.",
+   [
+    "cloud_helios",
+    192
+   ]
+  ],
+  [
+   "cloud_cpu",
+   "cloud_sling",
+   "physical",
+   "fact",
+   "CPU fabric",
+   "Slingshot carries messages between x86-64 compute nodes and transports their shared storage requests.",
+   [
+    191,
+    "cloud_helios"
+   ]
+  ],
+  [
+   "cloud_gh",
+   "cloud_sling",
+   "physical",
+   "fact",
+   "GPU fabric",
+   "The GPU nodes use Slingshot interfaces to exchange data with other nodes and access shared files.",
+   [
+    191,
+    "cloud_helios"
+   ]
+  ],
+  [
+   "cloud_sling",
+   "cloud_lustre",
+   "physical",
+   "fact",
+   "Storage I/O",
+   "Compute nodes read and write Lustre files across Slingshot. Concurrent jobs share the aggregate bandwidth of the storage system.",
+   [
+    191
+   ]
+  ],
+  [
+   "cloud_frontier",
+   "cloud_mi",
+   "control",
+   "fact",
+   "Slurm",
+   "Users submit jobs from a login host. Slurm assigns compute nodes and their MI250X resources to the job.",
+   [
+    189
+   ]
+  ],
+  [
+   "cloud_mi",
+   "cloud_frnet",
+   "physical",
+   "fact",
+   "4 NICs",
+   "Each compute node injects traffic into the Slingshot fabric through four 200 Gb/s interfaces.",
+   [
+    189
+   ]
+  ],
+  [
+   "cloud_frnet",
+   "cloud_orion",
+   "data",
+   "fact",
+   "Lustre I/O",
+   "Compute jobs access the shared Orion Lustre namespace through the Slingshot fabric.",
+   [
+    189
+   ]
+  ],
+  [
+   "cloud_nova",
+   "cloud_ceph",
+   "private",
+   "standard",
+   "librbd",
+   "In this example libvirt configures a Ceph-backed virtual disk. QEMU reads and writes through librbd while Cinder and Nova manage the volume and instance.",
+   [
+    "cloud_rbd",
+    199
+   ]
+  ],
+  [
+   "cloud_jupiter",
+   "cloud_apollo",
+   "physical",
+   "fact",
+   "Optical",
+   "Apollo steers optical paths between Jupiter aggregation blocks. Electronic switches forward packets onto those paths.",
+   [
+    182,
+    "cloud_jupiter"
+   ]
+  ],
+  [
+   "cloud_belgium",
+   "cloud_iowa",
+   "private",
+   "example",
+   "Replication",
+   "In this example an application copies selected objects from Belgium to Iowa over Google’s inter-site network.",
+   [
+    187,
+    179,
+    "cloud_zones"
+   ]
+  ],
+  [
+   "cloud_wa1",
+   "cloud_waw1",
+   "data",
+   "fact",
+   "Thinx L2",
+   "Both WA1 and WAW-1 offered access to Atman’s Thinx Ethernet exchange in 2022. The principal node was at Atman WAW-2, Konstruktorska 5.",
+   [
+    "cloud_thinx"
+   ]
+  ]
+ ],
+ "boxes": [
+  [
+   0,
+   0,
+   2,
+   1,
+   "Warsaw  ·  interconnection facilities",
+   "group"
+  ],
+  [
+   0,
+   1,
+   1,
+   2,
+   "AWS  ·  Local Zone",
+   "group"
+  ],
+  [
+   1,
+   1,
+   1,
+   2,
+   "Azure  ·  Poland Central",
+   "group"
+  ],
+  [
+   2,
+   0,
+   3,
+   2,
+   "Google Cloud  ·  Partner Interconnect and VPC",
+   "group"
+  ],
+  [
+   5,
+   0,
+   2,
+   2,
+   "Warsaw  ·  private orders API and database",
+   "group"
+  ],
+  [
+   7,
+   0,
+   1,
+   1,
+   "AS15169  ·  HTTPS edge",
+   "as"
+  ],
+  [
+   7,
+   1,
+   1,
+   2,
+   "Google WAN and storage",
+   "group"
+  ],
+  [
+   2,
+   2,
+   3,
+   1,
+   "Warsaw  ·  Google Cloud compute zones",
+   "group"
+  ],
+  [
+   5,
+   2,
+   2,
+   1,
+   "Database recovery and shared files",
+   "group"
+  ],
+  [
+   0,
+   3,
+   3,
+   2,
+   "Kraków  ·  Helios job scheduling and storage",
+   "group"
+  ],
+  [
+   3,
+   3,
+   2,
+   2,
+   "Oak Ridge  ·  Frontier compute and storage",
+   "group"
+  ],
+  [
+   5,
+   3,
+   1,
+   2,
+   "Private cloud",
+   "group"
+  ],
+  [
+   6,
+   3,
+   2,
+   1,
+   "Google  ·  data centre fabric",
+   "group"
+  ],
+  [
+   6,
+   4,
+   2,
+   1,
+   "Google  ·  cross-region replication example",
+   "group"
+  ]
+ ],
+ "routes": [
+  [
+   "Cloud Router learns a private route",
+   "cloud_bgp cloud_router cloud_ctrl cloud_vpc",
+   "The enterprise peer advertises a branch prefix to Cloud Router. Google’s regional controller installs an eligible return route in the VPC. Andromeda then forwards replies through the VLAN attachment."
+  ],
+  [
+   "Helios · a scheduled GPU job",
+   "cloud_helios cloud_slurm cloud_gh cloud_sling cloud_lustre",
+   "A researcher submits a job from a Helios login host. Slurm assigns a Grace Hopper node, where the job reads and writes Lustre files over Slingshot."
+  ],
+  [
+   "Frontier · from login to Orion",
+   "cloud_frontier cloud_mi cloud_frnet cloud_orion",
+   "From a Frontier login host, a researcher submits work to Slurm. The allocated MI250X node accesses Orion files over Slingshot while the login session stays on the access network."
+  ],
+  [
+   "Managed PostgreSQL failover",
+   "cloud_api cloud_sql cloud_standby",
+   "An orders pod connects through its Cloud SQL Auth Proxy. Storage writes reach both zones synchronously. After failover the app reconnects and uses the order ID to check whether it needs to retry."
+  ]
+ ]
+}

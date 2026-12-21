@@ -1,0 +1,885 @@
+{
+  "title": "Network & facility operations",
+  "subtitle": "Provisioning, monitoring, incident response, billing, power and cooling",
+  "sources": {
+    "ops_622": [
+      "TM Forum",
+      "TMF622 · Product Ordering Management",
+      "https://www.tmforum.org/open-digital-architecture/open-apis/product-ordering-management-api-TMF622/v5.0",
+      "Product orders refer to commercial offerings and capture the options a customer selects."
+    ],
+    "ops_641": [
+      "TM Forum",
+      "TMF641 · Service Ordering Management",
+      "https://www.tmforum.org/open-digital-architecture/open-apis/service-ordering-management-api-tmf641/v4.2",
+      "The service order interface supports creation, updates, retrieval and notifications."
+    ],
+    "ops_621": [
+      "TM Forum",
+      "TMF621 · Trouble Ticket Management",
+      "https://www.tmforum.org/open-digital-architecture/open-apis/trouble-ticket-management-api-TMF621/v5.0",
+      "Management systems and partners can open and track issues with a shared ticket interface."
+    ],
+    "ops_678": [
+      "TM Forum",
+      "TMF678 · Customer Bill Management",
+      "https://www.tmforum.org/open-digital-architecture/open-apis/task-management-api-TMF678/v5.0",
+      "Customers or systems can retrieve bills and details of applied charges."
+    ],
+    "ops_netbox": [
+      "NetBox Labs",
+      "Circuit terminations",
+      "https://netboxlabs.com/docs/netbox/models/circuits/circuittermination/",
+      "Each physical circuit can have A and Z terminations linked to site objects and cables."
+    ],
+    "ops_certifiber": [
+      "Fluke Networks",
+      "CertiFiber Pro optical loss test set",
+      "https://www.flukenetworks.com/content/datasheet-certifiber-pro-optical-loss-test-set-0",
+      "The single-mode modules measure loss at nominal 1310 and 1550 nm."
+    ],
+    "ops_otr": [
+      "Fluke Networks",
+      "OptiFiber Pro OTDR",
+      "https://www.flukenetworks.com/datacom-cabling/fiber-testing/optifiber-pro-otdr",
+      "Optical time-domain reflectometry locates events on fibre runs."
+    ],
+    "ops_py": [
+      "Juniper Networks",
+      "Commit a configuration using Junos PyEZ",
+      "https://www.juniper.net/documentation/us/en/software/junos-pyez/junos-pyez-developer/topics/task/junos-pyez-program-configuration-committing.html",
+      "A confirmed commit automatically rolls back if the change is left unconfirmed."
+    ],
+    "ops_netconf": [
+      "RFC Editor",
+      "RFC 6241 · NETCONF",
+      "https://www.rfc-editor.org/rfc/rfc6241.html",
+      "A device can advertise support for candidate configuration and confirmed commits."
+    ],
+    "ops_y": [
+      "ITU-T",
+      "Y.1564 · Ethernet service activation test methodology",
+      "https://www.itu.int/rec/T-REC-Y.1564/en",
+      "Ethernet acceptance testing can separately check service configuration and performance."
+    ],
+    "ops_asseco": [
+      "Asseco",
+      "Orange Poland · Serat Deco project",
+      "https://int.asseco.com/press-room/asseco-przeniesie-klientow-orange-do-nowego-systemu-26/",
+      "The September 2015 announcement identifies Oracle BRM as the migration target for fixed business telephony and wholesale accounts."
+    ],
+    "ops_serat": [
+      "Orange Polska",
+      "Fixed-line billing migration with Asseco",
+      "https://biuroprasowe.orange.pl/informacje-prasowe/orange-polska-we-wspolpracy-z-asseco-przeniosl-ponad-3-mln-klientow-do-nowego-systemu-billingowego/",
+      "In November 2016 Orange reported migration of over three million fixed-service customers."
+    ],
+    "ops_oracle": [
+      "Oracle",
+      "BRM · Overview of billing",
+      "https://docs.oracle.com/en/industries/communications/billing-revenue/15.2/concepts/overview-billing1.html",
+      "BRM brings account items and charges together according to billing cycles."
+    ],
+    "ops_pmacct": [
+      "pmacct project",
+      "pmacct · Flow and routing telemetry",
+      "https://github.com/pmacct/pmacct",
+      "pmacct supports IPFIX, BGP and BMP as well as monitoring and accounting exports."
+    ],
+    "ops_snmp": [
+      "Prometheus",
+      "SNMP Exporter",
+      "https://github.com/prometheus/snmp_exporter",
+      "The if_mib module makes interface octet counters available for time-series analysis."
+    ],
+    "ops_if": [
+      "RFC Editor",
+      "RFC 2863 · Interfaces Group MIB",
+      "https://www.rfc-editor.org/rfc/rfc2863.html",
+      "The interface MIB includes 64-bit counters, interface state and discontinuity indicators."
+    ],
+    "ops_alert": [
+      "Prometheus",
+      "Alertmanager",
+      "https://prometheus.io/docs/alerting/latest/alertmanager/",
+      "Alertmanager groups related alerts, inhibits redundant notifications and selects receivers."
+    ],
+    "ops_open": [
+      "Orange Polska",
+      "Warsaw Data Hub · Plant at commissioning",
+      "https://biuroprasowe.orange.pl/informacje-prasowe/warsaw-data-hub-juz-dziala-orange-polska-uruchomil-swoje-najnowsze-centrum-przetwarzania-danych/",
+      "Orange identifies the electrical feeds, standby generators, N+1 precision cooling and IG-541 fire suppression."
+    ],
+    "ops_dell": [
+      "Dell Technologies",
+      "PowerEdge R660 · Technical guide",
+      "https://i.dell.com/sites/csdocuments/Product_Docs/en/poweredge-r660-technical-guide.pdf#page=18",
+      "The 1U R660 supports several network adapters, including 25 GbE SFP28 options."
+    ],
+    "ops_nic": [
+      "Intel",
+      "Ethernet Network Adapter E810-XXVDA2",
+      "https://www.intel.com/content/www/us/en/products/sku/189760/intel-ethernet-network-adapter-e810xxvda2/specifications.html",
+      "The dual-port PCIe adapter supports 25 GbE SFP28 connectivity."
+    ],
+    "ops_bond": [
+      "Linux kernel",
+      "Ethernet bonding driver",
+      "https://www.kernel.org/doc/html/latest/networking/bonding.html",
+      "The active-backup policy selects a single active interface and can monitor its carrier."
+    ],
+    "ops_qfx": [
+      "Juniper Networks",
+      "QFX5120 system overview",
+      "https://www.juniper.net/documentation/us/en/hardware/qfx5120/topics/topic-map/qfx5120-system-overview.html",
+      "The QFX5120-48Y offers 48 ports at up to 25 GbE and eight uplinks at up to 100 GbE."
+    ],
+    "ops_lr": [
+      "Juniper Networks",
+      "QSFP-100GBASE-LR4 · Hardware specifications",
+      "https://apps.juniper.net/hct/model/QSFP-100GBASE-LR4/hwspecs",
+      "The 10 km module specifies per-lane minimum transmit power of −4.3 dBm and minimum receiver input of −10.6 dBm."
+    ]
+  },
+  "nodes": [
+    [
+      "ops_order",
+      0,
+      0,
+      "Product order",
+      "Select service and terms",
+      "order",
+      "example",
+      "In this example, a business support system (BSS) takes an order for Orange Internet Premium through the TM Forum TMF622 API. The order ties the customer and installation address to the requested bandwidth, term and service-level agreement (SLA).\n\nThe operator prices installation, monthly access and customer equipment. A delivery date depends on available ducts, power, the access supplier and any backup path the customer requested.",
+      [
+        3,
+        5,
+        7,
+        "ops_622"
+      ],
+      "TMF622 · BSS / Internet Premium"
+    ],
+    [
+      "ops_oss",
+      1,
+      0,
+      "Service orders",
+      "Provision access and IP",
+      "build",
+      "example",
+      "An operations support system (OSS) turns one product order into work for access, IP routing, customer equipment and any VPN or backup service. In this example the TMF641 API carries the service orders. Each has an ID, an activation time, an owner and a test plan. Linking retries to the original order prevents duplicate circuits.\n\nWith Orange’s reverse bitstream service the infrastructure partner handles faults through the optical network terminal. With a passive fibre lease the service provider can supply its own access electronics.",
+      [
+        "ops_641",
+        28,
+        29,
+        30
+      ],
+      "TMF641 · OSS / access + IP service"
+    ],
+    [
+      "ops_inventory",
+      2,
+      0,
+      "Circuit inventory",
+      "Ports, cables and addresses",
+      "db",
+      "example",
+      "NetBox records both ends of a circuit, from each site and rack down to the device, interface, cable and IP address. The provider and circuit ID link the physical path to the service, including its VLAN and routing table.\n\nFor a protected 1 GbE circuit with 500 Mb/s committed throughput, the design reserves capacity on both paths. Comparing the recorded ducts and upstream sites can expose a shared failure point before installation.",
+      [
+        "ops_netbox",
+        23,
+        25
+      ],
+      "NetBox · A/Z ports, IPAM and DCIM"
+    ],
+    [
+      "ops_field",
+      3,
+      0,
+      "Fibre testing",
+      "Measure loss and find faults",
+      "build",
+      "example",
+      "The installer checks strand labels and polarity, then cleans and inspects the connectors. A Fluke CertiFiber Pro measures insertion loss in both directions at 1310 and 1550 nm on an isolated single-mode fibre link.\n\nIf loss exceeds the budget, an OptiFiber Pro optical time-domain reflectometer (OTDR) helps locate a bend, splice or reflection. Launch and receive fibres help test the end connectors. The technician attaches the measurements to the circuit ID for repair or acceptance.",
+      [
+        "ops_certifiber",
+        "ops_otr",
+        29,
+        37,
+        38
+      ],
+      "Fluke CertiFiber Pro + OptiFiber Pro"
+    ],
+    [
+      "ops_change",
+      4,
+      0,
+      "Router changes",
+      "NETCONF · timed rollback",
+      "ce",
+      "example",
+      "Junos PyEZ uses NETCONF to change a router’s configuration. In this example the automation checks that the router supports a candidate configuration and confirmed commits, locks the candidate, loads the reviewed changes and validates them. Calling commit(confirm=5) activates the changes for five minutes.\n\nThe operator tests management access from an independent path, checks VLANs, routing tables and accepted routes, and tests the customer service. A confirming commit keeps the change. If confirmation never arrives, Junos restores the previous configuration.",
+      [
+        "ops_py",
+        "ops_netconf"
+      ],
+      "Junos PyEZ"
+    ],
+    [
+      "ops_sla",
+      5,
+      0,
+      "Service acceptance",
+      "Ethernet quality and SLA",
+      "assure",
+      "example",
+      "A Y.1564 Ethernet test checks each service profile, then runs the services together at their committed rates. The operator compares frame loss, delay and delay variation with the agreed limits. The results and activation time give the support team a baseline.\n\nA TMF621 ticket can track a later fault through acknowledgement, restoration and retesting. At 99.95% availability over 30 days, the allowance is 43,200 × 0.0005 = 21.6 minutes of downtime. Orange credits qualifying breaches for which it is responsible.",
+      [
+        "ops_y",
+        "ops_621",
+        5,
+        30
+      ],
+      "Y.1564 · TMF621 tickets / SLA clock"
+    ],
+    [
+      "ops_brm",
+      6,
+      0,
+      "Billing system",
+      "Rate usage and apply fees",
+      "bill",
+      "fact",
+      "Oracle Billing and Revenue Management (BRM) brings together usage charges, recurring fees and adjustments for each account and billing cycle. Reconciliation checks the active services, dates and total charges before invoicing.\n\nAsseco’s Serat Deco project targeted Oracle BRM for Orange Polska’s business fixed telephony and wholesale accounts in 2015. Orange completed a fixed-service migration covering over three million customers in 2016.",
+      [
+        "ops_asseco",
+        "ops_serat",
+        "ops_oracle"
+      ],
+      "Oracle BRM · Orange / Asseco · 2015–16"
+    ],
+    [
+      "ops_invoice",
+      7,
+      0,
+      "Customer invoice",
+      "Fees, usage and credits",
+      "order",
+      "example",
+      "The customer can retrieve the invoice and its charge details through the TMF678 API. The bill combines activation charges, recurring fees, usage and any SLA credits. Access ports, virtual circuits and IP transit may each have a separate line. A cloud provider may bill port hours and outbound transfer separately.\n\nFor an example using the Equinix burst method, a 30-day month has 8,640 five-minute samples. Sort them from highest to lowest, discard 432 and keep sample 433. If it is 620 Mb/s against a 500 Mb/s commitment, the excess charge applies to 120 Mb/s.",
+      [
+        "ops_678",
+        5,
+        397,
+        398,
+        396,
+        23
+      ],
+      "TMF678 · Customer Bill Management"
+    ],
+    [
+      "ops_ripe",
+      0,
+      1,
+      "Route monitoring",
+      "BGP routes and IP paths",
+      "root",
+      "fact",
+      "RIPE RIS collectors record the BGP routes that networks advertise to them. RIPE Atlas probes test reachability and DNS and can trace IP paths from different locations. A change in the advertised AS path may explain a change in latency or reachability.\n\nCompare the same time window, target prefix and address family. A BGP path groups routers into networks. A traceroute can skip silent interfaces or cross a tunnel, and replies may take a different route.",
+      [
+        399,
+        400,
+        365
+      ],
+      "RIPE RIS + Atlas"
+    ],
+    [
+      "ops_flows",
+      1,
+      1,
+      "Flow collector",
+      "IPFIX traffic and BGP updates",
+      "rr",
+      "example",
+      "In this example, pmacct collects traffic records through IP Flow Information Export (IPFIX) and routing information through the BGP Monitoring Protocol (BMP). If traffic shifts from one uplink to another, compare the shift with route withdrawals and interface counters.\n\nThe exporter ID, observation domain and template identify the meaning of each flow record. Sampling and lost exports can hide short bursts. BMP records can show routes before or after import policy, so the operator needs to know which view each router exports.",
+      [
+        "ops_pmacct",
+        318,
+        319
+      ],
+      "pmacct · IPFIX / BMP"
+    ],
+    [
+      "ops_metrics",
+      2,
+      1,
+      "Interface metrics",
+      "Link state, load and errors",
+      "storage",
+      "example",
+      "Prometheus collects time series from the SNMP Exporter. The exporter reads interface state, error counts and 64-bit octet counters from IF-MIB over a dedicated management network using read-only SNMPv3 access. Circuit IDs connect those measurements to inventory.\n\nA rise of 1,500,000,000 outbound octets in 15 seconds gives 800 Mb/s, or 80% of a nominal 1 Gb/s link. Skip intervals that include a counter reset. Synchronised clocks make traffic changes easier to compare with routing events.",
+      [
+        "ops_snmp",
+        "ops_if",
+        391
+      ],
+      "Prometheus · SNMP Exporter · IF-MIB"
+    ],
+    [
+      "ops_alert",
+      3,
+      1,
+      "Alert routing",
+      "Group incidents by site",
+      "noc",
+      "example",
+      "Prometheus evaluates alert rules and tells Alertmanager when a condition starts or clears. Alertmanager groups related alerts by site, circuit and symptom, then sends them to the duty team.\n\nA site outage can trigger dozens of interface alarms. Once the site failure is known, Alertmanager can suppress duplicate pages while retaining the individual alerts. Missing monitoring samples need their own alarm so a failed collector cannot make a broken link look healthy.",
+      [
+        "ops_alert",
+        "ops_snmp"
+      ],
+      "Prometheus Alertmanager"
+    ],
+    [
+      "ops_noc",
+      4,
+      1,
+      "Network operations",
+      "Monitor and restore service",
+      "noc",
+      "fact",
+      "Orange’s European network operations centre (GNOC Europe) brought together teams in Poland and Romania. In the 2015 operating model they monitored the fixed and mobile cores, transmission links and service platforms around the clock. They restored services remotely and escalated difficult faults to specialists.\n\nFor example, if several circuits fail together, an operator can look for a common fibre path or a recent change. A technician can repair the fibre, or the change team can roll back the configuration. The operator then compares service quality with the acceptance baseline.",
+      [
+        35,
+        38,
+        365
+      ],
+      "GNOC Europe · Orange Polska · 24/7 NOC"
+    ],
+    [
+      "ops_soc",
+      5,
+      1,
+      "Security operations",
+      "Correlate events and triage",
+      "soc",
+      "fact",
+      "Orange Polska offers round-the-clock security monitoring using HP ArcSight or IBM QRadar. These security information and event management (SIEM) systems bring together events from customer equipment so an analyst can investigate related activity across several devices.\n\nEach event needs a timestamp and source identity. A failed log feed can hide an incident. Analysts monitor ingestion and coordinate with operations staff when a response could affect customer traffic.",
+      [
+        14,
+        15
+      ],
+      "Orange SOC · HP ArcSight or IBM QRadar"
+    ],
+    [
+      "ops_shield",
+      6,
+      1,
+      "Threat filtering",
+      "DNS and IP routing policy",
+      "auth",
+      "fact",
+      "CyberTarcza can change the answer an Orange DNS resolver gives for a flagged domain. This policy applies to lookups that reach a participating resolver. Cached answers may persist until they expire.\n\nA separate BGP policy can steer traffic to a flagged IP address within Orange’s network. An IP-level action can affect unrelated services sharing that address, so the team tracks name and address policies separately.",
+      [
+        366,
+        370
+      ],
+      "CyberTarcza · CERT Orange · DNS / BGP"
+    ],
+    [
+      "ops_ddos",
+      7,
+      1,
+      "DDoS mitigation",
+      "Upstream traffic filtering",
+      "soc",
+      "fact",
+      "Orange Wholesale lets a customer firewall signal traffic filters to Orange routers using BGP FlowSpec. Filtering upstream keeps unwanted traffic from filling the customer’s access link.\n\nA selective rule can leave unrelated flows intact. A destination blackhole can discard all packets to the affected address, including legitimate traffic. The operator limits each rule to the customer’s authorised scope, sets an expiry time and checks that service recovers after withdrawal.",
+      [
+        22,
+        335,
+        336,
+        333,
+        334
+      ],
+      "Orange Wholesale DDoS Protection · FlowSpec"
+    ],
+    [
+      "ops_wdh",
+      0,
+      2,
+      "Site infrastructure",
+      "Warsaw Data Hub · Łazy",
+      "dc",
+      "fact",
+      "Orange’s Warsaw Data Hub combines a network site with four independent 400 m² server halls at Aleja Krakowska 180 in Łazy. Together they provide 1,600 m² of net colocation space. The PN-EN 50600 class 3 design includes separate access zones and IG-541 fire suppression.\n\nA tenant can plan recovery at Łódź or Warsaw Natolin. Maintaining service across a site failure requires replicated state, separate access paths and a tested way to switch users to the surviving site.",
+      [
+        11,
+        "ops_open",
+        12
+      ],
+      "PN-EN 50600 class 3 · IG-541 fire suppression"
+    ],
+    [
+      "ops_power",
+      1,
+      2,
+      "Power supply",
+      "Utility, UPS and backup",
+      "order",
+      "fact",
+      "Warsaw Data Hub draws power from two separate supply areas, each rated at 4.1 MW. Three 1.8 MW generators provide emergency power with a 72-hour fuel reserve at commissioning. Two independent 230 V circuits backed by uninterruptible power supplies (UPS) serve each cabinet.\n\nThe critical capacity is the load the facility can support with one supply path unavailable. Cooling and conversion losses also draw power. The UPS must carry the load while the generators start.",
+      [
+        11,
+        "ops_open"
+      ],
+      "Two 4.1 MW feeds · 3 × 1.8 MW standby generators"
+    ],
+    [
+      "ops_rack",
+      2,
+      2,
+      "Server cabinets",
+      "Metered power on two feeds",
+      "origin",
+      "fact",
+      "Orange offers 42U and 47U cabinets with separate metering and an average allocation of 4.5 kW. Higher densities are available by arrangement. Two power paths serve each cabinet. A static transfer switch can supply a compatible device with only one power input.\n\nIn the 42U example, fibre panels occupy U41–42, switches U39–40 and four servers U35–38. A 3.6 kW load leaves 0.9 kW against a 4.5 kW allowance. Either feed must carry all 3.6 kW if the other fails.",
+      [
+        11,
+        "ops_qfx",
+        "ops_dell"
+      ],
+      "42U / 47U racks · Orange · 4.5 kW average"
+    ],
+    [
+      "ops_cooling",
+      3,
+      2,
+      "Cooling system",
+      "Separate hot and cold aisles",
+      "zone",
+      "fact",
+      "Warsaw Data Hub uses independent chilled-water lines and precision air conditioning. Separate hot and cold aisles keep server exhaust away from air intakes. N+1 provides one spare cooling unit above the number required for the specified load. Shared pumps, power or controls can still fail together.\n\nThe example cabinet draws 3.6 kW and releases about 3.6 kW of heat, or 12,300 BTU/h. Inlet temperature readings at several heights help identify hot spots that a single room sensor may miss.",
+      [
+        11,
+        "ops_open"
+      ],
+      "N+1 cooling · chilled water"
+    ],
+    [
+      "ops_host",
+      4,
+      2,
+      "Rack servers",
+      "Active and standby links",
+      "compute",
+      "example",
+      "This example uses four 1U Dell PowerEdge R660 servers with redundant power supplies, mirrored system storage and dual-port Intel E810-XXVDA2 SFP28 adapters. Each server connects one 25 GbE port to each of two leaf switches.\n\nLinux active-backup bonding sends traffic on one port at a time. If the active link loses carrier, the bond can switch to the standby port. Both ports still share one adapter. Separate adapters would also protect against a card failure.",
+      [
+        "ops_dell",
+        "ops_nic",
+        "ops_bond"
+      ],
+      "Dell PowerEdge R660 · Intel E810-XXVDA2 · Linux bond"
+    ],
+    [
+      "ops_tor",
+      5,
+      2,
+      "Leaf switches",
+      "Connect servers to spines",
+      "lan",
+      "example",
+      "Each Juniper QFX5120-48Y running Junos has 48 SFP28 downlinks and eight QSFP28 uplinks. In this rack each leaf serves four 25 GbE server links and uses two 100 GbE uplinks to separate spines. Both leaves provide the same logical network so a server can move its active link between them.\n\nIf all four servers switch to one leaf, their combined line rate reaches 100 Gb/s. With only one 100 GbE uplink left, the surviving switch has no spare uplink capacity at full server load.",
+      [
+        "ops_qfx",
+        "ops_bond"
+      ],
+      "Juniper · 2 × QFX5120-48Y · Junos"
+    ],
+    [
+      "ops_lr4",
+      6,
+      2,
+      "Optical transceiver",
+      "Carry the switch uplink",
+      "dwdm",
+      "example",
+      "The Juniper QSFP-100GBASE-LR4 converts a 100 GbE uplink into four optical lanes over single-mode fibre with a rated reach of 10 km. Minimum transmit power is −4.3 dBm per lane and minimum receive power is −10.6 dBm. The difference gives a preliminary 6.3 dB power budget.\n\nFor a 5 km example, allow 5 × 0.35 dB for fibre, 4 × 0.4 dB for connector pairs and 2 × 0.1 dB for splices. Estimated loss is 3.55 dB. A 2 dB reserve leaves 0.75 dB of margin. Measure both strands and check per-lane power, overload limits and errors at each end.",
+      [
+        "ops_lr",
+        "ops_qfx",
+        "ops_certifiber",
+        "ops_otr"
+      ],
+      "Juniper QSFP-100GBASE-LR4 · 100 GbE · 4 optical lanes"
+    ],
+    [
+      "ops_patch",
+      7,
+      2,
+      "Fibre cross-connect",
+      "Join two racks or networks",
+      "colo",
+      "example",
+      "A duplex OS2 cross-connect joins equipment through labelled fibre distribution panels. One strand carries traffic in each direction. The installer records the A and Z ports, strand IDs, connectors, polarity and expected loss, then checks that each transmitter reaches the opposite receiver.\n\nEquinix supplies single-mode fibre for new IBX cross-connects. At Warsaw Data Hub, tenants can order connections such as dark fibre, DWDM or Ethernet. In any facility, two fibres in the same sheath can fail in a single cut.",
+      [
+        11,
+        51,
+        "ops_netbox",
+        "ops_certifiber"
+      ],
+      "OS2 pair · A and Z panels"
+    ]
+  ],
+  "edges": [
+    [
+      "ops_order",
+      "ops_oss",
+      "admin",
+      "example",
+      "Decompose",
+      "The order manager turns one TMF622 product order into one or more TMF641 service orders. The shared product ID keeps them linked.",
+      [
+        "ops_622",
+        "ops_641"
+      ]
+    ],
+    [
+      "ops_oss",
+      "ops_inventory",
+      "admin",
+      "example",
+      "Reserve",
+      "The provisioning system reserves ports, addresses and circuit capacity in NetBox by service ID. A cancelled order releases the reservation.",
+      [
+        "ops_641",
+        "ops_netbox"
+      ]
+    ],
+    [
+      "ops_inventory",
+      "ops_field",
+      "admin",
+      "example",
+      "Dispatch",
+      "A work order tells the installer which panels and ports to connect and what to test. The installer reconciles the labels with NetBox after the visit.",
+      [
+        "ops_netbox",
+        30,
+        38
+      ]
+    ],
+    [
+      "ops_field",
+      "ops_change",
+      "admin",
+      "example",
+      "Test record",
+      "The installer attaches the loss measurements to the circuit ID. Matching that ID to the router port helps prevent activating the wrong interface.",
+      [
+        "ops_certifiber",
+        "ops_py"
+      ]
+    ],
+    [
+      "ops_change",
+      "ops_sla",
+      "admin",
+      "example",
+      "Handover",
+      "After the configuration change, the operator tests transport and routing before running the Ethernet service acceptance test.",
+      [
+        "ops_py",
+        "ops_y"
+      ]
+    ],
+    [
+      "ops_sla",
+      "ops_brm",
+      "admin",
+      "example",
+      "Start / SLA",
+      "The accepted activation date starts recurring charges. Later, the billing system applies eligible SLA credits to the affected service.",
+      [
+        5,
+        "ops_oracle"
+      ]
+    ],
+    [
+      "ops_brm",
+      "ops_invoice",
+      "admin",
+      "example",
+      "Bill detail",
+      "The TMF678 interface gives the customer access to the invoice and its individual charges after reconciliation.",
+      [
+        "ops_678",
+        "ops_oracle"
+      ]
+    ],
+    [
+      "ops_ripe",
+      "ops_flows",
+      "admin",
+      "example",
+      "Correlate",
+      "An analyst compares route changes at RIPE RIS and reachability from RIPE Atlas with local pmacct records for the same target and time window.",
+      [
+        399,
+        400,
+        "ops_pmacct"
+      ]
+    ],
+    [
+      "ops_flows",
+      "ops_metrics",
+      "admin",
+      "example",
+      "Compare",
+      "Compare sampling-adjusted flow volumes with counter changes for the same interface, direction and interval. A gap may indicate lost flow exports.",
+      [
+        318,
+        "ops_if",
+        "ops_pmacct"
+      ]
+    ],
+    [
+      "ops_inventory",
+      "ops_metrics",
+      "admin",
+      "example",
+      "Circuit ID",
+      "The provider and circuit ID connect NetBox inventory to interface metrics even when replacing a device changes its interface numbers.",
+      [
+        "ops_netbox",
+        "ops_snmp"
+      ]
+    ],
+    [
+      "ops_metrics",
+      "ops_alert",
+      "control",
+      "example",
+      "Alert rules",
+      "Prometheus evaluates alert rules and tells Alertmanager when conditions start or clear. Alertmanager groups notifications and selects recipients.",
+      [
+        "ops_alert"
+      ]
+    ],
+    [
+      "ops_alert",
+      "ops_noc",
+      "admin",
+      "example",
+      "Page",
+      "In this example Alertmanager pages the duty team with the affected site, circuit and symptom. Grouping by site helps staff recognise a shared outage.",
+      [
+        "ops_alert",
+        35
+      ]
+    ],
+    [
+      "ops_noc",
+      "ops_change",
+      "admin",
+      "example",
+      "Change",
+      "The incident owner can ask the change team to roll back a recent router change or apply a reviewed fix through Junos PyEZ.",
+      [
+        35,
+        "ops_py"
+      ]
+    ],
+    [
+      "ops_noc",
+      "ops_soc",
+      "admin",
+      "example",
+      "Escalate",
+      "When abnormal traffic coincides with a service outage, network operators and security analysts compare the affected circuits, event timestamps and customer impact.",
+      [
+        14,
+        35
+      ]
+    ],
+    [
+      "ops_soc",
+      "ops_sla",
+      "admin",
+      "example",
+      "Ticket",
+      "The ticket ties service impact to the incident timeline. The service agreement determines whether the customer qualifies for a credit.",
+      [
+        "ops_621",
+        14,
+        5
+      ]
+    ],
+    [
+      "ops_soc",
+      "ops_shield",
+      "admin",
+      "example",
+      "Review",
+      "A security analyst can refer a suspicious domain or IP address to the response team for policy review.",
+      [
+        14,
+        366
+      ]
+    ],
+    [
+      "ops_soc",
+      "ops_ddos",
+      "admin",
+      "example",
+      "Escalate",
+      "When unwanted traffic saturates an access link, the customer’s security team can ask the upstream provider to filter it before it reaches that link.",
+      [
+        14,
+        22
+      ]
+    ],
+    [
+      "ops_wdh",
+      "ops_power",
+      "physical",
+      "fact",
+      "Supply",
+      "Two independent supply lines serve Orange’s Łazy facility, with generators available for backup.",
+      [
+        11,
+        "ops_open"
+      ]
+    ],
+    [
+      "ops_power",
+      "ops_rack",
+      "physical",
+      "fact",
+      "UPS A / B",
+      "Two independent UPS-backed 230 V circuits feed each cabinet. If one fails, the other must carry the full rack load.",
+      [
+        11
+      ]
+    ],
+    [
+      "ops_cooling",
+      "ops_rack",
+      "physical",
+      "fact",
+      "Airflow",
+      "The cooling system feeds cold air to server intakes and keeps the hot exhaust in a separate aisle.",
+      [
+        11,
+        "ops_open"
+      ]
+    ],
+    [
+      "ops_host",
+      "ops_cooling",
+      "physical",
+      "example",
+      "Heat load",
+      "Nearly all the electrical power entering the servers becomes heat in the cabinet. Power meters and inlet temperature sensors help track the cooling load.",
+      [
+        11,
+        "ops_open",
+        "ops_dell"
+      ]
+    ],
+    [
+      "ops_host",
+      "ops_tor",
+      "physical",
+      "example",
+      "25 GbE",
+      "Each server connects a 25 GbE port to each leaf switch. The Linux bond uses only one of those links at a time.",
+      [
+        "ops_nic",
+        "ops_qfx",
+        "ops_bond"
+      ]
+    ],
+    [
+      "ops_tor",
+      "ops_lr4",
+      "physical",
+      "example",
+      "QSFP28",
+      "A QSFP28 uplink accepts the LR4 transceiver. Fibre length and measured loss determine whether the optical link fits its power budget.",
+      [
+        "ops_qfx",
+        "ops_lr"
+      ]
+    ],
+    [
+      "ops_lr4",
+      "ops_patch",
+      "physical",
+      "example",
+      "SMF pair",
+      "The two strands carry opposite directions through the distribution frame. Each mated connector pair adds loss to the channel.",
+      [
+        "ops_lr",
+        "ops_certifiber",
+        51
+      ]
+    ],
+    [
+      "ops_tor",
+      "ops_soc",
+      "admin",
+      "example",
+      "Events",
+      "In this example the leaf switches send device events to the security monitoring system over a separate management path.",
+      [
+        14,
+        "ops_qfx"
+      ]
+    ]
+  ],
+  "boxes": [
+    [
+      0,
+      0,
+      8,
+      1,
+      "Circuit provisioning · customer order to first bill",
+      "group"
+    ],
+    [
+      0,
+      1,
+      8,
+      1,
+      "Monitoring, fault isolation and incident response",
+      "group"
+    ],
+    [
+      0,
+      2,
+      8,
+      1,
+      "Łazy · power, cooling and a sample server rack",
+      "group"
+    ]
+  ],
+  "routes": [
+    [
+      "Activating a business circuit",
+      "ops_order ops_oss ops_inventory ops_field ops_change ops_sla ops_brm ops_invoice",
+      "Follow a sample order from the sales system through NetBox, fibre tests and router configuration. Acceptance sets the start date for billing. The invoice combines service charges and eligible credits."
+    ],
+    [
+      "Rack uplink · 25 to 100 GbE",
+      "ops_host ops_tor ops_lr4 ops_patch",
+      "Follow an example server link through a leaf switch, an optical transceiver and the patch panels. Compare the capacity left after a switch failure with the optical margin available on the uplink."
+    ],
+    [
+      "Finding and fixing a fault",
+      "ops_ripe ops_flows ops_metrics ops_alert ops_noc ops_change ops_sla",
+      "Compare external reachability with local traffic and interface counters. Follow a grouped alert to the operations team, review a router change and retest the circuit against its acceptance baseline."
+    ]
+  ]
+}

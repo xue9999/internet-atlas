@@ -1,0 +1,158 @@
+
+Running src/package.py
+499 cards 674 links 122 journeys 932 unique URLs 18 sections
+Configuration check passed. Six routers, four origins, 14 links and two RTR endpoints.
+Packet stories {'stories': 20, 'packets': 337, 'hops': 902, 'mapped': 733, 'illustrative': 169, 'sources': 116}
+Internet-Atlas.html 4198477 bytes 8ce3ac8da0
+HTML byte match 8ce3ac8da09fd0cce2ac7b275a18d6cbea5bd42afd76b5dd86dd0bbdb7cdf152
+
+Running tests/content.py
+test_downloadable_lab (__main__.Content.test_downloadable_lab) ... ok
+test_engineering_data (__main__.Content.test_engineering_data) ... ok
+test_self_contained_assets (__main__.Content.test_self_contained_assets) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.068s
+
+OK
+
+Running tests/regressions.py
+test_citations_and_limits (__main__.Graph.test_citations_and_limits) ... ok
+test_coverage_boundaries (__main__.Graph.test_coverage_boundaries) ... ok
+test_every_step (__main__.Graph.test_every_step) ... ok
+test_explicit_links (__main__.Graph.test_explicit_links) ... ok
+test_functional_regions_and_models (__main__.Graph.test_functional_regions_and_models) ... ok
+test_inventory (__main__.Graph.test_inventory) ... ok
+test_reject_ambiguity_reverse_and_drift (__main__.Graph.test_reject_ambiguity_reverse_and_drift) ... ok
+test_walks (__main__.Graph.test_walks) ... ok
+test_collector_rows (__main__.Measured.test_collector_rows) ... ok
+test_field_plan_has_no_measurements (__main__.Measured.test_field_plan_has_no_measurements) ... ok
+test_neighbours_and_origins (__main__.Measured.test_neighbours_and_origins) ... ok
+test_trace_attempts (__main__.Measured.test_trace_attempts) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.011s
+
+OK
+Components ignoring direction and plane [445, 32, 12, 10]
+
+Running tests/grouping.py
+test_node_details_and_citations (__main__.Grouping.test_node_details_and_citations) ... ok
+test_original_connections_and_packet_headers (__main__.Grouping.test_original_connections_and_packet_headers) ... ok
+test_original_stops_and_selected_connections (__main__.Grouping.test_original_stops_and_selected_connections) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.044s
+
+OK
+
+Running tests/trace_packets.py
+test_actor_and_hop_fields (__main__.PacketStories.test_actor_and_hop_fields) ... ok
+test_broker_and_chat_streams (__main__.PacketStories.test_broker_and_chat_streams) ... ok
+test_hop_order_and_indices (__main__.PacketStories.test_hop_order_and_indices) ... ok
+test_iptv_is_multicast_until_the_box (__main__.PacketStories.test_iptv_is_multicast_until_the_box) ... ok
+test_mobile_protection_and_return_path (__main__.PacketStories.test_mobile_protection_and_return_path) ... ok
+test_parallel_service_choices (__main__.PacketStories.test_parallel_service_choices) ... ok
+test_published_stories (__main__.PacketStories.test_published_stories) ... ok
+test_required_examples_and_unique_stories (__main__.PacketStories.test_required_examples_and_unique_stories) ... ok
+test_story_fields_and_sources (__main__.PacketStories.test_story_fields_and_sources) ... ok
+test_tunnel_and_translation_boundaries (__main__.PacketStories.test_tunnel_and_translation_boundaries) ... ok
+test_wrong_map_connection (__main__.PacketStories.test_wrong_map_connection) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.069s
+
+OK
+Packet stories {'stories': 20, 'packets': 337, 'hops': 902, 'mapped': 733, 'illustrative': 169, 'sources': 116}
+
+Running tests/geometry.py
+test_endpoints (__main__.Geometry.test_endpoints) ... ok
+test_group_membership (__main__.Geometry.test_group_membership) ... ok
+test_independent_lanes (__main__.Geometry.test_independent_lanes) ... ok
+test_obstacles_and_boundaries (__main__.Geometry.test_obstacles_and_boundaries) ... ok
+test_published_geometry (__main__.Geometry.test_published_geometry) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 7.137s
+
+OK
+18 sections, 499 cards, 674 links
+Bend counts {0: 378, 1: 24, 2: 142, 3: 47, 4: 45, 5: 20, 6: 9, 7: 4, 8: 1, 10: 2, 11: 1, 13: 1}
+952 perpendicular crossings, closest parallel tracks 10.9 px
+
+Running tests/metro.py
+test_boundaries_and_loopbacks (__main__.Metro.test_boundaries_and_loopbacks) ... ok
+test_patch_schedule_and_parts (__main__.Metro.test_patch_schedule_and_parts) ... ok
+test_rendered_wires_and_ipv6 (__main__.Metro.test_rendered_wires_and_ipv6) ... ok
+test_single_fault_matrix (__main__.Metro.test_single_fault_matrix) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.006s
+
+OK
+
+Running tools/observations.py
+5617 TPNET Orange Polska Spolka Akcyjna, PL 313 distinct neighbours, 80 prefixes
+12743 PTK-CENTERTEL Orange Polska Spolka Akcyjna, PL 1 distinct neighbours, 1 prefixes
+21395 cPoP Orange Polska Spolka Akcyjna, PL 10 distinct neighbours, 3 prefixes
+29535 MIX2_OpenPeering Orange Polska Spolka Akcyjna, PL 402 distinct neighbours, 14 prefixes
+33900 TPSA-MPLSNET-AS Orange Polska Spolka Akcyjna, PL 0 distinct neighbours, 0 prefixes
+43447 ORANGE-PL Orange Polska Spolka Akcyjna, PL 0 distinct neighbours, 0 prefixes
+39552 RIS records, 118 snapshots. {'Valid': 112, 'NotFound': 3}
+75 Atlas traces, 32 with a target reply
+
+Running tools/check_sources.py
+932 references to 931 unique request URLs.
+References by HTTP response {200: 887, 202: 2, 403: 38, 404: 1, 406: 4}
+887 retrieved, 45 unconfirmed.
+
+Running src/lab/lab.py check
+Configuration manifest consistent.
+
+Running src/metro_lab/design_v6.py
+Configuration check passed. Six routers, four origins, 14 links and two RTR endpoints.
+
+Running src/metro_lab/verify.py
+Configuration check passed. Six routers, four origins, 14 links and two RTR endpoints.
+IPv4 4 → 6 → 4. IPv6 25 states × 4 pairs × 2 directions.
+Longest sampled batch to application verification, ms 5414.0
+Largest observed echo reply gap, ms 5189.74
+All checks passed.
+
+Running src/metro_lab/verify.py --results output/verification-2026-12-20/rerun
+Configuration check passed. Six routers, four origins, 14 links and two RTR endpoints.
+IPv4 4 → 6 → 4. IPv6 25 states × 4 pairs × 2 directions.
+Longest sampled batch to application verification, ms 5488.0
+Largest observed echo reply gap, ms 5183.21
+All checks passed.
+
+Running src/metro_lab/junos_candidate.py
+Configuration check passed. Six routers, four origins, 14 links and two RTR endpoints.
+Six candidate configurations, 14 patches, 700 directed load estimates and 75 untested field cases agree.
+52 lab files match their hashes and source tree.
+
+Running tools/check_sources.py --cache output/reproduction/source-cache
+932 references to 931 unique request URLs.
+References by HTTP response {200: 887, 202: 2, 403: 38, 404: 1, 406: 4}
+887 retrieved, 45 unconfirmed.
+
+Running tools/observations.py --cache output/reproduction/ripe-inputs --output <temporary>/observations.json
+5617 TPNET Orange Polska Spolka Akcyjna, PL 313 distinct neighbours, 80 prefixes
+12743 PTK-CENTERTEL Orange Polska Spolka Akcyjna, PL 1 distinct neighbours, 1 prefixes
+21395 cPoP Orange Polska Spolka Akcyjna, PL 10 distinct neighbours, 3 prefixes
+29535 MIX2_OpenPeering Orange Polska Spolka Akcyjna, PL 402 distinct neighbours, 14 prefixes
+33900 TPSA-MPLSNET-AS Orange Polska Spolka Akcyjna, PL 0 distinct neighbours, 0 prefixes
+43447 ORANGE-PL Orange Polska Spolka Akcyjna, PL 0 distinct neighbours, 0 prefixes
+39552 RIS records, 118 snapshots. {'Valid': 112, 'NotFound': 3}
+75 Atlas traces, 32 with a target reply
+Saved <temporary>/observations.json b999bd5c6d705b2dd16eb21e776c02621839976063ed5bd22b2ca395f7b36a25
+RIPE extract byte match b999bd5c6d705b2dd16eb21e776c02621839976063ed5bd22b2ca395f7b36a25
+112 offline packages match the lock.
+
+Running tests/exports.py --release
+SVG, four JSON exports, eleven CSV tables, two ZIPs and two individual kit files match the atlas.
+
+Running tests/exports.py
+SVG, four JSON exports, eleven CSV tables, two ZIPs and two individual kit files match the atlas.
+
+All selected offline checks passed.

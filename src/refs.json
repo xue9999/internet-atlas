@@ -1,0 +1,2802 @@
+[
+ {
+  "title": "Biznesowy VPN",
+  "url": "https://www.orange.pl/duze-firmy/biznesowy-vpn",
+  "org": "Orange Polska",
+  "topic": "b2b",
+  "note": "Orange connects branch networks privately over a shared IP/MPLS backbone."
+ },
+ {
+  "title": "Miejski Ethernet",
+  "url": "https://www.orange.pl/duze-firmy/miejski-ethernet",
+  "org": "Orange Polska",
+  "topic": "b2b",
+  "note": "A symmetric Layer 2 service links customer LANs across Poland."
+ },
+ {
+  "title": "Internet Premium",
+  "url": "https://www.orange.pl/duze-firmy/internet-premium",
+  "org": "Orange Polska",
+  "topic": "b2b",
+  "note": "Business fixed Internet access includes an SLA and cloud office services."
+ },
+ {
+  "title": "Internet Bezprzewodowy Premium",
+  "url": "https://www.orange.pl/duze-firmy/internet-bezprzewodowy-premium",
+  "org": "Orange Polska",
+  "topic": "b2b",
+  "note": "Orange installs and maintains LTE routers for premises without wired access."
+ },
+ {
+  "title": "Service levels for data transmission",
+  "url": "https://www.orange.pl/duze-firmy/sla-dla-uslug-transmisji-danych",
+  "org": "Orange Polska",
+  "topic": "b2b",
+  "note": "Contractual credits apply when Orange is responsible for a qualifying performance breach."
+ },
+ {
+  "title": "Managed SD-WAN",
+  "url": "https://www.orange.pl/duze-firmy/hybrydowy-sd-wan",
+  "org": "Orange Polska",
+  "topic": "b2b",
+  "note": "Orange designs, delivers and maintains SD-WAN with a customer management portal."
+ },
+ {
+  "title": "PZU Group SD-WAN deployment",
+  "url": "https://www.orange.pl/duze-firmy/pzu",
+  "org": "Orange Polska",
+  "topic": "b2b",
+  "note": "Over 1,000 circuits were integrated, with local Internet access at 470 locations."
+ },
+ {
+  "title": "SD-WAN for an HVACR company",
+  "url": "https://www.orange.pl/duze-firmy/hvacr",
+  "org": "Orange Polska",
+  "topic": "b2b",
+  "note": "Fibre provides the primary connection and LTE provides backup."
+ },
+ {
+  "title": "Hybrid SD-WAN at PERN",
+  "url": "https://www.orange.pl/duze-firmy/inteligentna-siec-transmisji-danych-usprawnia-logistyke-baz-paliwowych",
+  "org": "Orange Polska",
+  "topic": "b2b",
+  "note": "Primary and backup WANs connect two offices, one data centre and 19 production sites."
+ },
+ {
+  "title": "Biznesowa Telefonia IP",
+  "url": "https://www.orange.pl/duze-firmy/biznesowa-telefonia-ip",
+  "org": "Orange Polska",
+  "topic": "b2b",
+  "note": "An enterprise phone switch can use two SIP trunks for redundancy."
+ },
+ {
+  "title": "Warsaw Data Hub in Łazy",
+  "url": "https://www.orange.pl/duze-firmy/data-center",
+  "org": "Orange Polska",
+  "topic": "b2b",
+  "note": "The facility combines an Orange network node and four 400 m² colocation halls."
+ },
+ {
+  "title": "Chmura Prywatna",
+  "url": "https://www.orange.pl/duze-firmy/chmura-prywatna",
+  "org": "Orange Polska",
+  "topic": "b2b",
+  "note": "Orange engineers maintain a private virtualised environment in an Orange data centre."
+ },
+ {
+  "title": "Cloud Gateway",
+  "url": "https://www.orange.pl/poradnik-dla-firm/chmura/cloud-gateway-poznaj-lacza-umozliwiajace-dostep-do-chmury/",
+  "org": "Orange Polska",
+  "topic": "b2b",
+  "note": "Dedicated Ethernet links can reach cloud services without traversing the public Internet."
+ },
+ {
+  "title": "SOC Managed Services",
+  "url": "https://www.orange.pl/duze-firmy/soc-siem-as-a-sevice",
+  "org": "Orange Polska",
+  "topic": "b2b",
+  "note": "The security operations team monitors threats using security information and event management systems."
+ },
+ {
+  "title": "Orange Network Security",
+  "url": "https://www.orange.pl/duze-firmy/orange-network-security",
+  "org": "Orange Polska",
+  "topic": "b2b",
+  "note": "Filtering on Orange infrastructure can block threats before they reach the customer network."
+ },
+ {
+  "title": "TPIX service configuration",
+  "url": "https://hurt-orange.pl/tpix/informacje-techniczne/konfiguracja-uslug/",
+  "org": "Orange Wholesale Polska",
+  "topic": "wholesale",
+  "note": "Internet.world is a Tier 2 transit service through AS5617 with upstreams AS1299 and AS5511."
+ },
+ {
+  "title": "Internet.world",
+  "url": "https://hurt-orange.pl/operatorzy-krajowi/uslugi/dostep-do-internetu/internet-world/",
+  "org": "Orange Wholesale Polska",
+  "topic": "wholesale",
+  "note": "TPNET combines private peering, local CDN access and transit from Arelion and Orange Open Transit."
+ },
+ {
+  "title": "Internet.tpnet",
+  "url": "https://hurt-orange.pl/operatorzy-krajowi/uslugi/dostep-do-internetu/internet-tpnet/",
+  "org": "Orange Wholesale Polska",
+  "topic": "wholesale",
+  "note": "A dedicated BGP service reaches Orange Polska’s AS5617 network and downstream customers."
+ },
+ {
+  "title": "Internet.edgetpix",
+  "url": "https://hurt-orange.pl/operatorzy-krajowi/uslugi/dostep-do-internetu/internet-edgetpix/",
+  "org": "Orange Wholesale Polska",
+  "topic": "wholesale",
+  "note": "Open peering and a dedicated TPNET VLAN are separate services available through the exchange."
+ },
+ {
+  "title": "Internet.tranzyt",
+  "url": "https://hurt-orange.pl/operatorzy-krajowi/uslugi/dostep-do-internetu/internet-tranzyt/",
+  "org": "Orange Wholesale Polska",
+  "topic": "wholesale",
+  "note": "An Ethernet VLAN can deliver direct Tier 1 access to Arelion or Tata Communications."
+ },
+ {
+  "title": "Internet.optimum",
+  "url": "https://hurt-orange.pl/operatorzy-krajowi/uslugi/dostep-do-internetu/internet-optimum/",
+  "org": "Orange Wholesale Polska",
+  "topic": "wholesale",
+  "note": "This product combines transit, exchange connectivity and CDN traffic."
+ },
+ {
+  "title": "Wholesale DDoS protection",
+  "url": "https://hurt-orange.pl/operatorzy-krajowi/uslugi/dostep-do-internetu/ochrona-przed-ddos/",
+  "org": "Orange Wholesale Polska",
+  "topic": "wholesale",
+  "note": "Operators can request filtering on Orange routers to protect downstream access capacity."
+ },
+ {
+  "title": "Multiport Ethernet",
+  "url": "https://hurt-orange.pl/operatorzy-krajowi/multiport-ethernet-wiele-uslug-na-jednym-porcie/",
+  "org": "Orange Wholesale Polska",
+  "topic": "wholesale",
+  "note": "A single 10 or 100 GbE port can carry several services on separate VLANs."
+ },
+ {
+  "title": "Carrier Ethernet access",
+  "url": "https://hurt-orange.pl/wholesale-services/data-services/",
+  "org": "Orange Wholesale Polska",
+  "topic": "wholesale",
+  "note": "Ethernet service runs over MPLS with fibre, copper or microwave access."
+ },
+ {
+  "title": "Wholesale infrastructure services",
+  "url": "https://hurt-orange.pl/operatorzy-krajowi/uslugi/uslugi-infrastrukturalne/",
+  "org": "Orange Wholesale Polska",
+  "topic": "wholesale",
+  "note": "Other operators can use Orange ducts and poles to deploy their own cables."
+ },
+ {
+  "title": "Technical space rental",
+  "url": "https://hurt-orange.pl/operatorzy-krajowi/uslugi/uslugi-infrastrukturalne/dzierzawa-powierzchni-technicznej/",
+  "org": "Orange Wholesale Polska",
+  "topic": "wholesale",
+  "note": "Operators can install equipment at Orange sites to interconnect or receive services."
+ },
+ {
+  "title": "Bitstream Access (BSA)",
+  "url": "https://hurt-orange.pl/operatorzy-krajowi/uslugi/swiatlowod-hurtowy/bsa/",
+  "org": "Orange Wholesale Polska",
+  "topic": "wholesale",
+  "note": "Retail providers can buy active fibre access with an IP or Ethernet handoff."
+ },
+ {
+  "title": "Local Loop Unbundling (LLU)",
+  "url": "https://hurt-orange.pl/operatorzy-krajowi/uslugi/swiatlowod-hurtowy/local-loop-unbundling-llu/",
+  "org": "Orange Wholesale Polska",
+  "topic": "wholesale",
+  "note": "A competing provider can use its own OLT and splitters with leased dark fibre."
+ },
+ {
+  "title": "Reverse wholesale access on partner networks",
+  "url": "https://hurt-orange.pl/operatorzy-krajowi/uslugi/dostep-do-twojej-sieci-dzierzawa-lub-zakup/",
+  "org": "Orange Wholesale Polska",
+  "topic": "wholesale",
+  "note": "The infrastructure partner maintains rBSA through the ONT. Orange manages retail equipment beyond it."
+ },
+ {
+  "title": "FTTH BSA and LLU processes",
+  "url": "https://hurt-orange.pl/wp-content/uploads/2026/01/MWDP-Procesy-FTTH.pdf#page=6",
+  "org": "Orange Wholesale Polska",
+  "topic": "wholesale",
+  "note": "Operator workflows use APIs and coordinate technicians to resolve recurring faults."
+ },
+ {
+  "title": "How Orange FTTH works",
+  "url": "https://biuroprasowe.orange.pl/blog/transfer-w-oka-mgnieniu-czyli-jak-dziala-ftth/",
+  "org": "Orange Polska",
+  "topic": "orange",
+  "note": "A central OLT serves many optical network terminals on the passive access network."
+ },
+ {
+  "title": "The technology behind 8 Gb/s fibre",
+  "url": "https://biuroprasowe.orange.pl/blog/technologiczne-oblicze-swiatlowodu-8-gb-s/",
+  "org": "Orange Polska",
+  "topic": "orange",
+  "note": "GPON and XGS-PON share fibre by using different wavelengths."
+ },
+ {
+  "title": "400 Gb/s on the IP backbone",
+  "url": "https://biuroprasowe.orange.pl/blog/400-gb-s-w-sieci-szkieletowej-orange/",
+  "org": "Orange Polska",
+  "topic": "orange",
+  "note": "In 2023 Orange described commissioning a 400 Gb/s Warsaw–Poznań IP link."
+ },
+ {
+  "title": "SuperExpress optical backbone expansion",
+  "url": "https://biuroprasowe.orange.pl/dwukrotnie-zwiekszylismy-pojemnosc-sieci-szkieletowej/",
+  "org": "Orange Polska",
+  "topic": "orange",
+  "note": "In 2026 Orange added L-band capacity on Warsaw–Kraków and Kraków–Katowice DWDM routes."
+ },
+ {
+  "title": "Inside the network operations centre",
+  "url": "https://biuroprasowe.orange.pl/blog/siec-szkieletowa-czesc-25-czyli-gdzie-monitorujemy-rdzen-sieci-mobilnej-i-stacjonarnej-oraz-wszystkie-platformy-uslugowe/",
+  "org": "Orange Polska",
+  "topic": "orange",
+  "note": "Orange documents central monitoring of fixed and mobile core networks and service platforms."
+ },
+ {
+  "title": "5G standalone architecture",
+  "url": "https://biuroprasowe.orange.pl/tajemnice-architektury-5g-sa/",
+  "org": "Orange Polska",
+  "topic": "orange",
+  "note": "Standalone 5G uses a dedicated 5G core and supports network slicing."
+ },
+ {
+  "title": "Fibre self-installation",
+  "url": "https://biuroprasowe.orange.pl/podlacz-modem-i-dekoder-do-swiatlowodu-szybko-i-samodzielnie/",
+  "org": "Orange Polska",
+  "topic": "orange",
+  "note": "Customers can connect equipment themselves, although technicians may still need to configure external ports."
+ },
+ {
+  "title": "Tracking installation and repair visits",
+  "url": "https://biuroprasowe.orange.pl/blog/gdzie-jest-technik-zarzadzaj-montazem-i-naprawa/",
+  "org": "Orange Polska",
+  "topic": "orange",
+  "note": "Customers can track technician appointments and receive delay information."
+ },
+ {
+  "title": "2025 Management Board report",
+  "url": "https://orange-ir.pl/wp-content/uploads/2026/03/MDA_2025_EN.pdf#page=30",
+  "org": "Orange Polska",
+  "topic": "orange",
+  "note": "Fibre investment covers customer equipment, service installation and dedicated business connections."
+ },
+ {
+  "title": "Completion of the Nexera acquisition",
+  "url": "https://www.orange-ir.pl/cr-16-2026-completion-of-nexera-acquisition/",
+  "org": "Orange Polska",
+  "topic": "orange",
+  "note": "Orange Polska and APG completed their joint acquisition of Nexera on 30 September 2026."
+ },
+ {
+  "title": "Tranzyt IP",
+  "url": "https://exatel.pl/uslugi/operatorzy/tranzyt-ip/",
+  "org": "EXATEL",
+  "topic": "poland",
+  "note": "A Polish carrier supplies BGP transit to operators using multiple upstreams."
+ },
+ {
+  "title": "Wymiana Ruchu IP",
+  "url": "https://www.epix.net.pl/wymiana-ruchu-ip/",
+  "org": "EPIX",
+  "topic": "poland",
+  "note": "Katowice participants share a Layer 2 network and can establish sessions with route servers."
+ },
+ {
+  "title": "Rekomendacje dla deweloperów w zakresie budowy sieci światłowodowej i wewnątrzlokalowej",
+  "url": "https://www.orange.pl/medias/omni/lp/b2c/dokumenty/inne/Rekomentacje_deweloperow_ws_budowy_sieci.pdf",
+  "org": "Orange Polska",
+  "topic": "poland",
+  "note": "Defines the optical network terminal in a home and line terminal at the operator."
+ },
+ {
+  "title": "Internet Exchange",
+  "url": "https://docs.equinix.com/internet-exchange/",
+  "org": "Equinix",
+  "topic": "exchange",
+  "note": "Operators manage peering sessions using ports on a shared exchange."
+ },
+ {
+  "title": "Netia IP Tranzyt",
+  "url": "https://www.netia.pl/en/operators/produkty/internet/netia-ip-tranzyt",
+  "org": "Netia",
+  "topic": "poland",
+  "note": "Netia sells BGP connectivity with domestic and international reach."
+ },
+ {
+  "title": "Globalny Internet w Warszawie",
+  "url": "https://www.epix.net.pl/oferta-warszawa/globalny-internet/",
+  "org": "EPIX",
+  "topic": "poland",
+  "note": "A dedicated VLAN delivers purchased transit through an exchange port."
+ },
+ {
+  "title": "Data Center Warszawa-2",
+  "url": "https://atman.pl/data-centers/atman-data-center/warszawa-2/",
+  "org": "Atman",
+  "topic": "poland",
+  "note": "The Warsaw colocation facility houses the main node of the Thinx IX exchange."
+ },
+ {
+  "title": "AMS-IX route servers",
+  "url": "https://www.ams-ix.net/ams/documentation/ams-ix-route-servers",
+  "org": "AMS-IX",
+  "topic": "peering",
+  "note": "Participants retain control over which routes to accept from the peering LAN."
+ },
+ {
+  "title": "Route server guides",
+  "url": "https://www.de-cix.net/en/resources/service-information/route-server-guides",
+  "org": "DE-CIX",
+  "topic": "peering",
+  "note": "Members use BGP communities to control who receives their route announcements."
+ },
+ {
+  "title": "Blackholing FAQs",
+  "url": "https://www.de-cix.net/en/resources/faqs",
+  "org": "DE-CIX",
+  "topic": "exchange",
+  "note": "An exchange can help members discard attack traffic destined for specific addresses."
+ },
+ {
+  "title": "Cross Connect",
+  "url": "https://docs.equinix.com/cross-connect/",
+  "org": "Equinix",
+  "topic": "peering",
+  "note": "A dedicated cable can join two networks in the same data centre."
+ },
+ {
+  "title": "DE-CIX Frankfurt",
+  "url": "https://www.de-cix.net/en/locations/europe/frankfurt",
+  "org": "DE-CIX",
+  "topic": "exchange",
+  "note": "A metropolitan exchange connecting local, regional and international networks in Frankfurt."
+ },
+ {
+  "title": "AMS-IX topology",
+  "url": "https://www.ams-ix.net/ams/documentation/ams-ix-topology",
+  "org": "AMS-IX",
+  "topic": "exchange",
+  "note": "A single peering network spans multiple independent colocation facilities in Amsterdam."
+ },
+ {
+  "title": "Our network",
+  "url": "https://www.arelion.com/our-network",
+  "org": "Arelion",
+  "topic": "backbone",
+  "note": "Long-distance fibre carries optical channels supporting an international IP backbone."
+ },
+ {
+  "title": "High-Speed IP Transit",
+  "url": "https://assets.lumen.com/is/content/Lumen/hsip-data-sheet",
+  "org": "Lumen",
+  "topic": "backbone",
+  "note": "A Tier 1 carrier sells high-capacity IP connectivity on its global backbone."
+ },
+ {
+  "title": "IP Transit",
+  "url": "https://www.arelion.com/products-and-services/internet-and-cloud/ip-transit",
+  "org": "Arelion",
+  "topic": "backbone",
+  "note": "Arelion identifies AS1299 as its Tier 1 backbone for global transit."
+ },
+ {
+  "title": "Global IP Transit",
+  "url": "https://www.gin.ntt.net/products-services/global-ip-transit/",
+  "org": "NTT DATA",
+  "topic": "backbone",
+  "note": "AS2914 illustrates a global IP network operating under one autonomous system number."
+ },
+ {
+  "title": "IP Transit",
+  "url": "https://www.cogentco.com/files/docs/network/on_net/brochure_ip_transit.pdf",
+  "org": "Cogent",
+  "topic": "backbone",
+  "note": "Content providers and access ISPs can buy upstream reachability from the same carrier."
+ },
+ {
+  "title": "Interconnection database",
+  "url": "https://www.peeringdb.com/",
+  "org": "PeeringDB",
+  "topic": "peering",
+  "note": "Networks publish where they interconnect, including exchanges and data centres."
+ },
+ {
+  "title": "2025 annual report, Form 10-K",
+  "url": "https://support.cogentco.com/files/docs/about_cogent/investor_relations/reports/10k_report_2025.pdf",
+  "org": "Cogent",
+  "topic": "peering",
+  "note": "Cogent describes its private settlement-free peering arrangements with other major ISPs."
+ },
+ {
+  "title": "Interconnection policy for Internet networks",
+  "url": "https://www.verizon.com/business/terms/peering/",
+  "org": "Verizon",
+  "topic": "peering",
+  "note": "XO AS2828 specifies conditions for networks requesting settlement-free peering."
+ },
+ {
+  "title": "BGP signaling for AS3320",
+  "url": "https://wholesale.telekom.com/fileadmin/user_upload/documents/global/downloads/BGP_Signaling_for_AS3320.pdf",
+  "org": "Deutsche Telekom",
+  "topic": "backbone",
+  "note": "The carrier documents BGP communities that customers can use to influence routing."
+ },
+ {
+  "title": "Peering policy",
+  "url": "https://he.net/peering.html",
+  "org": "Hurricane Electric",
+  "topic": "peering",
+  "note": "An open policy welcomes IPv4 and IPv6 peers at shared exchange points."
+ },
+ {
+  "title": "IP transit in Germany and Europe",
+  "url": "https://wholesale.telekom.com/global-connectivity/our-solutions/ip-connectivity/ip-transit",
+  "org": "Deutsche Telekom",
+  "topic": "backbone",
+  "note": "AS3320 provides Tier 1 Internet transit to downstream networks."
+ },
+ {
+  "title": "Peering policy",
+  "url": "https://wholesale.orange.com/international/en/peering-policy.html",
+  "org": "Orange Wholesale International",
+  "topic": "peering",
+  "note": "The carrier defines requirements for interconnection with other networks."
+ },
+ {
+  "title": "Settlement-free interconnection policy for AS7922",
+  "url": "https://www.xfinity.com/peering",
+  "org": "Comcast",
+  "topic": "peering",
+  "note": "Comcast evaluates interconnection requests against its published technical and commercial criteria."
+ },
+ {
+  "title": "GÉANT IP",
+  "url": "https://network.geant.org/geant_ip/",
+  "org": "GÉANT",
+  "topic": "backbone",
+  "note": "European research and education networks interconnect using a dedicated international IP service."
+ },
+ {
+  "title": "Stacje bazowe z 5G",
+  "url": "https://biuroprasowe.orange.pl/blog/stacje-bazowe-z-5g-odkrywamy-karty/",
+  "org": "Orange Polska",
+  "topic": "poland",
+  "note": "Fibre and microwave links connect Polish radio sites to the operator core."
+ },
+ {
+  "title": "Orange global networks",
+  "url": "https://wholesale.orange.com/international/en/our-networks/orange-global-networks.html",
+  "org": "Orange Wholesale International",
+  "topic": "backbone",
+  "note": "A physical network map covers terrestrial, undersea and satellite connectivity."
+ },
+ {
+  "title": "PIONIER NET",
+  "url": "https://pionier.net.pl/pionier-net/",
+  "org": "PIONIER",
+  "topic": "poland",
+  "note": "Polish academic networking combines metropolitan partners with national services including dark fibre."
+ },
+ {
+  "title": "National network",
+  "url": "https://www.aarnet.edu.au/national-network",
+  "org": "AARNet",
+  "topic": "backbone",
+  "note": "Australia’s research network connects universities to instruments, data centres and supercomputers."
+ },
+ {
+  "title": "Mapa zasięgu sieci Play w Polsce",
+  "url": "https://www.play.pl/pomoc/zasieg/mapa-zasiegu",
+  "org": "Play",
+  "topic": "poland",
+  "note": "The operator distinguishes 4G, 5G and fixed wireless coverage."
+ },
+ {
+  "title": "IP transit for global connectivity",
+  "url": "https://wholesale.orange.com/international/en/our-solutions/ip-transit.html",
+  "org": "Orange Wholesale International",
+  "topic": "backbone",
+  "note": "Orange offers Tier 1 transit through its international backbone AS5511."
+ },
+ {
+  "title": "Route server and multilateral peering",
+  "url": "https://www.hkix.net/hkix/route-server.htm",
+  "org": "HKIX",
+  "topic": "exchange",
+  "note": "Hong Kong’s exchange describes its Layer 2 Ethernet and multilateral BGP arrangement."
+ },
+ {
+  "title": "Johannesburg Internet Exchange",
+  "url": "https://www.inx.net.za/exchanges/jinx/",
+  "org": "INX-ZA",
+  "topic": "exchange",
+  "note": "Participating networks exchange local traffic across multiple facilities on the JINX fabric."
+ },
+ {
+  "title": "Route servers",
+  "url": "https://www.inex.ie/technical/route-servers/",
+  "org": "INEX",
+  "topic": "peering",
+  "note": "Diagrams compare a full mesh of bilateral BGP sessions with route server peering."
+ },
+ {
+  "title": "Additional services",
+  "url": "https://www.napafrica.net/technical/additional-services/",
+  "org": "NAPAfrica",
+  "topic": "exchange",
+  "note": "Route collectors monitor exchange activity while route servers distribute member routes."
+ },
+ {
+  "title": "IX.br frequently asked questions",
+  "url": "https://www.ix.br/faq",
+  "org": "NIC.br",
+  "topic": "exchange",
+  "note": "Brazil’s exchange describes its multilateral BGP peering arrangement."
+ },
+ {
+  "title": "Merits of connecting to JPIX",
+  "url": "https://www.jpix.ad.jp/en/service/?p=3575",
+  "org": "JPIX",
+  "topic": "exchange",
+  "note": "Japanese Internet providers and content networks exchange traffic directly through the IX."
+ },
+ {
+  "title": "IX.br aggregate traffic",
+  "url": "https://ix.br/agregado/",
+  "org": "NIC.br",
+  "topic": "exchange",
+  "note": "The exchange operator publishes traffic graphs for participating Brazilian exchanges."
+ },
+ {
+  "title": "Sky Muster satellite service explained",
+  "url": "https://www.nbnco.com.au/learn/network-technology/sky-muster-explained",
+  "org": "nbn",
+  "topic": "access",
+  "note": "Satellite broadband links homes in remote areas with a retail Internet provider."
+ },
+ {
+  "title": "5G in two phases",
+  "url": "https://www.telefonica.com/en/communication-room/blog/5g-in-two-phases-transition-from-nsa-to-sa-implications-network/",
+  "org": "Telefónica",
+  "topic": "access",
+  "note": "Operator account of the transition from non-standalone to standalone mobile networks."
+ },
+ {
+  "title": "Fibre to the cabinet",
+  "url": "https://www.openreach.com/fibre-broadband/fttc-providers",
+  "org": "Openreach",
+  "topic": "access",
+  "note": "Fibre reaches the street cabinet while copper carries the final connection to premises."
+ },
+ {
+  "title": "Transforming our transmission network",
+  "url": "https://www.bt.com/about/bt/research-and-development/tech-and-innovation-hub/transforming-our-transmission-network",
+  "org": "BT",
+  "topic": "access",
+  "note": "The transport network connects radio sites and street infrastructure to the core."
+ },
+ {
+  "title": "Preparing for HFC installation",
+  "url": "https://www.nbnco.com.au/content/dam/nbnco2/documents/preparing-guide/Preparing_Guide_HFC.pdf",
+  "org": "nbn",
+  "topic": "access",
+  "note": "Cabling and equipment for a household using hybrid fibre coaxial access."
+ },
+ {
+  "title": "Samodzielna aktywacja usług światłowodowych po wizycie technika",
+  "url": "https://www.orange.pl/omnibook/samodzielna-aktywacja-uslug-swiatlowodowych-po-wizycie-technika",
+  "org": "Orange Polska",
+  "topic": "poland",
+  "note": "FunBox installation diagrams connect home Wi-Fi and Ethernet devices to a fibre line."
+ },
+ {
+  "title": "Consumer broadband partners",
+  "url": "https://cityfibre.com/partners/consumer",
+  "org": "CityFibre",
+  "topic": "access",
+  "note": "Retail ISPs can deliver service using a wholesale fibre operator’s infrastructure."
+ },
+ {
+  "title": "What is fixed wireless?",
+  "url": "https://www.nbnco.com.au/blog/the-nbn-project/nbn-technology-101-what-is-fixed-wireless",
+  "org": "nbn",
+  "topic": "access",
+  "note": "A fixed antenna links a property to a tower for wireless broadband."
+ },
+ {
+  "title": "Wymiana Ruchu – OpenPeering w Warszawie",
+  "url": "https://www.epix.net.pl/oferta-warszawa/openpeering/",
+  "org": "EPIX",
+  "topic": "poland",
+  "note": "Warsaw exchange members share a Layer 2 peering network with route servers."
+ },
+ {
+  "title": "Otwarta sieć hurtowa",
+  "url": "https://www.swiatlowodotwarty.pl/",
+  "org": "Polski Światłowód Otwarty",
+  "topic": "poland",
+  "note": "Retail operators can purchase wholesale network access locally or across Poland."
+ },
+ {
+  "title": "Your nbn connection box",
+  "url": "https://www.nbnco.com.au/learn/network-technology/fibre-to-the-premises-explained-fttp/connection-box",
+  "org": "nbn",
+  "topic": "access",
+  "note": "Fibre terminals offer Ethernet ports for connecting household routers."
+ },
+ {
+  "title": "Grupa Światłowód Inwestycje",
+  "url": "https://www.swiatlowodinwestycje.pl/grupa-swiatlowod-inwestycje/",
+  "org": "Światłowód Inwestycje",
+  "topic": "poland",
+  "note": "A Polish open-access fibre group operates exclusively in the wholesale market."
+ },
+ {
+  "title": "Internet2 network",
+  "url": "https://internet2.edu/network/",
+  "org": "Internet2",
+  "topic": "backbone",
+  "note": "A US research network combines campus connectivity, peering and private cloud connections."
+ },
+ {
+  "title": "Private VLAN",
+  "url": "https://www.linx.net/services/private-vlan/",
+  "org": "LINX",
+  "topic": "peering",
+  "note": "A private point-to-point connection can share a physical port with public peering."
+ },
+ {
+  "title": "Jak szybko i sprawnie uruchomić usługę dostępu do internetu?",
+  "url": "https://hurt-orange.pl/wp-content/uploads/2023/02/E-book-Jak-szybko-i-sprawnie-uruchomic-usluge-dostepu-do-internetu.pdf#page=9",
+  "org": "Orange Polska",
+  "topic": "poland",
+  "note": "Orange Wholesale, indexed p. 9. “W dniu 05.12.2022 włączyliśmy walidację RPKI na sesjach klienckich.” The original URL returned 404 during the audit. This historical statement leaves current scope unverified."
+ },
+ {
+  "title": "Routing policies",
+  "url": "https://www.gin.ntt.net/support-center/policies-procedures/routing/",
+  "org": "NTT DATA",
+  "topic": "backbone",
+  "note": "Transit customers can signal changes to local preference and route propagation."
+ },
+ {
+  "title": "Private Interconnect",
+  "url": "https://www.ams-ix.net/ams/service/private-interconnect",
+  "org": "AMS-IX",
+  "topic": "peering",
+  "note": "Networks can arrange isolated direct connections through an exchange operator’s infrastructure."
+ },
+ {
+  "title": "Remote peering",
+  "url": "https://www.ams-ix.net/ams/service/remote-peering",
+  "org": "AMS-IX",
+  "topic": "exchange",
+  "note": "A reseller transports traffic to an exchange without requiring local router colocation."
+ },
+ {
+  "title": "Cloudflare peering policy",
+  "url": "https://www.cloudflare.com/peering-policy/",
+  "org": "Cloudflare",
+  "topic": "peering",
+  "note": "A content network publishes interconnection criteria and requirements for potential peers."
+ },
+ {
+  "title": "Netnod Remote IX",
+  "url": "https://www.netnod.se/netnod-remote-ix",
+  "org": "Netnod",
+  "topic": "exchange",
+  "note": "The provider carries traffic from an existing port to other Nordic exchanges."
+ },
+ {
+  "title": "Network topology of SINET6",
+  "url": "https://www.sinet.ad.jp/wp-content/uploads/2025/02/SINET6-2025_e.pdf",
+  "org": "National Institute of Informatics",
+  "topic": "backbone",
+  "note": "Japan’s academic backbone connects research institutions with international networks."
+ },
+ {
+  "title": "Oferta TPIX",
+  "url": "https://hurt-orange.pl/tpix/oferta/",
+  "org": "TPIX",
+  "topic": "poland",
+  "note": "One physical port can support open peering and additional services on separate VLANs."
+ },
+ {
+  "title": "IEEE 802.3-2022 · Ethernet",
+  "url": "https://standards.ieee.org/ieee/802.3/10422/",
+  "org": "IEEE",
+  "topic": "access",
+  "note": "Defines the wired LAN technology linking hosts, switches and residential gateways."
+ },
+ {
+  "title": "About IEEE 802.11",
+  "url": "https://www.ieee802.org/11/abt80211.html",
+  "org": "IEEE",
+  "topic": "access",
+  "note": "Identifies the group responsible for wireless LAN radio and medium-access specifications."
+ },
+ {
+  "title": "IEEE 802.11be-2024 · Extremely High Throughput",
+  "url": "https://standards.ieee.org/ieee/802.11be/7516/",
+  "org": "IEEE",
+  "topic": "access",
+  "note": "Specifies wireless LAN enhancements associated with Wi-Fi 7."
+ },
+ {
+  "title": "Jak podłączamy światłowód do domków jednorodzinnych?",
+  "url": "https://biuroprasowe.orange.pl/blog/podlaczamy-swiatlowod-domkow-jednorodzinnych/",
+  "org": "Orange Polska",
+  "topic": "access",
+  "note": "Walks through a detached house’s fibre connection in Poland."
+ },
+ {
+  "title": "Sieć szkieletowa • słownik",
+  "url": "https://biuroprasowe.orange.pl/blog/siec-szkieletowa-edycja-specjalna-slownik-nieco-subiektywny/",
+  "org": "Orange Polska",
+  "topic": "access",
+  "note": "Connects Polish access-network vocabulary to the IP/MPLS backbone."
+ },
+ {
+  "title": "G.fast • gdy światłowód nie sięga do mieszkania",
+  "url": "https://biuroprasowe.orange.pl/blog/g-fast-co-zrobic-gdy-swiatlowod-nie-siega-do-mieszkania-wielki-powrot-cyklu-siec-szkieletowa/",
+  "org": "Orange Polska",
+  "topic": "access",
+  "note": "Explains how a short copper run can complete a fibre-fed building connection."
+ },
+ {
+  "title": "Porty optyczne w(y)łączane na żądanie",
+  "url": "https://biuroprasowe.orange.pl/blog/porty-optyczne-wylaczane-na-zadanie/",
+  "org": "Orange Polska",
+  "topic": "access",
+  "note": "Describes remote management of optical access ports."
+ },
+ {
+  "title": "G.984.1 · GPON general characteristics",
+  "url": "https://www.itu.int/rec/T-REC-G.984.1/en",
+  "org": "ITU-T",
+  "topic": "access",
+  "note": "Defines a shared optical last mile between an operator and multiple subscribers."
+ },
+ {
+  "title": "G.984.2 · GPON physical media",
+  "url": "https://www.itu.int/rec/T-REC-G.984.2",
+  "org": "ITU-T",
+  "topic": "access",
+  "note": "Specifies the optical interfaces between customer and operator equipment."
+ },
+ {
+  "title": "G.984.3 · GPON transmission convergence",
+  "url": "https://www.itu.int/rec/T-REC-G.984.3/en",
+  "org": "ITU-T",
+  "topic": "access",
+  "note": "Defines how optical terminals share upstream transmission time."
+ },
+ {
+  "title": "G.988 · ONU management and control interface",
+  "url": "https://www.itu.int/rec/T-REC-G.988/en",
+  "org": "ITU-T",
+  "topic": "access",
+  "note": "Specifies how the operator configures and monitors customer-side optical equipment."
+ },
+ {
+  "title": "G.9807.1 · XGS-PON",
+  "url": "https://www.itu.int/rec/T-REC-G.9807.1/en",
+  "org": "ITU-T",
+  "topic": "access",
+  "note": "Defines a symmetric 10-gigabit passive optical access system."
+ },
+ {
+  "title": "G.9804.3 · 50G-PON physical layer",
+  "url": "https://www.itu.int/rec/T-REC-G.9804.3/en",
+  "org": "ITU-T",
+  "topic": "access",
+  "note": "Documents a higher-capacity generation of passive optical access."
+ },
+ {
+  "title": "G.993.2 · VDSL2",
+  "url": "https://www.itu.int/rec/T-REC-G.993.2/en",
+  "org": "ITU-T",
+  "topic": "access",
+  "note": "Specifies broadband transmission over copper pairs, often from a fibre-fed cabinet."
+ },
+ {
+  "title": "MR-229 · Next-generation wholesale access",
+  "url": "https://www.broadband-forum.org/pdfs/mr-229-1-0-0.pdf#page=9",
+  "org": "Broadband Forum",
+  "topic": "access",
+  "note": "Shows how one access infrastructure can serve multiple retail providers."
+ },
+ {
+  "title": "TR-101 · Ethernet-based broadband aggregation",
+  "url": "https://www.broadband-forum.org/pdfs/tr-101-2-0-0.pdf#page=13",
+  "org": "Broadband Forum",
+  "topic": "access",
+  "note": "Places Ethernet aggregation between access nodes and the broadband network gateway."
+ },
+ {
+  "title": "TR-156 · GPON access in the TR-101 architecture",
+  "url": "https://www.broadband-forum.org/pdfs/tr-156-4-0-0.pdf#page=51",
+  "org": "Broadband Forum",
+  "topic": "access",
+  "note": "Diagrams the path from residential gateway through ONT and OLT to BNG."
+ },
+ {
+  "title": "TR-167 · PON-fed Ethernet access node",
+  "url": "https://www.broadband-forum.org/pdfs/tr-167-4-0-0.pdf#page=8",
+  "org": "Broadband Forum",
+  "topic": "access",
+  "note": "Shows how a shared optical tree can feed a separate Ethernet access node."
+ },
+ {
+  "title": "Introduction to subscriber management",
+  "url": "https://www.juniper.net/documentation/us/en/software/junos/subscriber-mgmt-getting-started/topics/topic-map/subscriber-management-introduction.html",
+  "org": "Juniper Networks",
+  "topic": "access",
+  "note": "Shows the BNG consulting external servers for authentication, accounting and address assignment."
+ },
+ {
+  "title": "BNG CUPS and subscriber steering",
+  "url": "https://www.juniper.net/documentation/us/en/software/bng-cups/bng-cups-user-guide/bng-cups-user/topics/topic-map/cups-subscriber-steering.html",
+  "org": "Juniper Networks",
+  "topic": "access",
+  "note": "Shows how control software can select a user-plane gateway for each subscriber."
+ },
+ {
+  "title": "Driving gigabit speeds from lab to consumer",
+  "url": "https://www.cablelabs.com/tech-vision/tech-policy/informed-insights-whitepapers/driving-gigabit-speeds-from-lab-to-consumer",
+  "org": "CableLabs",
+  "topic": "access",
+  "note": "Traces cable broadband from the headend through the optical node to household coax."
+ },
+ {
+  "title": "Distributed access architecture",
+  "url": "https://www.cablelabs.com/technologies/distributed-access-architecture",
+  "org": "CableLabs",
+  "topic": "access",
+  "note": "Explains how cable signal processing can move closer to subscribers."
+ },
+ {
+  "title": "DOCSIS 4.0 technology",
+  "url": "https://www.cablelabs.com/technologies/docsis-4-0-technology",
+  "org": "CableLabs",
+  "topic": "access",
+  "note": "Describes increased upstream capacity on hybrid fibre-coaxial networks."
+ },
+ {
+  "title": "TS 38.300 · NR and NG-RAN overview",
+  "url": "https://www.etsi.org/deliver/etsi_ts/138300_138399/138300/16.17.00_60/ts_138300v161700p.pdf",
+  "org": "3GPP / ETSI",
+  "topic": "mobile",
+  "note": "Defines the gNB and its role in carrying a device’s data and signalling."
+ },
+ {
+  "title": "TS 38.401 · NG-RAN architecture",
+  "url": "https://www.etsi.org/deliver/etsi_ts/138400_138499/138401/18.01.00_60/ts_138401v180100p.pdf",
+  "org": "3GPP / ETSI",
+  "topic": "mobile",
+  "note": "Shows how a 5G base station can split into central and distributed units."
+ },
+ {
+  "title": "TS 23.501 · 5G system architecture",
+  "url": "https://www.etsi.org/deliver/etsi_TS/123500_123599/123501/18.12.00_60/ts_123501v181200p.pdf",
+  "org": "3GPP / ETSI",
+  "topic": "mobile",
+  "note": "Places the user plane function between radio access and external data networks."
+ },
+ {
+  "title": "TS 23.502 · 5G system procedures",
+  "url": "https://www.etsi.org/deliver/etsi_ts/123500_123599/123502/18.07.00_60/ts_123502v180700p.pdf",
+  "org": "3GPP / ETSI",
+  "topic": "mobile",
+  "note": "Explains how devices establish data sessions through the mobile core."
+ },
+ {
+  "title": "TS 29.244 · Control and user plane interface",
+  "url": "https://www.etsi.org/deliver/etsi_ts/129200_129299/129244/16.13.00_60/ts_129244v161300p.pdf",
+  "org": "3GPP / ETSI",
+  "topic": "mobile",
+  "note": "Defines how a session manager programs forwarding rules in a user plane function."
+ },
+ {
+  "title": "TS 29.281 · GTP user plane",
+  "url": "https://www.etsi.org/deliver/etsi_TS/129200_129299/129281/18.01.00_60/ts_129281v180100p.pdf",
+  "org": "3GPP / ETSI",
+  "topic": "mobile",
+  "note": "Specifies the tunnels carrying subscriber packets through a mobile network."
+ },
+ {
+  "title": "TS 36.300 · LTE radio access overview",
+  "url": "https://www.etsi.org/deliver/etsi_ts/136300_136399/136300/17.10.00_60/ts_136300v171000p.pdf",
+  "org": "3GPP / ETSI",
+  "topic": "mobile",
+  "note": "Shows the LTE base station and its interfaces to the packet core."
+ },
+ {
+  "title": "TS 23.401 · Evolved packet core for LTE",
+  "url": "https://www.etsi.org/deliver/etsi_ts/123400_123499/123401/15.12.00_60/ts_123401v151200p.pdf",
+  "org": "3GPP / ETSI",
+  "topic": "mobile",
+  "note": "Describes the roles of the serving gateway and packet data network gateway."
+ },
+ {
+  "title": "Testujemy radiolinię do 5G",
+  "url": "https://biuroprasowe.orange.pl/blog/testujemy-radiolinie-do-5g-moze-sie-przydac/",
+  "org": "Orange Polska",
+  "topic": "mobile",
+  "note": "Shows where point-to-point wireless links can replace fibre backhaul."
+ },
+ {
+  "title": "O nas • współdzielenie infrastruktury mobilnej",
+  "url": "https://www.networks.pl/o-nas/",
+  "org": "NetWorks!",
+  "topic": "mobile",
+  "note": "Explains infrastructure sharing by Orange Polska and T-Mobile Polska."
+ },
+ {
+  "title": "FastMile 5G mmWave FWA receiver",
+  "url": "https://www.nokia.com/broadband-access/in-home-connectivity/fastmile-fwa/5g-mmwave-fwa/",
+  "org": "Nokia",
+  "topic": "mobile",
+  "note": "Shows a home broadband receiver using cellular radio instead of a wired drop."
+ },
+ {
+  "title": "5G fixed wireless slicing trial with Safaricom",
+  "url": "https://www.nokia.com/newsroom/nokia-and-safaricom-complete-africas-first-fixed-wireless-access-5g-slicing-trial/",
+  "org": "Nokia",
+  "topic": "mobile",
+  "note": "Describes a Kenyan deployment spanning customer equipment, radio, transport and core."
+ },
+ {
+  "title": "Improving Starlink’s latency",
+  "url": "https://starlink.com/public-files/StarlinkLatency.pdf#page=2",
+  "org": "Starlink",
+  "topic": "satellite",
+  "note": "Traces user terminal, satellites, terrestrial gateway, leased fibre, PoP and Internet peers."
+ },
+ {
+  "title": "Project Kuiper optical inter-satellite link test",
+  "url": "https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-oisl-space-laser-december-2023-update",
+  "org": "Amazon Leo",
+  "topic": "satellite",
+  "note": "Describes a live test of a laser link between orbiting satellites."
+ },
+ {
+  "title": "Amazon Leo • network architecture",
+  "url": "https://www.aboutamazon.com/news/innovation-at-amazon/what-is-amazon-project-kuiper",
+  "org": "Amazon Leo",
+  "topic": "satellite",
+  "note": "Distinguishes customer traffic gateways from tracking and spacecraft control antennas."
+ },
+ {
+  "title": "Amazon Leo direct-to-device plans",
+  "url": "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-direct-to-device-satellite-service-explained",
+  "org": "Amazon Leo",
+  "topic": "satellite",
+  "note": "Describes a proposed cellular satellite service using dedicated gateway links."
+ },
+ {
+  "title": "O3b mPOWER",
+  "url": "https://www.ses.com/network-and-technology/meo/o3b-mpower",
+  "org": "SES",
+  "topic": "satellite",
+  "note": "Shows a medium Earth orbit system coupled to terrestrial gateway infrastructure."
+ },
+ {
+  "title": "How satellite Internet works",
+  "url": "https://www.viasat.com/perspectives/satellite-internet/2020/how-it-works-the-technology-behind-satellite-internet/",
+  "org": "Viasat",
+  "topic": "satellite",
+  "note": "Shows two-way radio links between a satellite and household dish."
+ },
+ {
+  "title": "Network management policy · Network architecture",
+  "url": "https://www.viasat.com/content/dam/us-site/legal/documents/Network_Management_Policy_6_6_June_14_2023.pdf#page=2",
+  "org": "Viasat",
+  "topic": "satellite",
+  "note": "Identifies gateway modem termination and terrestrial fibre backhaul."
+ },
+ {
+  "title": "JUPITER satellite ground system",
+  "url": "https://www.hughes.com/what-we-offer/satellite-ground-systems/jupiter-system",
+  "org": "Hughes",
+  "topic": "satellite",
+  "note": "Shows geostationary satellite terminals and gateways integrated with terrestrial networks."
+ },
+ {
+  "title": "G.652 · Single-mode optical fibre and cable",
+  "url": "https://www.itu.int/rec/T-REC-G.652",
+  "org": "ITU-T",
+  "topic": "physical",
+  "note": "Specifies the physical medium used in many terrestrial fibre links."
+ },
+ {
+  "title": "G.694.1 · DWDM frequency grid",
+  "url": "https://www.itu.int/rec/T-REC-G.694.1/en",
+  "org": "ITU-T",
+  "topic": "physical",
+  "note": "Defines optical channels for carrying multiple wavelengths on one fibre."
+ },
+ {
+  "title": "G.709 · Optical transport network interfaces",
+  "url": "https://www.itu.int/rec/T-REC-G.709/",
+  "org": "ITU-T",
+  "topic": "physical",
+  "note": "Defines transport frames that can carry client services over optical networks."
+ },
+ {
+  "title": "G.971 · Optical fibre submarine cable systems",
+  "url": "https://www.itu.int/rec/T-REC-G.971",
+  "org": "ITU-T",
+  "topic": "physical",
+  "note": "Defines the major components of a subsea optical connection."
+ },
+ {
+  "title": "G.977 · Optically amplified submarine systems",
+  "url": "https://www.itu.int/rec/T-REC-G.977",
+  "org": "ITU-T",
+  "topic": "physical",
+  "note": "Specifies long submarine links with optical amplification along the cable."
+ },
+ {
+  "title": "G.973 · Repeaterless submarine systems",
+  "url": "https://www.itu.int/rec/T-REC-G.973/en",
+  "org": "ITU-T",
+  "topic": "physical",
+  "note": "Documents submarine links built without intermediate powered repeaters."
+ },
+ {
+  "title": "Infrastruktura techniczna sieci PIONIER",
+  "url": "https://www.news.pionier.net.pl/infrastruktura-techniczna-sieci-czyli-pionier-od-kuchni/",
+  "org": "PIONIER",
+  "topic": "physical",
+  "note": "Shows owned and leased fibre rings connecting Polish academic metropolitan networks."
+ },
+ {
+  "title": "Połączenia z sąsiednimi sieciami NREN • SANET",
+  "url": "https://www.news.pionier.net.pl/swiatlowodowe-polaczenia-z-sasiednimi-sieciami-nren-sanet/",
+  "org": "PIONIER",
+  "topic": "physical",
+  "note": "Describes the physical connection between Polish and Slovak research networks."
+ },
+ {
+  "title": "Metro networks",
+  "url": "https://eunetworks.com/metro-networks/",
+  "org": "euNetworks",
+  "topic": "physical",
+  "note": "Shows how city fibre routes link enterprise buildings and data centres."
+ },
+ {
+  "title": "Super Highway network",
+  "url": "https://eunetworks.com/super-highways/",
+  "org": "euNetworks",
+  "topic": "physical",
+  "note": "Shows dedicated long-haul fibre corridors and diverse entrances to European cities."
+ },
+ {
+  "title": "WaveRouter family",
+  "url": "https://www.ciena.com/products/waverouter",
+  "org": "Ciena",
+  "topic": "physical",
+  "note": "Illustrates routers with integrated coherent optics for metro transport."
+ },
+ {
+  "title": "Coherent ELS optical line system",
+  "url": "https://www.ciena.com/products/coherent-els",
+  "org": "Ciena",
+  "topic": "physical",
+  "note": "Shows how DWDM equipment carries multiple coherent channels at the network edge."
+ },
+ {
+  "title": "Grace Hopper cable landing in the UK",
+  "url": "https://blog.google/company-news/inside-google/around-the-globe/google-europe/united-kingdom/our-grace-hopper-subsea-cable-has-landed-uk/",
+  "org": "Google",
+  "topic": "physical",
+  "note": "Shows how a transatlantic cable lands in the UK and Spain."
+ },
+ {
+  "title": "Curie private subsea cable",
+  "url": "https://cloud.google.com/blog/products/infrastructure/curie-subsea-cable-set-to-transmit-to-chile-with-a-pit-stop-to-panama/",
+  "org": "Google",
+  "topic": "physical",
+  "note": "Illustrates a private backbone between the United States and Chile with a Panama branch."
+ },
+ {
+  "title": "Unitirreno repeatered Mediterranean cable",
+  "url": "https://www.asn.com/press-release/unitirreno-launches-worlds-first-24-fiber-pair-repeatered-subsea-cable-transforming-mediterranean-connectivity/",
+  "org": "Alcatel Submarine Networks",
+  "topic": "physical",
+  "note": "Shows branching and fibre switching in an operating Mediterranean cable system."
+ },
+ {
+  "title": "Open Connect",
+  "url": "https://openconnect.netflix.com/en/",
+  "org": "Netflix",
+  "topic": "edge",
+  "note": "ISPs can host appliances inside their networks or exchange traffic directly with Netflix."
+ },
+ {
+  "title": "Open Connect Appliances",
+  "url": "https://openconnect.netflix.com/en/appliances/",
+  "org": "Netflix",
+  "topic": "edge",
+  "note": "Netflix supplies eligible ISP partners with dedicated hardware to store and serve video."
+ },
+ {
+  "title": "Open Connect network configuration",
+  "url": "https://openconnect.zendesk.com/hc/en-us/articles/360035533071-Network-configuration",
+  "org": "Netflix",
+  "topic": "edge",
+  "note": "An ISP advertises subscriber prefixes to tell Netflix which viewers an embedded appliance can serve."
+ },
+ {
+  "title": "Introduction to Google Global Cache",
+  "url": "https://support.google.com/interconnect/answer/9058809",
+  "org": "Google",
+  "topic": "edge",
+  "note": "An embedded Google cache reduces demand on the ISP’s peering and transit links."
+ },
+ {
+  "title": "Configuring BGP for Google Global Cache",
+  "url": "https://support.google.com/interconnect/answer/7658603?hl=en",
+  "org": "Google",
+  "topic": "edge",
+  "note": "The cache learns eligible subscriber prefixes through BGP and forwards traffic using a default route."
+ },
+ {
+  "title": "Tiered Cache",
+  "url": "https://developers.cloudflare.com/cache/how-to/tiered-cache/",
+  "org": "Cloudflare",
+  "topic": "edge",
+  "note": "An edge cache can ask an upper cache for objects before contacting the origin."
+ },
+ {
+  "title": "Shielding",
+  "url": "https://www.fastly.com/documentation/guides/concepts/shielding/",
+  "org": "Fastly",
+  "topic": "edge",
+  "note": "Several edge locations can funnel origin requests through one designated point of presence."
+ },
+ {
+  "title": "Request collapsing",
+  "url": "https://www.fastly.com/documentation/guides/concepts/cache/request-collapsing/",
+  "org": "Fastly",
+  "topic": "edge",
+  "note": "Concurrent requests for one object can share a single fetch from the origin."
+ },
+ {
+  "title": "How CloudFront delivers content",
+  "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html",
+  "org": "AWS",
+  "topic": "edge",
+  "note": "DNS directs viewers to an edge location. Cache misses can trigger an origin fetch."
+ },
+ {
+  "title": "Media CDN overview",
+  "url": "https://docs.cloud.google.com/media-cdn/docs/overview",
+  "org": "Google Cloud",
+  "topic": "edge",
+  "note": "A CDN optimized for video and large downloads handles high outbound traffic."
+ },
+ {
+  "title": "Azure Front Door routing architecture",
+  "url": "https://learn.microsoft.com/en-us/azure/frontdoor/front-door-routing-architecture",
+  "org": "Microsoft",
+  "topic": "edge",
+  "note": "The client reaches an edge proxy, which selects a backend using configured rules."
+ },
+ {
+  "title": "Cloudflare IP addresses",
+  "url": "https://developers.cloudflare.com/fundamentals/concepts/cloudflare-ip-addresses/",
+  "org": "Cloudflare",
+  "topic": "edge",
+  "note": "Proxied DNS records point to shared anycast addresses on the provider’s network."
+ },
+ {
+  "title": "How Workers works",
+  "url": "https://developers.cloudflare.com/workers/reference/how-workers-works/",
+  "org": "Cloudflare",
+  "topic": "edge",
+  "note": "An edge location can execute application code using lightweight isolated runtimes."
+ },
+ {
+  "title": "AWS Wavelength",
+  "url": "https://docs.aws.amazon.com/whitepapers/latest/overview-deployment-options/wavelength.html",
+  "org": "AWS",
+  "topic": "edge",
+  "note": "Telecom networks can host cloud compute close to mobile subscribers."
+ },
+ {
+  "title": "Launch of Local Zones in Hamburg and Warsaw",
+  "url": "https://aws.amazon.com/about-aws/whats-new/2022/10/announcing-general-availability-aws-local-zones-hamburg-warsaw/",
+  "org": "AWS",
+  "topic": "edge",
+  "note": "Warsaw illustrates a cloud provider extending selected services closer to users."
+ },
+ {
+  "title": "Warsaw WA1 data centre",
+  "url": "https://www.equinix.com/data-centers/europe-colocation/poland-colocation/warsaw-data-centers/wa1",
+  "org": "Equinix",
+  "topic": "datacentre",
+  "note": "A Warsaw colocation facility lists its power supply, backup generators and physical specifications."
+ },
+ {
+  "title": "Opening the WAW-3 data centre",
+  "url": "https://atman.pl/en/atman-opens-flagship-data-center-waw-3/",
+  "org": "Atman",
+  "topic": "datacentre",
+  "note": "A Polish campus offers space and infrastructure to multiple customers."
+ },
+ {
+  "title": "How does Google design its data centers?",
+  "url": "https://datacenters.google/discovering-data-centers/how-does-google-design-its-data-centers/",
+  "org": "Google",
+  "topic": "datacentre",
+  "note": "Power, cooling, servers and networking work together inside a hyperscale facility."
+ },
+ {
+  "title": "How does storage work across Google data centers?",
+  "url": "https://datacenters.google/discovering-data-centers/how-does-storage-work-across-google-data-centers/",
+  "org": "Google",
+  "topic": "datacentre",
+  "note": "One storage service can distribute data across a fleet of machines."
+ },
+ {
+  "title": "Introducing data center fabric",
+  "url": "https://engineering.fb.com/2014/11/14/production-engineering/introducing-data-center-fabric-the-next-generation-facebook-data-center-network/",
+  "org": "Meta",
+  "topic": "datacentre",
+  "note": "Facebook’s design connects groups of server racks through multiple switch paths."
+ },
+ {
+  "title": "B4 and After",
+  "url": "https://research.google/pubs/b4-and-after-managing-hierarchy-partitioning-and-asymmetry-for-availability-and-scale-in-googles-software-defined-wan/",
+  "org": "Google Research",
+  "topic": "datacentre",
+  "note": "Google describes how its earlier private backbone scaled traffic between sites."
+ },
+ {
+  "title": "Jupiter Evolving",
+  "url": "https://research.google/pubs/jupiter-evolving-transforming-googles-datacenter-network-via-optical-circuit-switches-and-software-defined-networking/",
+  "org": "Google Research",
+  "topic": "datacentre",
+  "note": "Optical switches allow software to reconfigure connections inside a data centre."
+ },
+ {
+  "title": "Open Rack V3 power shelf",
+  "url": "https://www.opencompute.org/news/artesyn-embedded-power-announces-open-rack-version-3-power-shelf-to-support-open-compute-project-and-evolution-to-48-volt-infrastructure/",
+  "org": "Artesyn / Open Compute Project",
+  "topic": "datacentre",
+  "note": "A rack power shelf distributes electricity to equipment using a 48-volt design."
+ },
+ {
+  "title": "Colocation products and services",
+  "url": "https://docs.equinix.com/colocation/",
+  "org": "Equinix",
+  "topic": "datacentre",
+  "note": "Customers install their own equipment in cabinets and private cages inside shared facilities."
+ },
+ {
+  "title": "Data centre controls",
+  "url": "https://aws.amazon.com/trust-center/data-center/our-controls/",
+  "org": "AWS",
+  "topic": "datacentre",
+  "note": "The operator describes physical access and environmental safeguards for computing infrastructure."
+ },
+ {
+  "title": "DGX SuperPOD architecture for H100",
+  "url": "https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-h100/latest/dgx-superpod-architecture.html",
+  "org": "NVIDIA",
+  "topic": "datacentre",
+  "note": "A GPU cluster combines compute nodes, InfiniBand, Ethernet, storage and management systems."
+ },
+ {
+  "title": "Google Global Network architecture",
+  "url": "https://research.google/pubs/ggn-experiences-in-designing-and-deploying-next-generation-google-global-network/",
+  "org": "Google Research",
+  "topic": "datacentre",
+  "note": "Google describes combining its earlier B2 and B4 networks into one modular backbone."
+ },
+ {
+  "title": "Jupiter Rising",
+  "url": "https://research.google/pubs/jupiter-rising-a-decade-of-clos-topologies-and-centralized-control-in-googles-datacenter-network/",
+  "org": "Google Research",
+  "topic": "datacentre",
+  "note": "Google documents a decade of multistage Clos switch designs for data centres."
+ },
+ {
+  "title": "Frontier user guide",
+  "url": "https://docs.olcf.ornl.gov/systems/frontier_user_guide.html",
+  "org": "Oak Ridge National Laboratory",
+  "topic": "compute",
+  "note": "The Frontier supercomputer couples many CPU and GPU nodes for parallel scientific work."
+ },
+ {
+  "title": "Network and interconnect",
+  "url": "https://docs.lumi-supercomputer.eu/hardware/network/",
+  "org": "LUMI",
+  "topic": "compute",
+  "note": "A dedicated Slingshot network carries traffic between CPU and GPU compute nodes."
+ },
+ {
+  "title": "Our supercomputers",
+  "url": "https://www.cyfronet.pl/en/supercomputers/our-supercomputers",
+  "org": "Cyfronet AGH",
+  "topic": "compute",
+  "note": "Kraków’s Helios combines different compute partitions and high-throughput storage in one installation."
+ },
+ {
+  "title": "Slurm Workload Manager overview",
+  "url": "https://slurm.schedmd.com/overview.html",
+  "org": "SchedMD",
+  "topic": "compute",
+  "note": "A scheduler allocates cluster resources, launches parallel jobs and manages queued work."
+ },
+ {
+  "title": "Kubernetes components",
+  "url": "https://kubernetes.io/docs/concepts/overview/components/",
+  "org": "Kubernetes",
+  "topic": "compute",
+  "note": "Control plane components manage workloads across worker nodes that run application pods."
+ },
+ {
+  "title": "What is Amazon EC2?",
+  "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+  "org": "AWS",
+  "topic": "compute",
+  "note": "Customers provision virtual servers and configure their network interfaces and attached storage."
+ },
+ {
+  "title": "Event-driven architectures with Lambda",
+  "url": "https://docs.aws.amazon.com/lambda/latest/dg/concepts-event-driven-architectures.html",
+  "org": "AWS",
+  "topic": "compute",
+  "note": "An event can trigger a function without the application owner provisioning servers."
+ },
+ {
+  "title": "TPU architecture",
+  "url": "https://docs.cloud.google.com/tpu/docs/system-architecture-tpu-vm",
+  "org": "Google Cloud",
+  "topic": "compute",
+  "note": "Specialized processors accelerate matrix operations in machine learning workloads."
+ },
+ {
+  "title": "The Ceph storage cluster",
+  "url": "https://docs.ceph.com/en/latest/architecture/storage-cluster/",
+  "org": "Ceph",
+  "topic": "compute",
+  "note": "Multiple storage nodes cooperate to provide a distributed object store."
+ },
+ {
+  "title": "Triton inference server architecture",
+  "url": "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/architecture.html",
+  "org": "NVIDIA",
+  "topic": "compute",
+  "note": "An inference server accepts API requests and schedules work for individual models."
+ },
+ {
+  "title": "OpenStack Compute (Nova)",
+  "url": "https://docs.openstack.org/nova/latest/",
+  "org": "OpenStack",
+  "topic": "compute",
+  "note": "Nova provisions virtual machines and can integrate with physical server management."
+ },
+ {
+  "title": "Online endpoints for real-time inference",
+  "url": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-endpoints-online",
+  "org": "Microsoft",
+  "topic": "compute",
+  "note": "An application sends requests to a deployed machine learning model through an endpoint."
+ },
+ {
+  "title": "Aurora machine overview",
+  "url": "https://docs.alcf.anl.gov/aurora/",
+  "org": "Argonne National Laboratory",
+  "topic": "compute",
+  "note": "Aurora is a large research computer with specialized compute nodes and interconnects."
+ },
+ {
+  "title": "AWS Regions and Availability Zones",
+  "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html",
+  "org": "AWS",
+  "topic": "cloud",
+  "note": "Regions contain availability zones. Local Zones and Wavelength Zones extend service to other locations."
+ },
+ {
+  "title": "Internet gateways for a VPC",
+  "url": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html",
+  "org": "AWS",
+  "topic": "cloud",
+  "note": "A gateway and suitable routing connect public subnet resources to the Internet."
+ },
+ {
+  "title": "What is Elastic Load Balancing?",
+  "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+  "org": "AWS",
+  "topic": "cloud",
+  "note": "A load balancer spreads incoming requests across healthy targets in one or more zones."
+ },
+ {
+  "title": "Getting started with Amazon S3",
+  "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html",
+  "org": "AWS",
+  "topic": "cloud",
+  "note": "Object storage groups files and their metadata into buckets."
+ },
+ {
+  "title": "Amazon EBS volumes",
+  "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html",
+  "org": "AWS",
+  "topic": "cloud",
+  "note": "Block storage presents a networked volume to an instance like an attached drive."
+ },
+ {
+  "title": "Multi-AZ DB instance deployments for Amazon RDS",
+  "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
+  "org": "AWS",
+  "topic": "cloud",
+  "note": "A standby database in another zone can take over after a failure."
+ },
+ {
+  "title": "Network Service Tiers overview",
+  "url": "https://docs.cloud.google.com/network-tiers/docs/overview",
+  "org": "Google Cloud",
+  "topic": "cloud",
+  "note": "The selected service tier changes where traffic crosses between Google’s backbone and ISP networks."
+ },
+ {
+  "title": "VPC networks",
+  "url": "https://docs.cloud.google.com/vpc/docs/vpc",
+  "org": "Google Cloud",
+  "topic": "cloud",
+  "note": "A customer’s virtual network runs on shared physical infrastructure and can span regions."
+ },
+ {
+  "title": "What are Azure availability zones?",
+  "url": "https://learn.microsoft.com/en-us/azure/availability-zones/az-overview",
+  "org": "Microsoft",
+  "topic": "cloud",
+  "note": "Groups of data centres within one region have independent power, cooling and networking."
+ },
+ {
+  "title": "Filestore overview",
+  "url": "https://docs.cloud.google.com/filestore/docs/overview",
+  "org": "Google Cloud",
+  "topic": "cloud",
+  "note": "Multiple clients can access files on a managed network file server."
+ },
+ {
+  "title": "How AWS Global Accelerator works",
+  "url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-how-it-works.html",
+  "org": "AWS",
+  "topic": "cloud",
+  "note": "Fixed entry addresses lead clients onto the provider network toward service endpoints."
+ },
+ {
+  "title": "The NIST Definition of Cloud Computing, SP 800-145",
+  "url": "https://csrc.nist.gov/pubs/sp/800/145/final",
+  "org": "NIST",
+  "topic": "cloud",
+  "note": "Cloud computing describes how customers access and provision shared resources across a network."
+ },
+ {
+  "title": "Opening the Warsaw cloud region",
+  "url": "https://cloud.google.com/blog/products/infrastructure/google-cloud-region-in-warsaw-poland-is-now-open",
+  "org": "Google Cloud",
+  "topic": "cloud",
+  "note": "Google launched its Warsaw region with three availability zones."
+ },
+ {
+  "title": "Opening the first Microsoft data centre region in Poland",
+  "url": "https://news.microsoft.com/europe/2023/04/26/microsoft-launches-its-first-datacenter-region-in-poland-bringing-new-opportunities-to-develop-the-digital-economy/",
+  "org": "Microsoft",
+  "topic": "cloud",
+  "note": "Microsoft’s Polish region spans three physical locations around Warsaw."
+ },
+ {
+  "title": "What is Direct Connect?",
+  "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
+  "org": "AWS",
+  "topic": "enterprise",
+  "note": "Fibre Ethernet connects a customer router to AWS at an interconnection site."
+ },
+ {
+  "title": "Direct Connect virtual interfaces",
+  "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/WorkingWithVirtualInterfaces.html",
+  "org": "AWS",
+  "topic": "enterprise",
+  "note": "Logical interfaces provide access to public services, private networks or transit gateways."
+ },
+ {
+  "title": "Azure ExpressRoute overview",
+  "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction",
+  "org": "Microsoft",
+  "topic": "enterprise",
+  "note": "A connectivity provider can extend a company network to Microsoft over a private connection."
+ },
+ {
+  "title": "ExpressRoute circuits and peering",
+  "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-circuit-peerings",
+  "org": "Microsoft",
+  "topic": "enterprise",
+  "note": "A circuit supports separate routing relationships for different Microsoft services."
+ },
+ {
+  "title": "Cloud Interconnect overview",
+  "url": "https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/overview",
+  "org": "Google Cloud",
+  "topic": "enterprise",
+  "note": "Enterprises choose between dedicated links and connectivity delivered through a partner."
+ },
+ {
+  "title": "How AWS Site-to-Site VPN works",
+  "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/how_it_works.html",
+  "org": "AWS",
+  "topic": "enterprise",
+  "note": "Two VPN tunnels link a customer gateway to a cloud gateway."
+ },
+ {
+  "title": "How AWS Transit Gateway works",
+  "url": "https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html",
+  "org": "AWS",
+  "topic": "enterprise",
+  "note": "A regional virtual router connects multiple private cloud networks and enterprise sites."
+ },
+ {
+  "title": "What is AWS PrivateLink?",
+  "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html",
+  "org": "AWS",
+  "topic": "enterprise",
+  "note": "Private endpoints expose selected services inside a virtual network without public Internet access."
+ },
+ {
+  "title": "How Cloud Router works",
+  "url": "https://docs.cloud.google.com/network-connectivity/docs/router/concepts/how-cloud-router-works",
+  "org": "Google Cloud",
+  "topic": "enterprise",
+  "note": "BGP processes exchange routes while separate network components forward packets."
+ },
+ {
+  "title": "Meraki SD-WAN",
+  "url": "https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Architectures_and_Best_Practices/Cisco_Meraki_Best_Practice_Design/Meraki_SD-WAN",
+  "org": "Cisco Meraki",
+  "topic": "enterprise",
+  "note": "An enterprise can steer application traffic across multiple VPN paths between branches."
+ },
+ {
+  "title": "Azure Virtual WAN overview",
+  "url": "https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about",
+  "org": "Microsoft",
+  "topic": "enterprise",
+  "note": "Managed hubs connect branches, remote users and virtual networks."
+ },
+ {
+  "title": "Connecting assets to a service profile",
+  "url": "https://docs.equinix.com/fabric/connecting-your-assets/fabric-connect-port-service-profile/",
+  "org": "Equinix",
+  "topic": "enterprise",
+  "note": "Virtual circuits can link physical ports or virtual devices across a shared interconnection platform."
+ },
+ {
+  "title": "Cloudflare Tunnel",
+  "url": "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/",
+  "org": "Cloudflare",
+  "topic": "enterprise",
+  "note": "An outbound connector lets authorized users reach private resources through the provider’s network."
+ },
+ {
+  "title": "What is AWS Outposts?",
+  "url": "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html",
+  "org": "AWS",
+  "topic": "enterprise",
+  "note": "Cloud-managed infrastructure can operate inside a customer’s own building."
+ },
+ {
+  "title": "Number Resources",
+  "url": "https://www.iana.org/numbers",
+  "org": "IANA",
+  "topic": "numbers",
+  "note": "IANA coordinates IP address space and autonomous system numbers globally."
+ },
+ {
+  "title": "Root Name Servers",
+  "url": "https://www.iana.org/domains/root/servers",
+  "org": "IANA",
+  "topic": "names",
+  "note": "Thirteen named authorities serve the DNS root zone from many physical locations."
+ },
+ {
+  "title": "Top-Level Domain Registry",
+  "url": "https://www.iana.org/domains/root/db",
+  "org": "IANA",
+  "topic": "names",
+  "note": "The registry lists top-level domain managers and delegations."
+ },
+ {
+  "title": "Delegation of .pl",
+  "url": "https://www.iana.org/domains/root/db/pl.html",
+  "org": "IANA",
+  "topic": "names",
+  "note": "The Polish country-code domain is delegated to NASK in Warsaw."
+ },
+ {
+  "title": "Root Zone Management",
+  "url": "https://www.iana.org/domains/root",
+  "org": "IANA",
+  "topic": "names",
+  "note": "IANA manages delegations at the top of the DNS hierarchy."
+ },
+ {
+  "title": "DNSSEC Information",
+  "url": "https://www.iana.org/dnssec",
+  "org": "IANA",
+  "topic": "security",
+  "note": "The root key-signing key anchors DNSSEC validation."
+ },
+ {
+  "title": "Protocol Registries",
+  "url": "https://www.iana.org/protocols",
+  "org": "IANA",
+  "topic": "standards",
+  "note": "Implementations rely on common code points for protocol fields."
+ },
+ {
+  "title": "Autonomous System Numbers",
+  "url": "https://www.iana.org/assignments/as-numbers/as-numbers.xhtml",
+  "org": "IANA",
+  "topic": "numbers",
+  "note": "IANA delegates ASN ranges to regional registries for assignment to network operators."
+ },
+ {
+  "title": "IPv4 Address Space",
+  "url": "https://www.iana.org/assignments/ipv4-address-space/ipv4-address-space.xhtml",
+  "org": "IANA",
+  "topic": "numbers",
+  "note": "IPv4 blocks have a mix of regional, legacy and special designations."
+ },
+ {
+  "title": "IPv6 Global Unicast Address Space",
+  "url": "https://www.iana.org/assignments/ipv6-unicast-address-assignments/ipv6-unicast-address-assignments.xhtml",
+  "org": "IANA",
+  "topic": "numbers",
+  "note": "The registry identifies IPv6 prefix allocations to regional registries."
+ },
+ {
+  "title": "About IANA",
+  "url": "https://www.iana.org/about",
+  "org": "IANA",
+  "topic": "policy",
+  "note": "Public Technical Identifiers, an ICANN affiliate, performs the IANA functions."
+ },
+ {
+  "title": "Root Files",
+  "url": "https://www.iana.org/domains/root/files",
+  "org": "IANA",
+  "topic": "names",
+  "note": "A recursive resolver can bootstrap its root queries using a list of root server addresses."
+ },
+ {
+  "title": "The .arpa Domain",
+  "url": "https://www.iana.org/domains/arpa",
+  "org": "IANA",
+  "topic": "names",
+  "note": "Reverse DNS lookups use special infrastructure domains under .arpa."
+ },
+ {
+  "title": "DNS Parameters",
+  "url": "https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml",
+  "org": "IANA",
+  "topic": "standards",
+  "note": "A, AAAA and NS records have distinct registered type codes."
+ },
+ {
+  "title": "Service Names and Transport Protocol Port Numbers",
+  "url": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml",
+  "org": "IANA",
+  "topic": "standards",
+  "note": "Port assignments identify common service conventions for each transport protocol."
+ },
+ {
+  "title": "Protocol Numbers",
+  "url": "https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml",
+  "org": "IANA",
+  "topic": "standards",
+  "note": "The IP protocol number distinguishes payloads such as TCP and UDP."
+ },
+ {
+  "title": "Root server system map",
+  "url": "https://root-servers.org/",
+  "org": "Root Server Technical Operations Association",
+  "topic": "names",
+  "note": "Twelve independent operators distribute thirteen root identities across many locations."
+ },
+ {
+  "title": "K-root",
+  "url": "https://www.ripe.net/analyse/dns/k-root/",
+  "org": "RIPE NCC",
+  "topic": "names",
+  "note": "AS25152 announces K-root prefixes from multiple sites using anycast."
+ },
+ {
+  "title": "F-Root",
+  "url": "https://www.isc.org/f-root/",
+  "org": "Internet Systems Consortium",
+  "topic": "names",
+  "note": "Many sites answer queries addressed to the same F-root IP address."
+ },
+ {
+  "title": "I-root",
+  "url": "https://www.netnod.se/i-root",
+  "org": "Netnod",
+  "topic": "names",
+  "note": "Netnod operates the globally distributed I-root service."
+ },
+ {
+  "title": "B-Root",
+  "url": "https://b.root-servers.org/",
+  "org": "USC Information Sciences Institute",
+  "topic": "names",
+  "note": "USC provides authoritative root DNS service at several physical sites."
+ },
+ {
+  "title": "ICANN Managed Root Server",
+  "url": "https://www.dns.icann.org/",
+  "org": "ICANN",
+  "topic": "names",
+  "note": "Hosts can deploy an instance of ICANN’s anycast root service inside their networks."
+ },
+ {
+  "title": "E-Root",
+  "url": "https://e.root-servers.org/",
+  "org": "NASA",
+  "topic": "names",
+  "note": "A government agency operates one of the DNS root identities."
+ },
+ {
+  "title": "D-Root",
+  "url": "https://d.root-servers.org/",
+  "org": "University of Maryland",
+  "topic": "names",
+  "note": "A university operates a root service over both IPv4 and IPv6."
+ },
+ {
+  "title": "What Does ICANN Do?",
+  "url": "https://www.icann.org/resources/pages/what-2012-02-25-en",
+  "org": "ICANN",
+  "topic": "policy",
+  "note": "ICANN coordinates the unique identifiers that allow separate networks to interoperate."
+ },
+ {
+  "title": "Information for Domain Name Registrants",
+  "url": "https://www.icann.org/registrants",
+  "org": "ICANN",
+  "topic": "names",
+  "note": "Registrants manage domain registration, transfer and renewal through a registrar."
+ },
+ {
+  "title": "Registrar Operations Handbook",
+  "url": "https://itp.cdn.icann.org/en/files/accredited-registrars/registrar-handbook-03-09-2025-en.pdf#page=10",
+  "org": "ICANN",
+  "topic": "policy",
+  "note": "A registrar works with registries to sell registrations under generic top-level domains."
+ },
+ {
+  "title": "Regional Internet Registries",
+  "url": "https://www.nro.net/about/rirs/",
+  "org": "Number Resource Organization",
+  "topic": "numbers",
+  "note": "Five regional registries distribute and register addresses and AS numbers."
+ },
+ {
+  "title": "Number Resource Policy Manual",
+  "url": "https://www.arin.net/participate/policy/nrpm/",
+  "org": "ARIN",
+  "topic": "numbers",
+  "note": "Regional policy sets eligibility for addresses and AS numbers in the ARIN region."
+ },
+ {
+  "title": "Consolidated Policy Manual",
+  "url": "https://www.afrinic.net/consolidated-policy-manual",
+  "org": "AFRINIC",
+  "topic": "numbers",
+  "note": "AFRINIC administers Internet number resources for its African service region."
+ },
+ {
+  "title": "LACNIC Policy Manual",
+  "url": "https://www.lacnic.net/543/2/lacnic/policy-manual",
+  "org": "LACNIC",
+  "topic": "numbers",
+  "note": "LACNIC manages addresses, ASNs and reverse delegation in Latin America and parts of the Caribbean."
+ },
+ {
+  "title": "APNIC Internet Number Resource Policies",
+  "url": "https://www.apnic.net/community/policy/resources",
+  "org": "APNIC",
+  "topic": "numbers",
+  "note": "These rules govern Asia-Pacific Internet number resource distribution."
+ },
+ {
+  "title": "Get IP",
+  "url": "https://www.apnic.net/get-ip/",
+  "org": "APNIC",
+  "topic": "numbers",
+  "note": "APNIC members can request IP addresses and AS numbers separately."
+ },
+ {
+  "title": "RIPE-869 • AS Number Assignment Policies",
+  "url": "https://www.ripe.net/publications/docs/ripe-869/",
+  "org": "RIPE NCC",
+  "topic": "numbers",
+  "note": "One or more operators can run an AS with a single defined routing policy."
+ },
+ {
+  "title": "RIPE-826 • IPv4 Allocation and Assignment Policies",
+  "url": "https://www.ripe.net/publications/docs/ripe-826/",
+  "org": "RIPE NCC",
+  "topic": "numbers",
+  "note": "Local Internet registries receive allocations and make assignments under regional policy."
+ },
+ {
+  "title": "Resource Public Key Infrastructure",
+  "url": "https://www.ripe.net/manage-ips-and-asns/resource-management/rpki/",
+  "org": "RIPE NCC",
+  "topic": "security",
+  "note": "Resource certificates attest to holdings of Internet number resources."
+ },
+ {
+  "title": "Using the Hosted Certification Authority",
+  "url": "https://www.ripe.net/manage-ips-and-asns/resource-management/rpki/resource-certification-roa-management/",
+  "org": "RIPE NCC",
+  "topic": "security",
+  "note": "A route origin authorisation links an authorised origin ASN to one or more IP prefixes."
+ },
+ {
+  "title": "BGP Origin Validation",
+  "url": "https://www.ripe.net/manage-ips-and-asns/resource-management/rpki/bgp-origin-validation/",
+  "org": "RIPE NCC",
+  "topic": "security",
+  "note": "Operators can check a route’s origin and prefix length against published authorisations."
+ },
+ {
+  "title": "Introduction to Google Public DNS",
+  "url": "https://developers.google.com/speed/public-dns/docs/intro",
+  "org": "Google",
+  "topic": "names",
+  "note": "A user may select a public recursive resolver instead of the ISP default."
+ },
+ {
+  "title": "Public DNS Performance Benefits",
+  "url": "https://developers.google.com/speed/public-dns/docs/performance",
+  "org": "Google",
+  "topic": "names",
+  "note": "Caching reduces the queries a resolver sends to authoritative servers."
+ },
+ {
+  "title": "DNS over HTTPS",
+  "url": "https://developers.google.com/speed/public-dns/docs/doh",
+  "org": "Google",
+  "topic": "security",
+  "note": "HTTPS can encrypt DNS queries between a client and its recursive resolver."
+ },
+ {
+  "title": "1.1.1.1 DNS Resolver",
+  "url": "https://developers.cloudflare.com/1.1.1.1/",
+  "org": "Cloudflare",
+  "topic": "names",
+  "note": "Cloudflare runs a public recursive service reachable via a well-known address."
+ },
+ {
+  "title": "DNS Zone Setups",
+  "url": "https://developers.cloudflare.com/dns/zone-setups/",
+  "org": "Cloudflare",
+  "topic": "names",
+  "note": "A domain operator can delegate authoritative DNS hosting to a third party."
+ },
+ {
+  "title": "Service Addresses and Features",
+  "url": "https://www.quad9.net/service/service-addresses-and-features/",
+  "org": "Quad9",
+  "topic": "names",
+  "note": "Public resolver choices can include threat filtering and DNSSEC validation."
+ },
+ {
+  "title": "Introduction to DNS and BIND 9",
+  "url": "https://bind9.readthedocs.io/en/latest/chapter1.html",
+  "org": "Internet Systems Consortium",
+  "topic": "names",
+  "note": "DNS authority is delegated down a hierarchy of zones."
+ },
+ {
+  "title": "Unbound",
+  "url": "https://www.nlnetlabs.nl/projects/unbound/about/",
+  "org": "NLnet Labs",
+  "topic": "names",
+  "note": "This recursive resolver caches answers and checks DNSSEC signatures."
+ },
+ {
+  "title": "NSD",
+  "url": "https://www.nlnetlabs.nl/projects/nsd/about/",
+  "org": "NLnet Labs",
+  "topic": "names",
+  "note": "Authoritative servers publish zone data and respond to resolvers."
+ },
+ {
+  "title": "Internet Standards Process",
+  "url": "https://www.ietf.org/process/process/",
+  "org": "IETF",
+  "topic": "standards",
+  "note": "Working groups refine proposals through public technical discussion and review."
+ },
+ {
+  "title": "About the IETF",
+  "url": "https://www.ietf.org/about/",
+  "org": "IETF",
+  "topic": "standards",
+  "note": "The IETF develops voluntary Internet protocol standards."
+ },
+ {
+  "title": "Internet Engineering Steering Group",
+  "url": "https://www.ietf.org/about/groups/iesg/",
+  "org": "IETF",
+  "topic": "standards",
+  "note": "The IESG oversees technical work and the Internet standards process."
+ },
+ {
+  "title": "About the IAB",
+  "url": "https://www.iab.org/about/",
+  "org": "Internet Architecture Board",
+  "topic": "standards",
+  "note": "The IAB considers long-term architectural issues across protocols."
+ },
+ {
+  "title": "Web Standards",
+  "url": "https://www.w3.org/standards/",
+  "org": "W3C",
+  "topic": "standards",
+  "note": "Web technologies have their own standards community above network transport."
+ },
+ {
+  "title": "802.3 Ethernet Working Group",
+  "url": "https://www.ieee802.org/3/",
+  "org": "IEEE",
+  "topic": "standards",
+  "note": "Ethernet standards connect hosts, switches and routers across many media and speeds."
+ },
+ {
+  "title": "802.11 Wireless LAN Working Group",
+  "url": "https://www.ieee802.org/11/",
+  "org": "IEEE",
+  "topic": "standards",
+  "note": "Wireless LAN standards govern the local radio link used by Wi-Fi."
+ },
+ {
+  "title": "ITU-T in Brief",
+  "url": "https://www.itu.int/en/ITU-T/about/Pages/default.aspx",
+  "org": "ITU",
+  "topic": "standards",
+  "note": "ITU-T develops international recommendations for telecommunications networks."
+ },
+ {
+  "title": "ITU Radiocommunication Sector",
+  "url": "https://www.itu.int/en/ITU-R/Pages/default.aspx",
+  "org": "ITU",
+  "topic": "standards",
+  "note": "International coordination covers radio spectrum and satellite systems."
+ },
+ {
+  "title": "Poland’s Office of Electronic Communications",
+  "url": "https://www.uke.gov.pl/o-nas/",
+  "org": "UKE",
+  "topic": "policy",
+  "note": "UKE regulates electronic communications and manages radio spectrum in Poland."
+ },
+ {
+  "title": "List of .pl Registrars",
+  "url": "https://www.dns.pl/lista_rejestratorow",
+  "org": "NASK",
+  "topic": "names",
+  "note": "NASK’s partners provide domain registration and related services to customers."
+ },
+ {
+  "title": "Registration Data Access Protocol at NASK",
+  "url": "https://dns.pl/RDAP_w_NASK",
+  "org": "NASK",
+  "topic": "names",
+  "note": "The .pl registry publishes registration data through RDAP."
+ },
+ {
+  "title": "DNSSEC Policy and Practice Statement",
+  "url": "https://www.dns.pl/formularze/DNSSEC_polityka_PL.pdf#page=3",
+  "org": "NASK",
+  "topic": "security",
+  "note": "Registrars submit delegation signer records for domains under .pl."
+ },
+ {
+  "title": "Open Internet Report 2025–26",
+  "url": "https://www.uke.gov.pl/akt/sprawozdanie-prezesa-uke-w-zakresie-otwartego-internetu%2C669%2C0.html",
+  "org": "UKE",
+  "topic": "policy",
+  "note": "The Polish regulator monitors Internet access providers’ compliance with EU open internet rules."
+ },
+ {
+  "title": "Polish Electronic Communications Market Report 2025",
+  "url": "https://uke.gov.pl/akt/raport-o-stanie-rynku-komunikacji-elektronicznej-w-2025-roku%2C670.html?contrast=default",
+  "org": "UKE",
+  "topic": "policy",
+  "note": "The regulator compares fixed, mobile and satellite access in Poland."
+ },
+ {
+  "title": "Electronic Communications Act of 12 July 2024",
+  "url": "https://eli.gov.pl/eli/DU/2024/1221/ogl",
+  "org": "Republic of Poland",
+  "topic": "policy",
+  "note": "Polish law defines the national framework for electronic communications networks and services."
+ },
+ {
+  "title": "Open Internet Regulation (EU) 2015/2120",
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02015R2120-20240515",
+  "org": "European Union",
+  "topic": "policy",
+  "note": "Article 3 governs traffic treatment and exceptions for Internet access providers."
+ },
+ {
+  "title": "NIS2 Directive (EU) 2022/2555",
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A02022L2555-20221227#page=35",
+  "org": "European Union",
+  "topic": "policy",
+  "note": "EU cybersecurity rules cover DNS, data centre, cloud and content delivery providers."
+ },
+ {
+  "title": "Internet • AS13237",
+  "url": "https://eunetworks.com/services/internet/",
+  "org": "euNetworks",
+  "topic": "peering",
+  "note": "AS13237 is a Tier 2 network combining European peering with multiple upstream transit suppliers."
+ },
+ {
+  "title": "Open Transit peering policy · April 2021",
+  "url": "https://wholesale.orange.com/portail/resources/other/Open_Transit_Peering_Policy_April2021.pdf#page=1",
+  "org": "Orange Wholesale",
+  "topic": "peering",
+  "note": "Orange identifies Open Transit as AS5511 and sets out its peering policy for that edition."
+ },
+ {
+  "title": "What is AS1299?",
+  "url": "https://www.arelion.com/resources/guides/what-is-as1299",
+  "org": "Arelion",
+  "topic": "peering",
+  "note": "AS1299 is one example of a global Tier 1 backbone."
+ },
+ {
+  "title": "What is IP transit?",
+  "url": "https://www.arelion.com/resources/guides/what-is-ip-transit",
+  "org": "Arelion",
+  "topic": "peering",
+  "note": "Transit customers can buy reachability beyond the provider’s own network and customers."
+ },
+ {
+  "title": "Węzły",
+  "url": "https://www.epix.net.pl/o-epix/wezly/",
+  "org": "EPIX",
+  "topic": "peering",
+  "note": "The operator lists multiple sites where networks can join its exchange infrastructure."
+ },
+ {
+  "title": "GlobePEER",
+  "url": "https://www.de-cix.net/en/services/globepeer",
+  "org": "DE-CIX",
+  "topic": "peering",
+  "note": "A single exchange connection can support peering with many participating networks."
+ },
+ {
+  "title": "GlobePEER Remote",
+  "url": "https://www.de-cix.net/en/services/globepeer-remote",
+  "org": "DE-CIX",
+  "topic": "peering",
+  "note": "Networks can peer at distant exchanges without installing routers at each one."
+ },
+ {
+  "title": "IXConnect",
+  "url": "https://www.linx.net/services/ixconnect/",
+  "org": "LINX",
+  "topic": "peering",
+  "note": "A transport service extends a member’s reach to another exchange’s peering network."
+ },
+ {
+  "title": "Private Interconnect Services",
+  "url": "https://www.linx.net/services/private-interconnect/",
+  "org": "LINX",
+  "topic": "peering",
+  "note": "Two members can establish a dedicated connection through an exchange operator."
+ },
+ {
+  "title": "RFC 1930 · Guidelines for creation, selection, and registration of an Autonomous System (AS)",
+  "url": "https://www.rfc-editor.org/rfc/rfc1930.html",
+  "org": "RFC Editor",
+  "topic": "routing",
+  "note": "An AS groups IP prefixes under a common routing policy."
+ },
+ {
+  "title": "RFC 4271 · A Border Gateway Protocol 4 (BGP-4)",
+  "url": "https://www.rfc-editor.org/rfc/rfc4271.html",
+  "org": "RFC Editor",
+  "topic": "routing",
+  "note": "BGP advertises reachable prefixes and the AS paths associated with them."
+ },
+ {
+  "title": "RFC 4632 · Classless Inter-domain Routing (CIDR): The Internet Address Assignment and Aggregation Plan",
+  "url": "https://www.rfc-editor.org/rfc/rfc4632.html",
+  "org": "RFC Editor",
+  "topic": "routing",
+  "note": "Aggregating IPv4 prefixes reduces the number of routes other networks must store."
+ },
+ {
+  "title": "RFC 4760 · Multiprotocol Extensions for BGP-4",
+  "url": "https://www.rfc-editor.org/rfc/rfc4760.html",
+  "org": "RFC Editor",
+  "topic": "routing",
+  "note": "One routing protocol can carry reachability for multiple address families, including IPv6."
+ },
+ {
+  "title": "RFC 4456 · BGP Route Reflection: An Alternative to Full Mesh Internal BGP (IBGP)",
+  "url": "https://www.rfc-editor.org/rfc/rfc4456.html",
+  "org": "RFC Editor",
+  "topic": "routing",
+  "note": "Route reflectors redistribute routes within an AS, reducing internal BGP sessions."
+ },
+ {
+  "title": "RFC 6793 · BGP Support for Four-Octet Autonomous System (AS) Number Space",
+  "url": "https://www.rfc-editor.org/rfc/rfc6793.html",
+  "org": "RFC Editor",
+  "topic": "routing",
+  "note": "Four-byte AS numbers greatly expand the available identifiers for autonomous networks."
+ },
+ {
+  "title": "RFC 6996 · Autonomous System (AS) Reservation for Private Use",
+  "url": "https://www.rfc-editor.org/rfc/rfc6996.html",
+  "org": "RFC Editor",
+  "topic": "routing",
+  "note": "Some AS numbers are reserved for use inside private routing arrangements."
+ },
+ {
+  "title": "RFC 2328 · OSPF Version 2",
+  "url": "https://www.rfc-editor.org/rfc/rfc2328.html",
+  "org": "RFC Editor",
+  "topic": "routing",
+  "note": "Routers can calculate internal paths from a shared view of network links."
+ },
+ {
+  "title": "RFC 5340 · OSPF for IPv6",
+  "url": "https://www.rfc-editor.org/rfc/rfc5340.html",
+  "org": "RFC Editor",
+  "topic": "routing",
+  "note": "OSPFv3 supports internal routing for IPv6 networks."
+ },
+ {
+  "title": "RFC 1195 · Use of OSI IS-IS for Routing in TCP/IP and Dual Environments",
+  "url": "https://www.rfc-editor.org/rfc/rfc1195.html",
+  "org": "RFC Editor",
+  "topic": "routing",
+  "note": "IS-IS provides another way to calculate internal routes in an ISP backbone."
+ },
+ {
+  "title": "RFC 3031 · Multiprotocol Label Switching Architecture",
+  "url": "https://www.rfc-editor.org/rfc/rfc3031.html",
+  "org": "RFC Editor",
+  "topic": "routing",
+  "note": "MPLS switches traffic across a provider network using short labels."
+ },
+ {
+  "title": "RFC 8402 · Segment Routing Architecture",
+  "url": "https://www.rfc-editor.org/rfc/rfc8402.html",
+  "org": "RFC Editor",
+  "topic": "routing",
+  "note": "An ingress node can steer packets through a chosen sequence of segments."
+ },
+ {
+  "title": "RFC 4364 · BGP/MPLS IP Virtual Private Networks (VPNs)",
+  "url": "https://www.rfc-editor.org/rfc/rfc4364.html",
+  "org": "RFC Editor",
+  "topic": "routing",
+  "note": "Providers can connect separate corporate sites using isolated routing tables over a shared backbone."
+ },
+ {
+  "title": "RFC 5880 · Bidirectional Forwarding Detection (BFD)",
+  "url": "https://www.rfc-editor.org/rfc/rfc5880.html",
+  "org": "RFC Editor",
+  "topic": "routing",
+  "note": "Routers can detect faults in a forwarding path quickly."
+ },
+ {
+  "title": "RFC 7011 · Specification of the IP Flow Information Export (IPFIX) Protocol for the Exchange of Flow Information",
+  "url": "https://www.rfc-editor.org/rfc/rfc7011.html",
+  "org": "RFC Editor",
+  "topic": "routing",
+  "note": "Routers send flow records to collectors for network analysis."
+ },
+ {
+  "title": "RFC 7854 · BGP Monitoring Protocol (BMP)",
+  "url": "https://www.rfc-editor.org/rfc/rfc7854.html",
+  "org": "RFC Editor",
+  "topic": "routing",
+  "note": "Collectors can observe routing information received by a BGP router."
+ },
+ {
+  "title": "RFC 7947 · Internet Exchange BGP Route Server",
+  "url": "https://www.rfc-editor.org/rfc/rfc7947.html",
+  "org": "RFC Editor",
+  "topic": "peering",
+  "note": "Route servers exchange routing information. Member routers forward user packets directly across the exchange."
+ },
+ {
+  "title": "RFC 7948 · Internet Exchange BGP Route Server Operations",
+  "url": "https://www.rfc-editor.org/rfc/rfc7948.html",
+  "org": "RFC Editor",
+  "topic": "peering",
+  "note": "Operators manage filtering, redundancy and route visibility on multilateral peering platforms."
+ },
+ {
+  "title": "RFC 1997 · BGP Communities Attribute",
+  "url": "https://www.rfc-editor.org/rfc/rfc1997.html",
+  "org": "RFC Editor",
+  "topic": "peering",
+  "note": "Operators attach tags to routes so other routers can apply policy."
+ },
+ {
+  "title": "RFC 8092 · BGP Large Communities Attribute",
+  "url": "https://www.rfc-editor.org/rfc/rfc8092.html",
+  "org": "RFC Editor",
+  "topic": "peering",
+  "note": "Large communities support routing policy tags with four-byte AS numbers."
+ },
+ {
+  "title": "RFC 8212 · Default External BGP (EBGP) Route Propagation Behavior without Policies",
+  "url": "https://www.rfc-editor.org/rfc/rfc8212.html",
+  "org": "RFC Editor",
+  "topic": "peering",
+  "note": "The specified default blocks route exchange where the corresponding external BGP policy is absent."
+ },
+ {
+  "title": "RFC 9234 · Route Leak Prevention and Detection Using Roles in UPDATE and OPEN Messages",
+  "url": "https://www.rfc-editor.org/rfc/rfc9234.html",
+  "org": "RFC Editor",
+  "topic": "peering",
+  "note": "BGP speakers can signal provider, customer, peer and route server relationships."
+ },
+ {
+  "title": "RFC 7908 · Problem Definition and Classification of BGP Route Leaks",
+  "url": "https://www.rfc-editor.org/rfc/rfc7908.html",
+  "org": "RFC Editor",
+  "topic": "peering",
+  "note": "A route can spread beyond its intended scope, diverting traffic."
+ },
+ {
+  "title": "RFC 7454 · BGP Operations and Security",
+  "url": "https://www.rfc-editor.org/rfc/rfc7454.html",
+  "org": "RFC Editor",
+  "topic": "peering",
+  "note": "Network operators filter prefixes and AS paths when exchanging routes with neighbours."
+ },
+ {
+  "title": "RFC 6480 · An Infrastructure to Support Secure Internet Routing",
+  "url": "https://www.rfc-editor.org/rfc/rfc6480.html",
+  "org": "RFC Editor",
+  "topic": "security",
+  "note": "Resource certificates mirror the delegation of IP addresses and AS numbers."
+ },
+ {
+  "title": "RFC 9582 · A Profile for Route Origin Authorizations (ROAs)",
+  "url": "https://www.rfc-editor.org/rfc/rfc9582.html",
+  "org": "RFC Editor",
+  "topic": "security",
+  "note": "Resource holders can authorise an AS to originate a prefix."
+ },
+ {
+  "title": "RFC 6811 · BGP Prefix Origin Validation",
+  "url": "https://www.rfc-editor.org/rfc/rfc6811.html",
+  "org": "RFC Editor",
+  "topic": "security",
+  "note": "Network operators check whether published authorisations match a route’s prefix and origin AS."
+ },
+ {
+  "title": "RFC 8481 · Clarifications to BGP Origin Validation Based on Resource Public Key Infrastructure (RPKI)",
+  "url": "https://www.rfc-editor.org/rfc/rfc8481.html",
+  "org": "RFC Editor",
+  "topic": "security",
+  "note": "Local policy determines how a router acts on a route’s validation state."
+ },
+ {
+  "title": "RFC 8210 · The Resource Public Key Infrastructure (RPKI) to Router Protocol, Version 1",
+  "url": "https://www.rfc-editor.org/rfc/rfc8210.html",
+  "org": "RFC Editor",
+  "topic": "security",
+  "note": "A validating cache delivers validated routing information to routers."
+ },
+ {
+  "title": "RFC 2827 · Network Ingress Filtering: Defeating Denial of Service Attacks which employ IP Source Address Spoofing",
+  "url": "https://www.rfc-editor.org/rfc/rfc2827.html",
+  "org": "RFC Editor",
+  "topic": "security",
+  "note": "Access networks can discard traffic with implausible source addresses."
+ },
+ {
+  "title": "RFC 3704 · Ingress Filtering for Multihomed Networks",
+  "url": "https://www.rfc-editor.org/rfc/rfc3704.html",
+  "org": "RFC Editor",
+  "topic": "security",
+  "note": "Multiple upstream links complicate source checks because return paths may differ."
+ },
+ {
+  "title": "RFC 7999 · BLACKHOLE Community",
+  "url": "https://www.rfc-editor.org/rfc/rfc7999.html",
+  "org": "RFC Editor",
+  "topic": "security",
+  "note": "BGP can signal a request to discard traffic to a destination under attack."
+ },
+ {
+  "title": "RFC 8955 · Dissemination of Flow Specification Rules",
+  "url": "https://www.rfc-editor.org/rfc/rfc8955.html",
+  "org": "RFC Editor",
+  "topic": "security",
+  "note": "Providers can distribute traffic filtering rules to routers through BGP."
+ },
+ {
+  "title": "RFC 1918 · Address Allocation for Private Internets",
+  "url": "https://www.rfc-editor.org/rfc/rfc1918.html",
+  "org": "RFC Editor",
+  "topic": "access",
+  "note": "Homes and offices can reuse the same private IPv4 addresses."
+ },
+ {
+  "title": "RFC 6598 · IANA-Reserved IPv4 Prefix for Shared Address Space",
+  "url": "https://www.rfc-editor.org/rfc/rfc6598.html",
+  "org": "RFC Editor",
+  "topic": "access",
+  "note": "Providers may use 100.64.0.0/10 between subscriber routers and carrier-grade NAT."
+ },
+ {
+  "title": "RFC 3022 · Traditional IP Network Address Translator (Traditional NAT)",
+  "url": "https://www.rfc-editor.org/rfc/rfc3022.html",
+  "org": "RFC Editor",
+  "topic": "access",
+  "note": "Address and port translation lets multiple private devices share one public IPv4 address."
+ },
+ {
+  "title": "RFC 6888 · Common Requirements for Carrier-Grade NATs (CGNs)",
+  "url": "https://www.rfc-editor.org/rfc/rfc6888.html",
+  "org": "RFC Editor",
+  "topic": "access",
+  "note": "An ISP can share public IPv4 addresses across multiple subscribers."
+ },
+ {
+  "title": "RFC 2131 · Dynamic Host Configuration Protocol",
+  "url": "https://www.rfc-editor.org/rfc/rfc2131.html",
+  "org": "RFC Editor",
+  "topic": "access",
+  "note": "DHCP supplies IPv4 addresses and configuration to hosts joining a network."
+ },
+ {
+  "title": "RFC 9915 · Dynamic Host Configuration Protocol for IPv6 (DHCPv6)",
+  "url": "https://www.rfc-editor.org/rfc/rfc9915.html",
+  "org": "RFC Editor",
+  "topic": "access",
+  "note": "An ISP can delegate an IPv6 prefix to a subscriber router."
+ },
+ {
+  "title": "RFC 4861 · Neighbor Discovery for IP version 6 (IPv6)",
+  "url": "https://www.rfc-editor.org/rfc/rfc4861.html",
+  "org": "RFC Editor",
+  "topic": "access",
+  "note": "IPv6 hosts discover routers and other devices on their link."
+ },
+ {
+  "title": "RFC 4862 · IPv6 Stateless Address Autoconfiguration",
+  "url": "https://www.rfc-editor.org/rfc/rfc4862.html",
+  "org": "RFC Editor",
+  "topic": "access",
+  "note": "Devices can construct IPv6 addresses from locally advertised prefixes."
+ },
+ {
+  "title": "RFC 2516 · A Method for Transmitting PPP Over Ethernet (PPPoE)",
+  "url": "https://www.rfc-editor.org/rfc/rfc2516.html",
+  "org": "RFC Editor",
+  "topic": "access",
+  "note": "Some fixed broadband providers establish individual subscriber sessions over Ethernet."
+ },
+ {
+  "title": "RFC 2865 · Remote Authentication Dial In User Service (RADIUS)",
+  "url": "https://www.rfc-editor.org/rfc/rfc2865.html",
+  "org": "RFC Editor",
+  "topic": "access",
+  "note": "An access server can query a central service to authenticate and authorise subscribers."
+ },
+ {
+  "title": "RFC 7084 · Basic Requirements for IPv6 Customer Edge Routers",
+  "url": "https://www.rfc-editor.org/rfc/rfc7084.html",
+  "org": "RFC Editor",
+  "topic": "access",
+  "note": "A home router obtains IPv6 configuration upstream and configures its local network."
+ },
+ {
+  "title": "RFC 6333 · Dual-Stack Lite Broadband Deployments Following IPv4 Exhaustion",
+  "url": "https://www.rfc-editor.org/rfc/rfc6333.html",
+  "org": "RFC Editor",
+  "topic": "access",
+  "note": "Broadband operators can tunnel IPv4 traffic over IPv6 to a shared translator."
+ },
+ {
+  "title": "RFC 6146 · Stateful NAT64: Network Address and Protocol Translation from IPv6 Clients to IPv4 Servers",
+  "url": "https://www.rfc-editor.org/rfc/rfc6146.html",
+  "org": "RFC Editor",
+  "topic": "access",
+  "note": "A translator enables IPv6-only clients to reach IPv4 services."
+ },
+ {
+  "title": "RFC 791 · Internet Protocol",
+  "url": "https://www.rfc-editor.org/rfc/rfc791.html",
+  "org": "RFC Editor",
+  "topic": "transport",
+  "note": "IPv4 carries datagrams between hosts across interconnected networks."
+ },
+ {
+  "title": "RFC 8200 · Internet Protocol, Version 6 (IPv6) Specification",
+  "url": "https://www.rfc-editor.org/rfc/rfc8200.html",
+  "org": "RFC Editor",
+  "topic": "transport",
+  "note": "IPv6 defines a packet format with 128-bit source and destination addresses."
+ },
+ {
+  "title": "RFC 1812 · Requirements for IP Version 4 Routers",
+  "url": "https://www.rfc-editor.org/rfc/rfc1812.html",
+  "org": "RFC Editor",
+  "topic": "transport",
+  "note": "Routers perform a forwarding lookup for the destination and select a next hop."
+ },
+ {
+  "title": "RFC 4443 · Internet Control Message Protocol (ICMPv6) for the Internet Protocol Version 6 (IPv6) Specification",
+  "url": "https://www.rfc-editor.org/rfc/rfc4443.html",
+  "org": "RFC Editor",
+  "topic": "transport",
+  "note": "IPv6 nodes use control messages to report errors and assist diagnostics."
+ },
+ {
+  "title": "RFC 9293 · Transmission Control Protocol (TCP)",
+  "url": "https://www.rfc-editor.org/rfc/rfc9293.html",
+  "org": "RFC Editor",
+  "topic": "transport",
+  "note": "TCP gives applications a reliable, ordered stream of bytes."
+ },
+ {
+  "title": "RFC 768 · User Datagram Protocol",
+  "url": "https://www.rfc-editor.org/rfc/rfc768.html",
+  "org": "RFC Editor",
+  "topic": "transport",
+  "note": "UDP carries individual datagrams between application ports without ensuring delivery."
+ },
+ {
+  "title": "RFC 9000 · QUIC: A UDP-Based Multiplexed and Secure Transport",
+  "url": "https://www.rfc-editor.org/rfc/rfc9000.html",
+  "org": "RFC Editor",
+  "topic": "transport",
+  "note": "QUIC carries independent streams in encrypted connections over UDP."
+ },
+ {
+  "title": "RFC 9114 · HTTP/3",
+  "url": "https://www.rfc-editor.org/rfc/rfc9114.html",
+  "org": "RFC Editor",
+  "topic": "transport",
+  "note": "HTTP/3 maps web requests and responses onto QUIC streams."
+ },
+ {
+  "title": "RFC 8446 · The Transport Layer Security (TLS) Protocol Version 1.3",
+  "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
+  "org": "RFC Editor",
+  "topic": "transport",
+  "note": "TLS protects communications between a client and the endpoint terminating its connection."
+ },
+ {
+  "title": "RFC 4786 · Operation of Anycast Services",
+  "url": "https://www.rfc-editor.org/rfc/rfc4786.html",
+  "org": "RFC Editor",
+  "topic": "transport",
+  "note": "Several sites announce the same service address. Routing policy influences which site receives each request."
+ },
+ {
+  "title": "RFC 8305 · Happy Eyeballs Version 2: Better Connectivity Using Concurrency",
+  "url": "https://www.rfc-editor.org/rfc/rfc8305.html",
+  "org": "RFC Editor",
+  "topic": "transport",
+  "note": "Clients can race connection attempts to IPv6 and IPv4 destinations."
+ },
+ {
+  "url": "https://cert.orange.pl/aktualnosci/rpki-nie-ukradna-nam-prefiksow/",
+  "title": "RPKI – nie ukradną nam prefiksów",
+  "note": "Origin filtering on AS5617, AS29535 and AS21395.",
+  "org": "CERT Orange Polska",
+  "topic": "security"
+ },
+ {
+  "url": "https://biuroprasowe.orange.pl/nasz-tpix-w-elitarnym-klubie-swiatowego-internetu/",
+  "title": "Nasz TPIX w elitarnym klubie światowego internetu",
+  "note": "Regional switching at a Polish exchange spanning multiple cities.",
+  "org": "Orange Polska",
+  "topic": "exchange"
+ },
+ {
+  "url": "https://www.iana.org/assignments/iana-as-numbers-special-registry",
+  "title": "Special-Purpose Autonomous System Numbers",
+  "note": "Reserved ASNs used in the teaching examples.",
+  "org": "IANA",
+  "topic": "numbers"
+ },
+ {
+  "url": "https://docs.cloud.google.com/filestore/docs/regions",
+  "title": "Filestore regions and zones",
+  "note": "Warsaw is identified by the cloud region name europe-central2.",
+  "org": "Google Cloud",
+  "topic": "cloud"
+ },
+ {
+  "url": "https://cert.orange.pl/aktualnosci/bezpieczny-routing/",
+  "title": "Bezpieczny routing",
+  "note": "The operator describes route monitoring and provides a looking glass.",
+  "org": "CERT Orange Polska",
+  "topic": "routing"
+ },
+ {
+  "url": "https://cert.orange.pl/aktualnosci/cybertarcza-fakty-i-mity/",
+  "title": "CyberTarcza – fakty i mity",
+  "note": "Orange describes filtering at two different levels, DNS and IP routing.",
+  "org": "CERT Orange Polska",
+  "topic": "security"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc1034.html",
+  "title": "RFC 1034 · Domain names, concepts and facilities",
+  "note": "Resolver algorithm, delegation and caching.",
+  "topic": "names",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc1035.html",
+  "title": "RFC 1035 · DNS implementation and specification",
+  "note": "DNS messages, resource records and transport.",
+  "topic": "names",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc9499.html",
+  "title": "RFC 9499 · DNS terminology",
+  "note": "Distinguishes stub, recursive and authoritative roles.",
+  "topic": "names",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc4033.html",
+  "title": "RFC 4033 · DNS security introduction and requirements",
+  "note": "The guarantees and limits of DNSSEC validation.",
+  "topic": "names",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc7858.html",
+  "title": "RFC 7858 · DNS over TLS",
+  "note": "Protects DNS queries in transit between designated endpoints.",
+  "topic": "names",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc8484.html",
+  "title": "RFC 8484 · DNS over HTTPS",
+  "note": "Carries DNS over an HTTPS connection.",
+  "topic": "names",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc9460.html",
+  "title": "RFC 9460 · SVCB and HTTPS records",
+  "note": "Describes alternative service endpoints and connection parameters.",
+  "topic": "names",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc9156.html",
+  "title": "RFC 9156 · DNS query name minimisation",
+  "note": "Limits unnecessary disclosure in iterative resolution.",
+  "topic": "names",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+  "title": "RFC 9110 · HTTP semantics",
+  "note": "Origins, gateways, proxies and the meaning of requests.",
+  "topic": "applications",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+  "title": "RFC 9111 · HTTP caching",
+  "note": "Freshness, cache reuse and revalidation.",
+  "topic": "applications",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc9112.html",
+  "title": "RFC 9112 · HTTP/1.1",
+  "note": "Message framing and connection management.",
+  "topic": "applications",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc9113.html",
+  "title": "RFC 9113 · HTTP/2",
+  "note": "Multiplexed HTTP streams over a connection.",
+  "topic": "applications",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc9001.html",
+  "title": "RFC 9001 · Using TLS to secure QUIC",
+  "note": "The TLS handshake carried inside QUIC.",
+  "topic": "applications",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc5280.html",
+  "title": "RFC 5280 · X.509 PKI certificate and CRL profile",
+  "note": "Public certificates and certification paths.",
+  "topic": "applications",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc8555.html",
+  "title": "RFC 8555 · Automatic Certificate Management Environment",
+  "note": "Automates certificate issuance and renewal.",
+  "topic": "applications",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc5321.html",
+  "title": "RFC 5321 · Simple Mail Transfer Protocol",
+  "note": "Server-to-server email transfer and MX selection.",
+  "topic": "applications",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc9051.html",
+  "title": "RFC 9051 · IMAP4rev2",
+  "note": "Mailbox access by clients.",
+  "topic": "applications",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc5322.html",
+  "title": "RFC 5322 · Internet message format",
+  "note": "Message format is independent of its delivery protocol.",
+  "topic": "applications",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc6455.html",
+  "title": "RFC 6455 · WebSocket protocol",
+  "note": "Bidirectional messages over persistent connections.",
+  "topic": "applications",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc8656.html",
+  "title": "RFC 8656 · TURN",
+  "note": "A relay path for peers unable to communicate directly.",
+  "topic": "applications",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc8445.html",
+  "title": "RFC 8445 · Interactive Connectivity Establishment",
+  "note": "Checks candidate paths through address translators.",
+  "topic": "applications",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc8825.html",
+  "title": "RFC 8825 · Real-time protocols for browser applications",
+  "note": "WebRTC applications can use peer or relay paths.",
+  "topic": "applications",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc9317.html",
+  "title": "RFC 9317 · Operational considerations for streaming media",
+  "note": "Relates media delivery and playback quality to network behaviour.",
+  "topic": "applications",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc8216.html",
+  "title": "RFC 8216 · HTTP Live Streaming",
+  "note": "An example of segmented media delivery.",
+  "topic": "applications",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc5905.html",
+  "title": "RFC 5905 · Network Time Protocol version 4",
+  "note": "Clocks synchronise over routed networks.",
+  "topic": "applications",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc5398.html",
+  "title": "RFC 5398 · Autonomous System numbers for documentation",
+  "note": "Distinguishes example AS numbers from live participants.",
+  "topic": "numbers",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc5737.html",
+  "title": "RFC 5737 · IPv4 address blocks for documentation",
+  "note": "Three ranges permit illustrative addressing.",
+  "topic": "numbers",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc3849.html",
+  "title": "RFC 3849 · IPv6 address prefix for documentation",
+  "note": "Reserves 2001:db8::/32 for examples.",
+  "topic": "numbers",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc3986.html",
+  "title": "RFC 3986 · Uniform Resource Identifier syntax",
+  "note": "Separates scheme, authority and path in a URI.",
+  "topic": "applications",
+  "org": "RFC Editor"
+ },
+ {
+  "url": "https://aws.amazon.com/directconnect/pricing/pay-as-you-go/",
+  "org": "AWS",
+  "title": "Direct Connect pay-as-you-go pricing",
+  "note": "Port hours and outbound transfer can be separate cloud-side charges.",
+  "topic": "enterprise"
+ },
+ {
+  "url": "https://docs.equinix.com/internet-access/eia-billing/",
+  "org": "Equinix",
+  "title": "Internet Access pricing and billing",
+  "note": "Fixed, usage-based and burst billing show how traffic translates into charges.",
+  "topic": "backbone"
+ },
+ {
+  "url": "https://docs.equinix.com/fabric/pricing-billing/fabric-billing-pricing/",
+  "org": "Equinix",
+  "title": "Fabric pricing and billing",
+  "note": "Port, connection and location choices can affect interconnection cost.",
+  "topic": "peering"
+ },
+ {
+  "url": "https://ris.ripe.net/docs/route-collectors/",
+  "org": "RIPE NCC",
+  "title": "RIS route collectors",
+  "note": "A route collector records BGP data received from participating peers.",
+  "topic": "routing"
+ },
+ {
+  "url": "https://atlas.ripe.net/docs/getting-started/user-defined-measurements",
+  "org": "RIPE NCC",
+  "title": "RIPE Atlas user-defined measurements",
+  "note": "Distributed probes measure paths, reachability, DNS and other services.",
+  "topic": "routing"
+ }
+]

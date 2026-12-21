@@ -1,0 +1,52 @@
+#world{font-family:'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,system-ui,DM,sans-serif;fill:#242424}
+#world text{user-select:none;pointer-events:none}
+.n-title,.heading,.regionTag,.asTag,.wire-label text{font-weight:600}
+.n-title,.heading{letter-spacing:-.4px}
+.n-sub{font-weight:400;letter-spacing:-.2px}
+.kicker{font-variant-numeric:tabular-nums}
+.node .base{fill:transparent;stroke:none;pointer-events:none}
+.node:hover .base,.node.pick .base,.node.active .base,.node:focus-visible .base{stroke:#0f6cbd;stroke-width:2.5}
+.node:focus-visible{outline:none}
+.node.pick .base{stroke-width:3.2;fill:#f4faff}
+.node .shadow{opacity:.085}
+.node:hover .shadow,.node.pick .shadow{opacity:.16}
+.wire .casing{stroke:#fff;stroke-width:8;stroke-linecap:round}
+.wire .ink{stroke-width:3.5;stroke-linecap:round}
+.wire .touch{stroke:transparent;stroke-width:18;pointer-events:stroke}
+.wire:hover .ink,.wire.pick .ink,.wire.active .ink,.wire.over .ink{stroke-width:6}
+.wire:hover .casing,.wire.pick .casing,.wire.active .casing{stroke-width:10}
+.node,.wire{cursor:pointer}
+.lit .node:not(.active):not(.pick),.lit .wire:not(.active):not(.pick){opacity:.22}
+.lit .node:hover,.lit .wire:hover{opacity:1!important}
+.labels{pointer-events:none}
+.wire-label rect{pointer-events:all;cursor:pointer}
+.wire-label:hover rect{stroke-width:2}
+.overview .n-sub,.overview .labels,.overview .section-sub,.overview .marker,.overview .section-count,.hideLabels .labels,.hideBadges .marker,.hideBadges .wire-label .signal{display:none}
+.overview .heading{font-size:54px}
+
+.overview .wire .ink{stroke-width:5.2}
+.overview .node .base{stroke-width:2.4}
+.far .regionTag,.far .asTag,.far .kicker{display:none}
+.far .heading{font-size:71px}
+.stops text{font-size:19px;font-weight:600;fill:white}
+.stops{pointer-events:none}
+.stops circle,.stops rect{stroke:white;stroke-width:3}
+.node .icon{pointer-events:none}
+@media screen{.filtered:not(.active):not(.pick){display:none}}
+@media print{.wire-label,.node .n-sub,.section-sub,.marker,.signal{display:inline!important}}
+
+.compact .n-sub{display:none}
+.compact .wire-label .signal{display:none}
+.compact .wire-label text{transform:translateX(-6px)}
+.wire[data-plane="control"] .ink,.wire[data-plane="admin"] .ink{stroke-width:2.8}
+.wire[data-plane="physical"] .ink{stroke-width:4}
+.node:hover .base,.node.pick .base,.node.active .base{fill:#eaf4ff;fill-opacity:.48}
+.node .icon{pointer-events:all}
+.node .n-title,.node .n-sub{paint-order:stroke;stroke:#fff;stroke-width:3;stroke-linejoin:round}
+
+.node .base{pointer-events:none}
+.node text{pointer-events:bounding-box!important}
+.node .icon{pointer-events:bounding-box}
+.compact .n-title{transform:translateY(7px)}
+.node .hit{cursor:pointer;pointer-events:all}
+.wire.active .ink,.wire.pick .ink,.wire:hover .ink{stroke-width:6!important}

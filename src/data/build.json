@@ -1,0 +1,604 @@
+{
+ "title": "IPv6 network design & commissioning",
+ "subtitle": "Build a four-operator network, size its links and test failover",
+ "sources": {
+  "build_ula": [
+   "RFC Editor",
+   "RFC 4193 · Unique Local IPv6 Unicast Addresses",
+   "https://www.rfc-editor.org/rfc/rfc4193.html",
+   "Section 3.2 defines locally assigned Global IDs and the pseudorandom generation requirement."
+  ],
+  "build_risk": [
+   "RFC Editor",
+   "RFC 4202 §2.3 · Shared Risk Link Group Information",
+   "https://www.rfc-editor.org/rfc/rfc4202.html#section-2.3",
+   "Links that share a resource may fail together, including fibres that share a conduit."
+  ],
+  "build_router": [
+   "Juniper Networks",
+   "MX204 Router Overview",
+   "https://www.juniper.net/documentation/us/en/hardware/mx204/topics/concept/mx204-description.html",
+   "The 1U MX204 runs Junos OS, has four rate-selectable QSFP ports, eight SFP+ ports, two power supplies and one built-in Routing Engine."
+  ],
+  "build_power": [
+   "Juniper Networks",
+   "MX204 Power Planning",
+   "https://www.juniper.net/documentation/us/en/hardware/mx204/topics/topic-map/mx204-power-planning.html",
+   "AC table 3 models 280 W at maximum temperature and about 311 W at the input with 90% efficiency."
+  ],
+  "build_optic": [
+   "Juniper Networks",
+   "Pathfinder · JNP-QSFP-100G-LR4",
+   "https://apps.juniper.net/hct/model/JNP-QSFP-100G-LR4",
+   "100GBASE-LR4 QSFP28 module for up to 10 km on single-mode fibre. Platform, software and cable compatibility must be verified for the order."
+  ],
+  "build_nic": [
+   "NVIDIA",
+   "ConnectX-5 Ethernet Adapter Cards User Manual",
+   "https://docs.nvidia.com/networking/display/nvidia-connectx-5-ethernet-adapter-cards-user-manual.pdf#page=84",
+   "MCX515A-CCAT provides one 100GbE QSFP28 port over PCIe Gen 3 x16."
+  ],
+  "build_fiber": [
+   "Fluke Networks",
+   "OLTS and OTDR testing strategy",
+   "https://www.flukenetworks.com/edocs/olts-otdr-complete-testing-strategy",
+   "A loss test set measures total insertion loss. Bidirectional OTDR traces help localise splice and connector events."
+  ],
+  "build_nc": [
+   "RFC Editor",
+   "RFC 6241 · NETCONF",
+   "https://www.rfc-editor.org/rfc/rfc6241.html",
+   "A NETCONF client can discover capabilities and use candidate editing, validation and confirmed commits on supporting devices."
+  ],
+  "build_127": [
+   "RFC Editor",
+   "RFC 6164 · Using 127-bit IPv6 prefixes on inter-router links",
+   "https://www.rfc-editor.org/rfc/rfc6164.html",
+   "Use of /127 prefixes on point-to-point links between routers."
+  ],
+  "build_isis": [
+   "RFC Editor",
+   "RFC 5308 · Routing IPv6 with IS-IS",
+   "https://www.rfc-editor.org/rfc/rfc5308.html",
+   "Integrated IS-IS carries IPv6 reachability and interface address information."
+  ],
+  "build_jisis": [
+   "Juniper Networks",
+   "Understanding IS-IS Configuration",
+   "https://www.juniper.net/documentation/us/en/software/junos/is-is/topics/concept/isis-configuring-understanding.html",
+   "Junos uses an ISO NET on a router interface and ISO family support for IS-IS adjacencies."
+  ],
+  "build_rid": [
+   "Juniper Networks",
+   "Junos OS · router-id",
+   "https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/statement/router-id-edit-routing-options.html",
+   "A 32-bit router identifier is also needed for IPv6-only BGP."
+  ],
+  "build_tal": [
+   "RFC Editor",
+   "RFC 8630 · RPKI Trust Anchor Locator",
+   "https://www.rfc-editor.org/rfc/rfc8630.html",
+   "The TAL contains locations and a key used to authenticate a resource trust anchor."
+  ],
+  "build_krill": [
+   "NLnet Labs",
+   "Krill as a Trust Anchor",
+   "https://krill.docs.nlnetlabs.nl/en/latest/trust-anchor.html",
+   "Krill supports a separate trust anchor for testing and management of private resources."
+  ],
+  "build_rt": [
+   "NLnet Labs",
+   "Routinator · Configuration",
+   "https://routinator.docs.nlnetlabs.nl/en/latest/configuration.html",
+   "Validators can select their TALs explicitly and load additional trust anchors."
+  ],
+  "build_names": [
+   "RFC Editor",
+   "RFC 6761 §6.2 · Test names",
+   "https://www.rfc-editor.org/rfc/rfc6761.html#section-6.2",
+   "Servers can be explicitly configured for local test names. Public delegation is excluded."
+  ],
+  "build_unbound": [
+   "NLnet Labs",
+   "Unbound configuration manual",
+   "https://unbound.docs.nlnetlabs.nl/en/latest/manpages/unbound.conf.html",
+   "Root hints, trust anchors, local zone settings and authoritative stubs are configurable."
+  ],
+  "build_mtu": [
+   "RFC Editor",
+   "RFC 8201 · Path MTU Discovery for IPv6",
+   "https://www.rfc-editor.org/rfc/rfc8201.html",
+   "Packet Too Big feedback allows the sender to reduce the size of transmitted packets."
+  ],
+  "build_testnet": [
+   "RFC Editor",
+   "RFC 6815 · Applicability of RFC 2544",
+   "https://www.rfc-editor.org/rfc/rfc6815.html",
+   "Benchmark loads require isolated test resources and can disrupt production."
+  ],
+  "build_metrics": [
+   "RFC Editor",
+   "RFC 9232 · Network Telemetry Framework",
+   "https://www.rfc-editor.org/rfc/rfc9232.html",
+   "Connect management, control, forwarding and external data sources to analysis and operational decisions."
+  ]
+ },
+ "nodes": [
+  [
+   "build_charter",
+   0,
+   0,
+   "01  Network roles",
+   "Access • transit • hosting",
+   "order",
+   "example",
+   "Four operators build an isolated IPv6 network. One serves clients, another hosts applications, and two transit carriers connect them. Both the access and hosting networks connect to both carriers. The carriers also peer with each other.\n\nEach operator controls its own routers and route policy. The four agree on address assignments, DNS delegation, peering contacts and fault escalation. The arrows show which commissioning steps depend on each other.\n\nThe Linux lab runs the routing plan on virtual interfaces. The six-site hardware design uses the same logical links and reserved identifiers.",
+   [
+    304,
+    305,
+    392,
+    394
+   ]
+  ],
+  [
+   "build_alloc",
+   1,
+   0,
+   "02  Address allocation",
+   "IPv6 prefixes • ASNs • DNS",
+   "iana",
+   "example",
+   "Each operator originates one /48. The address plan assigns access AS64499 to 2001:db8:10::/48, carrier X AS64500 to 2001:db8:20::/48, carrier Y AS64501 to 2001:db8:30::/48 and hosting AS64502 to 2001:db8:40::/48. Reserve 2001:db8:ff::/48 for infrastructure links.\n\nTrack each prefix, ASN, operator, use and change history in the shared register. Assign an administrator for each DNS zone and reverse delegation.\n\nThese identifiers are reserved for documentation. For a disconnected installation use unique private ASNs and independently generated IPv6 unique local address prefixes. Keep private routes and local trust anchors inside the federation. A public network needs its own delegated resources, DNS hierarchy and interconnection agreements. Poland is in the RIPE NCC service region.",
+   [
+    230,
+    237,
+    257,
+    262,
+    263,
+    310,
+    392,
+    394,
+    "build_ula"
+   ]
+  ],
+  [
+   "build_paths",
+   2,
+   0,
+   "03  Patch schedule",
+   "10 duplex spans • two paths",
+   "fibre",
+   "example",
+   "Install access routers A and B, transit routers X and Y, and hosting routers C and D at six metro sites. A suffix 0–3 identifies the router’s logical 100G port in this schedule. Record the actual chassis interfaces and panel positions in inventory.\n\nSpan → sockets\n1   A0 ↔ B0     2   A1 ↔ B1\n3   C0 ↔ D0     4   C1 ↔ D1\n5   X0 ↔ Y0     6   X1 ↔ Y1\n7   A2 ↔ X2     8   B2 ↔ Y2\n9   C2 ↔ X3     a   D2 ↔ Y3\n\nA3, B3, C3 and D3 go to local Linux hosts. Obtain written demarcations and circuit IDs for every span. Plot ducts, building entries, patch panels and power dependencies. Give each common risk a shared risk link group ID. Place each parallel pair and the two transit paths on independent infrastructure wherever feasible.",
+   [
+    "build_risk",
+    "build_router",
+    51,
+    146
+   ]
+  ],
+  [
+   "build_load",
+   3,
+   0,
+   "04  Spare capacity",
+   "60 Gb/s demand • 100G links",
+   "core",
+   "example",
+   "A single surviving 100 Gb/s path can carry the planned 60 Gb/s in each direction at 60% utilisation. A 70% operating limit leaves 10 Gb/s for growth before the next capacity review.\n\nRecalculate the load on each link after losing one span or one transit router. Traffic may cross A–B or C–D to reach the surviving carrier. It may also cross X–Y when a carrier loses one customer link. Check packet rates, queues and forwarding table usage alongside bit rates.",
+   [
+    "build_risk",
+    "build_router",
+    "build_metrics"
+   ]
+  ],
+  [
+   "build_kit",
+   4,
+   0,
+   "05  Equipment list",
+   "6 routers • 4 Linux hosts",
+   "border",
+   "example",
+   "Six Juniper MX204 routers running Junos OS provide 24 active 100GbE ports. Ten inter-router spans use 20 of those ports. Four Linux hosts use the remaining four. A and B run test clients. C and D host DNS and HTTPS.\n\nEach 1U router has four rate-selectable ports. Each host needs one ConnectX-5 EN MCX515A-CCAT single-port QSFP28 adapter in a PCIe Gen 3 x16 electrical slot. A direct-attach cable links each host to its local router.\n\nEach fibre span needs two matched 100GBASE-LR4 optics and duplex single-mode fibre. The proposed JNP-QSFP-100G-LR4 optics have a nominal reach of 10 km. Check optical loss, compatibility and software support on each span before ordering. Include a spare router, host adapter, pair of optics and direct-attach cable. Size management, console and power equipment separately.",
+   [
+    "build_router",
+    "build_optic",
+    "build_nic",
+    103,
+    146
+   ],
+   "Juniper MX204 · NVIDIA ConnectX-5 EN · 100GBASE-LR4"
+  ],
+  [
+   "build_accept",
+   5,
+   0,
+   "06  Physical checks",
+   "Power • fibre loss • errors",
+   "dwdm",
+   "example",
+   "Each MX204 has two power inputs. Either feed must carry the full router load. The AC planning figure at maximum temperature is about 311 W per chassis, or 1.87 kW for six routers before adding hosts, management and cooling.\n\nInspect fibre ends and record polarity, type and length. Subtract receiver sensitivity and an engineering reserve from the minimum launch power to set the loss budget. Check receiver overload on short links. Measure insertion loss in both directions with an optical loss test set and use bidirectional OTDR traces to locate loss along the span.\n\nCheck Ethernet lane status, matching forward error correction settings, transceiver readings, link flaps and error counters before releasing a circuit.",
+   [
+    "build_power",
+    "build_router",
+    "build_fiber",
+    "build_optic",
+    103
+   ]
+  ],
+  [
+   "build_manage",
+   6,
+   0,
+   "07  Remote recovery",
+   "Console • NETCONF • clocks",
+   "noc",
+   "example",
+   "Give each site a separate management route to console servers, the router management interface and host controllers. Bootstrap addresses and local time sources before enabling DNS and certificate validation. Store a recovery image, a known-good signed configuration and serial console instructions offline.\n\nTest access with the service network disconnected. Use NETCONF to discover capabilities, stage a configuration and validate it. Where confirmed commits are available, deliberately withhold confirmation in the isolated lab to test automatic rollback. Keep time-aligned logs and counters outside the router.",
+   [
+    "build_nc",
+    391,
+    "build_metrics"
+   ]
+  ],
+  [
+   "build_ip",
+   7,
+   0,
+   "08  Interface plan",
+   "IPv6 • /127 links • /128 IDs",
+   "holder",
+   "example",
+   "For span h in the patch schedule, use the documentation prefix 2001:db8:ff:h::2/127, substituting hexadecimal h from 1 through a. Assign ::2 to the left socket and ::3 to the right. Span 7 therefore uses 2001:db8:ff:7::2 on A and 2001:db8:ff:7::3 on X. Keep this infrastructure space out of external advertisements.\n\nUse /128 loopbacks A and B at 2001:db8:10::1 and ::2, X at 2001:db8:20::1, Y at 2001:db8:30::1, C and D at 2001:db8:40::1 and ::2. Give A, B, C and D host LANs the /64s 2001:db8:10:a::, 2001:db8:10:b::, 2001:db8:40:c:: and 2001:db8:40:d::. On each LAN assign ::1 to the gateway and ::10 to the host. Configure host default routes. Confirm neighbour discovery and 1500-byte IP MTU on every link before routing protocols start.",
+   [
+    "build_127",
+    343,
+    351,
+    394
+   ]
+  ],
+  [
+   "build_igp",
+   7,
+   1,
+   "09  Internal routes",
+   "IS-IS level 2 • A–B and C–D",
+   "core",
+   "example",
+   "Form point-to-point level-2 IS-IS adjacencies on spans 1 and 2 inside the access AS and on spans 3 and 4 inside the hosting AS. X and Y each have one router in their own AS. They require no IGP here. Configure family ISO and IPv6 on participating links and an ISO NET on lo0. Example NETs are 49.0001.0000.0000.0001.00 for A and 49.0001.0000.0000.0002.00 for B. Use 49.0002 with unique system IDs for C and D.\n\nAdvertise the loopback /128 and local service /64 on passive interfaces. Set metric 10 on both internal links of each pair and enable equal-cost forwarding. Check two adjacencies per router, the link-state databases, selected routes and next hops. Remove either link and confirm loopback and remote LAN reachability before continuing.\n\nIn the lab FRRouting installs both equal-cost next hops in the Linux forwarding table. A flow hash selects a link for each connection, so two requests can take different wires.",
+   [
+    "build_isis",
+    "build_jisis",
+    313
+   ]
+  ],
+  [
+   "build_ibgp",
+   6,
+   1,
+   "10  Internal BGP",
+   "IPv6 unicast • next hop self",
+   "rr",
+   "example",
+   "Routers A and B in AS64499 share external routes over one iBGP session. C and D do the same in AS64502. Each pair peers over loopback addresses so the session can survive loss of either internal span.\n\nThe sending router preserves the AS path and sets itself as the next hop. The receiving router uses IS-IS to resolve that loopback to one or both internal links. Keep external transit links out of IS-IS and check how the forwarding table changes when a link fails.\n\nThe BGP router IDs are 192.0.2.101 through 192.0.2.106 for A, B, C, D, X and Y respectively. These four-byte identifiers require no IPv4 forwarding.",
+   [
+    "build_rid",
+    305,
+    307,
+    308,
+    393
+   ]
+  ],
+  [
+   "build_policy",
+   5,
+   1,
+   "11  Route policy",
+   "6 eBGP sessions • 4 origins",
+   "pe",
+   "example",
+   "Four eBGP sessions connect customer routers to carriers on spans 7, 8, 9 and a. Two more connect carriers X and Y across spans 5 and 6. Configure import and export filters before enabling the sessions.\n\nA and B advertise only the access /48. C and D advertise only the hosting /48. Both carriers check each customer’s exact prefix and origin. Each prefers a direct customer route over a route through the other carrier. A customer can receive eligible routes from either provider without becoming a transit network between them.\n\nEach router originates a /48 with a discard route for unmatched destinations. A failed host link can therefore leave its /48 advertised even after the host disappears. Check component reachability, prefix limits and source-address filtering before commissioning. The lab tests span and transit failures while host links stay up.",
+   [
+    305,
+    307,
+    324,
+    325,
+    327,
+    333,
+    334
+   ]
+  ],
+  [
+   "build_origin",
+   4,
+   1,
+   "12  Origin validation",
+   "4 prefixes • 2 validators",
+   "rpki",
+   "example",
+   "Krill signs a route origin authorisation for each /48. Two Routinator processes validate these objects and deliver the authorised prefix and ASN pairs to all six routers over RTR. In the isolated lab the validators use separate stores, one private trust anchor and a shared management namespace.\n\nCheck that both validators agree on all four authorisations before bringing up eBGP. In this design the routers reject an Invalid origin and track prefixes without a covering record as NotFound. Neighbour filters still govern the rest of the AS path.\n\nThe guest stops one validator at a time and checks that all routers use the surviving process. Both processes share a host and clock. Invalid origins are checked separately with offline test cases.",
+   [
+    "build_tal",
+    "build_krill",
+    "build_rt",
+    328,
+    329,
+    330,
+    331,
+    332
+   ]
+  ],
+  [
+   "build_dns",
+   3,
+   1,
+   "13  DNS & HTTPS",
+   "Private root • DNSSEC • TLS",
+   "auth",
+   "example",
+   "BIND 9 answers authoritative DNS queries on hosts C and D. Each host uses address suffix ::53 for the private root, ::54 for test. and ::55 for metro.test. Parent zones publish delegations, glue and DS records. The Unbound resolvers at A and B start with the private root hints and DNSKEY and validate the signatures down to the requested name.\n\nThe two AAAA records for www.metro.test. point to 2001:db8:40:c::10 and 2001:db8:40:d::10. Each server presents a certificate for that name issued by the exercise CA. Check both endpoints independently, including a wrong name and a deliberately broken DNS signature. A client can receive both addresses even when one server is unavailable.",
+   [
+    "build_names",
+    "build_unbound",
+    274,
+    275,
+    367,
+    368,
+    370,
+    358,
+    380
+   ]
+  ],
+  [
+   "build_test",
+   2,
+   1,
+   "14  Delivery tests",
+   "Route • packet • application",
+   "app",
+   "example",
+   "For the hosting /48, A can learn AS_PATH 64500 64502 from X while B learns 64501 64502 from Y. Compare BGP’s selected path with the kernel forwarding table, an ICMPv6 trace and the actual TCP handshake. A packet capture on each virtual link shows which of the parallel wires carried the request and reply.\n\nBoth clients resolve the private service name and connect to each HTTPS server. They check the certificate, HTTP status, server identity and response digest. A separate path MTU test sends 1,500-byte IPv6 packets, introduces a 1,400-byte bottleneck and checks for Packet Too Big feedback and a successful smaller retry.\n\nThe lab’s 10 Mb/s UDP run exercises software forwarding. Testing the 60 Gb/s design calls for independent traffic generators and measurements of frame size, duration, wire rate, loss and application throughput.",
+   [
+    305,
+    352,
+    353,
+    358,
+    375,
+    "build_mtu",
+    "build_testnet"
+   ]
+  ],
+  [
+   "build_fail",
+   1,
+   1,
+   "15  Failover tests",
+   "10 spans • 2 carriers",
+   "assure",
+   "example",
+   "When carrier X fails, traffic from A to C can follow A → B → Y → D → C. Check the return path separately. The test removes and restores each of the ten inter-router spans in turn, then isolates X and Y individually.\n\nLinux netem drops every outgoing frame at both ends of a failed span. To isolate a carrier, the lab drops traffic on all four of its data links. Router processes and management stay up. Compare the routing change, gaps in echo replies and completion of the next successful HTTPS checks.\n\nA proposed field target is recovery within 30 seconds and no sustained loss at 60 Gb/s once stable. The single host cable and local router remain points of failure. Dual attachment and service replication address those risks.",
+   [
+    "build_risk",
+    317,
+    305,
+    "build_testnet"
+   ]
+  ],
+  [
+   "build_ops",
+   0,
+   1,
+   "16  Ongoing operations",
+   "Monitoring • recovery drills",
+   "noc",
+   "example",
+   "The operations team watches optical levels, interface errors, utilisation, route counts, validator health, DNS signatures, certificate expiry and synthetic requests. Changes to routing or capacity trigger a new round of failover tests.\n\nKeep a versioned topology, allocation register, cable tests, hardware and software versions, peer policies, route baselines, incident contacts and rollback procedures. Each operator owns changes inside its network and agrees with neighbours on who handles faults at each handoff.\n\nConnecting to the public Internet requires delegated resources, public DNS and route authorisations, transit and peering agreements, tested filters and independent checks of route visibility.",
+   [
+    35,
+    230,
+    263,
+    266,
+    318,
+    319,
+    399,
+    400,
+    "build_metrics"
+   ]
+  ]
+ ],
+ "edges": [
+  [
+   "build_charter",
+   "build_alloc",
+   "admin",
+   "example",
+   "Mandate",
+   "The founding operators approve the registry and identify each administrative contact.",
+   [
+    230,
+    304
+   ]
+  ],
+  [
+   "build_alloc",
+   "build_paths",
+   "admin",
+   "example",
+   "Port owners",
+   "Each physical demarcation needs two identified counterparties and an agreed service scope.",
+   [
+    23,
+    51,
+    304
+   ]
+  ],
+  [
+   "build_paths",
+   "build_load",
+   "admin",
+   "example",
+   "Risk groups",
+   "The design team maps each demand to the actual surviving paths after each modelled failure.",
+   [
+    "build_risk"
+   ]
+  ],
+  [
+   "build_load",
+   "build_kit",
+   "admin",
+   "example",
+   "Port counts",
+   "Engineering translates a 100G line requirement into chassis, interface and optical quantities.",
+   [
+    "build_router",
+    "build_optic"
+   ]
+  ],
+  [
+   "build_kit",
+   "build_accept",
+   "admin",
+   "example",
+   "Signed BOM",
+   "Bring the ordered optics, cables and exact chassis revisions to the facility for testing.",
+   [
+    "build_power",
+    "build_fiber"
+   ]
+  ],
+  [
+   "build_accept",
+   "build_manage",
+   "admin",
+   "example",
+   "Handover",
+   "Facilities records become the baseline for management inventory and alarm correlation.",
+   [
+    "build_fiber",
+    "build_metrics"
+   ]
+  ],
+  [
+   "build_manage",
+   "build_ip",
+   "admin",
+   "example",
+   "Deploy",
+   "Use an independently recoverable management channel to apply the interface plan.",
+   [
+    "build_nc",
+    "build_127"
+   ]
+  ],
+  [
+   "build_ip",
+   "build_igp",
+   "admin",
+   "example",
+   "Adjacencies",
+   "Validate link addressing and MTU before carrying loopback reachability in the IGP.",
+   [
+    "build_isis",
+    "build_jisis"
+   ]
+  ],
+  [
+   "build_igp",
+   "build_ibgp",
+   "admin",
+   "example",
+   "Loopbacks",
+   "The IS-IS routes provide reachability between the iBGP session endpoints.",
+   [
+    "build_isis",
+    305
+   ]
+  ],
+  [
+   "build_ibgp",
+   "build_policy",
+   "admin",
+   "example",
+   "Next hops",
+   "Confirm internal next-hop resolution before accepting routes from external neighbours.",
+   [
+    305,
+    307,
+    324
+   ]
+  ],
+  [
+   "build_policy",
+   "build_origin",
+   "admin",
+   "example",
+   "Allowlist",
+   "Reconcile the import allowlist with prefix origin authorisations before enabling eBGP.",
+   [
+    324,
+    327,
+    329
+   ]
+  ],
+  [
+   "build_origin",
+   "build_dns",
+   "admin",
+   "example",
+   "Reachability",
+   "Validate that service prefixes are routed before publishing service records. Management names already resolve independently.",
+   [
+    330,
+    367
+   ]
+  ],
+  [
+   "build_dns",
+   "build_test",
+   "admin",
+   "example",
+   "Records",
+   "Use the expected names, addresses and certificate identities as acceptance test inputs.",
+   [
+    358,
+    368,
+    380
+   ]
+  ],
+  [
+   "build_test",
+   "build_fail",
+   "admin",
+   "example",
+   "Baseline",
+   "Stable baseline measurements make the impact of a deliberate outage measurable.",
+   [
+    317,
+    "build_testnet"
+   ]
+  ],
+  [
+   "build_fail",
+   "build_ops",
+   "admin",
+   "example",
+   "Sign-off",
+   "The operators record recovery evidence and remaining single points of failure before taking responsibility.",
+   [
+    318,
+    319,
+    "build_metrics"
+   ]
+  ]
+ ],
+ "boxes": [],
+ "routes": [
+  [
+   "Commission four autonomous systems",
+   "build_charter build_alloc build_paths build_load build_kit build_accept build_manage build_ip build_igp build_ibgp build_policy build_origin build_dns build_test build_fail build_ops",
+   "Connect six routers and four hosts, assign IPv6 addresses and bring up internal routing. Establish origin validation before eBGP, then test DNS, HTTPS and recovery. The Linux guest exercises all 14 logical links. The 100GbE hardware is a proposed build."
+  ]
+ ]
+}

@@ -1,0 +1,1994 @@
+{
+ "title": "Mobile access & packet cores",
+ "subtitle": "Radio sites, LTE and 5G sessions, mobility, voice services and roaming",
+ "sources": {
+  "mob_uke": [
+   "UKE",
+   "Public register of mobile radio permits",
+   "https://bip.uke.gov.pl/pozwolenia-radiowe/wykaz-pozwolen-radiowych-tresci/stacje-gsm-umts-lte-5gnr-oraz-cdma,12,0.html",
+   "A licence establishes authority to operate. Commissioning and current service require separate evidence."
+  ],
+  "mob_nrperm": [
+   "UKE",
+   "NR 3600 · national permits · 25 Nov 2026 (XLSX)",
+   "https://bip.uke.gov.pl/download/gfx/bip/pl/defaultaktualnosci/140/12/103/5g3600_-_stan_na_2026-11-25.xlsx",
+   "Filter Orange Polska S.A. by IdStacji in column I. Columns B and H identify the decision and location."
+  ],
+  "mob_lteperm": [
+   "UKE",
+   "LTE 1800 · national permits · 25 Nov 2026 (XLSX)",
+   "https://bip.uke.gov.pl/download/gfx/bip/pl/defaultaktualnosci/140/12/103/lte1800_-_stan_na_2026-11-25.xlsx",
+   "The Orange Polska S.A. records list station codes separately from permit decisions. Preserve leading zeros."
+  ],
+  "mob_vogla": [
+   "SI2PEM / NetWorks!",
+   "Orange station 14313 · report 11283/2024/OS",
+   "https://si2pem.gov.pl/media/28/lab/44844/11283-2024-OS.pdf",
+   "The report issued on 7 January 2025 identifies Vogla 62 and lists Huawei antenna hardware in Table 1."
+  ],
+  "mob_pge": [
+   "Orange Polska",
+   "Stadion Narodowy · active DAS · 27 Mar 2026",
+   "https://biuroprasowe.orange.pl/tak-dobrej-sieci-na-stadionie-narodowym-jeszcze-nie-bylo/",
+   "Orange and REMER installed an active distributed antenna system at the stadium. Orange reported 44 additional 5G antennas."
+  ],
+  "mob_venue": [
+   "PGE Narodowy",
+   "PGE Narodowy · Warsaw venue address",
+   "https://biznes.pgenarodowy.pl/kontakt",
+   "The venue is at Al. Ks. J. Poniatowskiego 1, Warsaw."
+  ],
+  "mob_nsa": [
+   "Orange Polska",
+   "Walking the Warsaw NSA trial with Orange Neva Jet",
+   "https://biuroprasowe.orange.pl/blog/wieczorny-spacer-ze-smartfonem-5g-po-warszawie/",
+   "An Orange and Ericsson trial in Ochota used a 2100 MHz LTE anchor and 3400–3480 MHz NR."
+  ],
+  "mob_lub": [
+   "Orange Polska",
+   "Lublin NSA and TDD trials · 26 Oct 2023",
+   "https://biuroprasowe.orange.pl/blog/podsumowujemy-testy-siec-5g-w-lublinie/",
+   "Orange explains its 9-site NSA trial and the distinct 3600–3700 MHz award."
+  ],
+  "mob_radio": [
+   "Orange Polska",
+   "Mobile coverage and capacity · 15 Oct 2026",
+   "https://biuroprasowe.orange.pl/coraz-wiekszy-zasieg-i-dostepnosc-sieci-5g/",
+   "End of September counts for total stations, C-band and 700 MHz availability."
+  ],
+  "mob_retire": [
+   "Orange Polska",
+   "3G retirement · 28 Nov 2025",
+   "https://biuroprasowe.orange.pl/wylaczylismy-siec-3g/",
+   "Orange reports the change from UMTS to LTE at 900 MHz and notes temporary exceptions."
+  ],
+  "mob_sa": [
+   "Orange Polska",
+   "5G SA core supplier · 28 Feb 2022",
+   "https://biuroprasowe.orange.pl/informacje-prasowe/orange-polska-zbuduje-rdzeniowa-siec-5g-z-ericssonem/",
+   "Orange Polska announced its choice of Ericsson for its dedicated 5G core."
+  ],
+  "mob_vendors": [
+   "Orange Group",
+   "European standalone supplier selection",
+   "https://www.orange.com/en/press-release/orange-selects-suppliers-for-its-5g-stand-alone-5g-sa-networks-in-europe-234893",
+   "Poland is included in the Ericsson core, Nokia subscriber management and Oracle Communications signalling selections."
+  ],
+  "mob_private": [
+   "Orange Polska",
+   "Prywatny APN w Orange",
+   "https://www.orange.pl/duze-firmy/prywatny-apn-w-orange",
+   "A dedicated enterprise APN offers mobile access to internal company resources."
+  ],
+  "mob_voice": [
+   "Orange Polska",
+   "Wi-Fi Calling w Orange",
+   "https://www.orange.pl/omnibook/wi-fi-calling-w-orange",
+   "Orange publishes device and service conditions for Wi-Fi Calling and VoLTE."
+  ],
+  "mob_mr": [
+   "3GPP / ETSI",
+   "TS 37.340 · multi-radio dual connectivity",
+   "https://www.etsi.org/deliver/etsi_ts/137300_137399/137340/18.03.00_60/ts_137340v180300p.pdf",
+   "EN-DC master and secondary nodes, S1 and X2 bearer arrangements and radio protocol termination."
+  ],
+  "mob_mrg": [
+   "GSMA",
+   "5G implementation guidelines · NSA Option 3",
+   "https://www.gsma.com/solutions-and-impact/technologies/networks/gsma_resources/5g-implementation-guidelines-nsa-option-3/",
+   "Section 2.4.1 compares Option 3, 3a and 3x using the location of the user plane termination."
+  ],
+  "mob_cups": [
+   "3GPP / ETSI",
+   "TS 23.214 · EPC control and user plane separation",
+   "https://www.etsi.org/deliver/etsi_ts/123200_123299/123214/15.03.00_60/ts_123214v150300p.pdf",
+   "SGW and PGW functions split over Sxa and Sxb, with GTP-based external interfaces."
+  ],
+  "mob_policy": [
+   "3GPP / ETSI",
+   "TS 23.203 · policy and charging control",
+   "https://www.etsi.org/deliver/etsi_ts/123200_123299/123203/19.02.00_60/ts_123203v190200p.pdf",
+   "PCRF, PCEF, Gx and Rx interactions for EPS bearer policy."
+  ],
+  "mob_ims": [
+   "3GPP / ETSI",
+   "TS 23.228 · IP Multimedia Subsystem",
+   "https://www.etsi.org/deliver/etsi_ts/123200_123299/123228/18.06.00_60/ts_123228v180600p.pdf",
+   "IMS roles, registration and session signalling between call session control functions."
+  ],
+  "mob_wifi": [
+   "3GPP / ETSI",
+   "TS 23.402 · non-3GPP access to EPC",
+   "https://www.etsi.org/deliver/etsi_ts/123400_123499/123402/18.03.00_60/ts_123402v180300p.pdf",
+   "SWu and S2b interfaces connect a device through untrusted Wi-Fi access to the EPC."
+  ],
+  "mob_ir": [
+   "GSMA",
+   "IR.92 · IMS profile for voice and SMS",
+   "https://www.gsma.com/newsroom/wp-content/uploads/IR.92-v16.0-1.pdf",
+   "LTE voice profile covers IMS signalling, media and the use of distinct bearers."
+  ],
+  "mob_core": [
+   "Open5GS",
+   "Quickstart · EPC and 5GC components",
+   "https://open5gs.org/open5gs/docs/guide/01-quickstart/",
+   "Linux reference core, CUPS components, single-host addresses, interface ports and subscriber provisioning."
+  ],
+  "mob_lab4": [
+   "Software Radio Systems",
+   "srsRAN 4G 23.11 · ZeroMQ virtual radios",
+   "https://docs.srsran.com/projects/4g/en/latest/app_notes/source/zeromq/source/index.html",
+   "Single-host srsUE, srsENB and srsEPC with separate network namespaces."
+  ],
+  "mob_labn": [
+   "Software Radio Systems",
+   "srsRAN 4G 23.11 · NSA end-to-end",
+   "https://docs.srsran.com/projects/4g/en/latest/app_notes/source/5g_nsa_zmq/source/index.html",
+   "Two virtual radio channels pair the prototype LTE and NR cells with a dual-connected UE and EPC."
+  ],
+  "mob_lab5": [
+   "Software Radio Systems",
+   "srsRAN Project · SA gNB with srsUE",
+   "https://docs.srsran.com/projects/project/en/latest/tutorials/source/srsUE/source/index.html",
+   "Documented software-only and USRP B210 setups, limitations, route examples and end-to-end tests."
+  ],
+  "mob_split": [
+   "Software Radio Systems",
+   "srsRAN Project · split CU and DU",
+   "https://docs.srsran.com/projects/project/en/latest/tutorials/source/cu_du_split/source/index.html",
+   "Example using separate srsCU and srsDU applications with an Ettus USRP B210 and a Xiaomi 12 5G."
+  ],
+  "mob_ofh": [
+   "Software Radio Systems",
+   "srsRAN Open Fronthaul · 7.2 radio guide",
+   "https://docs.srsran.com/projects/project/en/latest/tutorials/source/oranRU/source/index.html",
+   "Ethernet hardware, Intel E810 NIC example and PTP timing for a 7.2 fronthaul."
+  ],
+  "mob_benetel": [
+   "Software Radio Systems",
+   "Benetel RAN550 and RAN650 · 7.2a",
+   "https://docs.srsran.com/projects/project/en/latest/tutorials/source/oranRU/source/rus/r550.html",
+   "An indoor or outdoor RU connects to srsRAN OFH with matching timing, TDD and IQ compression."
+  ],
+  "mob_voltelab": [
+   "Open5GS",
+   "VoLTE lab · Kamailio IMS and Open5GS",
+   "https://open5gs.org/open5gs/docs/tutorial/02-VoLTE-setup/",
+   "Published lab stack with a Casa 4G small cell, sysmoUSIM-SJS1, OnePlus 5 and a Kamailio-based IMS."
+  ],
+  "mob_fastmile": [
+   "Nokia",
+   "FastMile 5G Receiver · 5G14-B",
+   "https://www.nokia.com/sites/default/files/2022-11/fastmile-5g-receiver-user-guide.pdf#page=74",
+   "The 5G14-B specification describes a fixed terminal supporting NR n78, standalone Option 2 and non-standalone Option 3x."
+  ]
+ },
+ "nodes": [
+  [
+   "mob_vogla",
+   0,
+   0,
+   "Warsaw · radio site",
+   "Vogla 62 · station 14313",
+   "ran",
+   "fact",
+   "At Orange station 14313 in Warsaw, Huawei ATR4518R13v06 panels covered three sectors from a height of 11 m in the 2025 site configuration. The installation at Zygmunta Vogla 62 used 800, 900, 1800 and 2100 MHz. Each sector directs radio coverage into a different part of the surrounding area.\n\nThe site also has permits for LTE at 1800 MHz and 5G NR at 3600 MHz. The 3600 MHz radio would need an antenna supporting that higher band.",
+   [
+    "mob_vogla",
+    "mob_lteperm",
+    "mob_nrperm",
+    "mob_uke"
+   ],
+   "Huawei ATR4518R13v06 · three sectors at 11 m"
+  ],
+  [
+   "mob_pge",
+   1,
+   0,
+   "Stadium antennas",
+   "PGE Narodowy · active DAS",
+   "ran",
+   "fact",
+   "Orange and REMER installed an active distributed antenna system (DAS) at PGE Narodowy. Antennas around the stands bring the radio signal close to spectators. In 2026, 44 additional C-band 5G antennas served the stands.\n\nAt the Poland–Albania match, 5G carried 40% of Orange’s stadium data traffic and LTE carried 60%. Stations 3344 and 13879 at al. Księcia Józefa Poniatowskiego 1 in Warsaw have permits for both LTE 1800 and NR 3600.",
+   [
+    "mob_pge",
+    "mob_venue",
+    "mob_nrperm",
+    "mob_lteperm",
+    "mob_uke"
+   ],
+   "Orange and REMER · 44 additional 5G C-band antennas"
+  ],
+  [
+   "mob_perm",
+   2,
+   0,
+   "Radio spectrum permits",
+   "UKE · LTE 1800 and NR 3600",
+   "uke",
+   "fact",
+   "A radio permit authorises an operator to use a band at a site. A single address can host several stations, and one station ID can appear under several bands. A site ID identifies the installation for licensing purposes. The radio network uses separate identifiers for cells and base stations.\n\nAt plac Defilad 1 in Warsaw, Orange IDs 0373 and 5127 have permits for LTE 1800 and NR 3600. The LTE 1800 list also includes 14024 and 3363. Match the operator, band and IdStacji, including leading zeros.",
+   [
+    "mob_uke",
+    "mob_nrperm",
+    "mob_lteperm"
+   ]
+  ],
+  [
+   "mob_lazy",
+   3,
+   0,
+   "Łazy · LTE sites",
+   "Aleja Krakowska 180",
+   "ran",
+   "fact",
+   "Two Orange stations in Łazy have LTE 1800 permits at Aleja Krakowska 180. Station 16019 is at 180, 32/3 and station 3815 at 180, 32/1.\n\nWarsaw Data Hub shares the street address. The permits concern access to radio spectrum, while the data centre offers space, power and connectivity for computing equipment. The backhaul route between a radio site and the packet core is a separate design choice.",
+   [
+    "mob_lteperm",
+    "mob_uke",
+    11
+   ]
+  ],
+  [
+   "mob_krakow",
+   4,
+   0,
+   "Kraków · radio site",
+   "Rynek Główny · station 1875",
+   "ran",
+   "fact",
+   "Orange station 1875 in Kraków has permits for LTE at 1800 MHz and NR at 3600 MHz. Both apply at Rynek Główny 15.\n\nTo distinguish the ways a phone can use them, follow the journeys below. In dual connectivity, LTE anchors the connection and NR adds a second radio leg. In standalone 5G, the NR base station connects to a 5G core.",
+   [
+    "mob_lteperm",
+    "mob_nrperm",
+    "mob_uke"
+   ]
+  ],
+  [
+   "mob_campus",
+   5,
+   0,
+   "Warsaw · campus site",
+   "Jerozolimskie 160 · 14409",
+   "ran",
+   "fact",
+   "Orange station 14409 at Aleje Jerozolimskie 160 in Warsaw has LTE 1800 and NR 3600 permits. Orange’s corporate office also uses this address. Station 14313, with the three-sector Huawei antenna installation, is a different radio site at Vogla 62.\n\nA mobile service spans several locations. Antennas provide local coverage and backhaul carries traffic from a base station towards the packet core.",
+   [
+    "mob_lteperm",
+    "mob_nrperm",
+    "mob_uke",
+    "mob_vogla"
+   ]
+  ],
+  [
+   "mob_opl",
+   6,
+   0,
+   "Orange mobile access",
+   "Poland · LTE and 5G coverage",
+   "mobile",
+   "fact",
+   "Orange Polska had access to 12,855 base stations in September 2026. Its C-band 5G layer reached 5,229 sites and its 700 MHz layer reached 2,462. One location can support both bands. Population coverage exceeded 91%.\n\nA site can also change technology while keeping its spectrum. During the 2025 3G retirement Orange reassigned 900 MHz spectrum to LTE, with temporary 3G exceptions at about 0.5% of stations.",
+   [
+    "mob_radio",
+    "mob_retire",
+    "mob_uke"
+   ]
+  ],
+  [
+   "mob_nw",
+   7,
+   0,
+   "Shared radio network",
+   "NetWorks! · Orange & T-Mobile",
+   "build",
+   "fact",
+   "NetWorks! plans, operates and maintains radio infrastructure shared by Orange Polska and T-Mobile Polska. Its laboratory also surveyed the radio installation at Vogla 62.\n\nTwo operators can share radio access while managing subscriber identities, service policies and charging separately in their packet cores.",
+   [
+    135,
+    "mob_vogla"
+   ]
+  ],
+  [
+   "mob_panel",
+   0,
+   1,
+   "Passive antenna",
+   "Vogla 62 · sector coverage",
+   "ran",
+   "fact",
+   "Orange station 14313 used Huawei ATR4518R13v06 passive antennas for three sectors in its 2025 configuration. A passive panel transmits and receives radio signals. A separate radio unit converts between radio frequencies and the digital signals used in baseband processing.\n\nIn the conventional installation shown here, short RF jumper cables connect the panel to a radio nearby. Fibre carries the digital signals to the baseband unit.",
+   [
+    "mob_vogla",
+    68
+   ],
+   "Huawei ATR4518R13v06"
+  ],
+  [
+   "mob_rru",
+   1,
+   1,
+   "Remote radio unit",
+   "RF jumpers or active array",
+   "backhaul",
+   "fact",
+   "With a passive antenna, a remote radio unit (RRU) converts signals between the baseband equipment and the antenna over short radio-frequency cables. An active C-band antenna integrates the radio with an array of elements for beam steering and multiple spatial streams.\n\nA radio and baseband unit must agree on frequency band, channel width, duplex mode, timing and fronthaul interface. Two units with fibre sockets can still use incompatible protocols.",
+   [
+    68,
+    "mob_pge",
+    "mob_ofh"
+   ]
+  ],
+  [
+   "mob_bbu",
+   2,
+   1,
+   "Baseband unit",
+   "Digital processing · site rack",
+   "upf",
+   "fact",
+   "The baseband unit (BBU) processes digital radio signals and connects the radio site to the transport network. Fibre links the BBU to the radio units in the conventional Orange design. A split 5G base station distributes processing between a distributed unit (DU) and a central unit (CU).\n\nIn a Linux lab, srsRAN Project can run the DU. It can drive a software-defined radio through UHD or exchange samples with an Ethernet Open Fronthaul radio. Each option has its own driver and timing requirements.",
+   [
+    68,
+    127,
+    "mob_split",
+    "mob_ofh"
+   ]
+  ],
+  [
+   "mob_fiber",
+   3,
+   1,
+   "Fibre backhaul",
+   "Warsaw and Lublin trials",
+   "fibre",
+   "fact",
+   "Backhaul carries subscriber traffic and signalling from the base station towards the packet core. Orange used fibre for the Warsaw and Lublin trial sites in 2020. Fibre can also carry fronthaul between radio and baseband equipment at the site.\n\nAll sectors using the backhaul share its capacity. Sizing the link means accounting for simultaneous demand, packet overhead and traffic redirected after a failure.",
+   [
+    68,
+    134
+   ]
+  ],
+  [
+   "mob_microwave",
+   4,
+   1,
+   "Microwave backhaul",
+   "Lublin · point-to-point trial",
+   "backhaul",
+   "fact",
+   "A point-to-point 80 GHz link carried 3.2 Gb/s over 2.6 km in Orange’s 2020 Lublin trial. The two sites used a 250 MHz channel.\n\nThis microwave span can replace a fibre backhaul segment. All users and services reaching the network over that span share the transport capacity.",
+   [
+    134,
+    68
+   ],
+   "80 GHz · 250 MHz channel · 3.2 Gb/s over 2.6 km"
+  ],
+  [
+   "mob_lublin",
+   5,
+   1,
+   "Lublin · 5G trial",
+   "NSA · TDD scheduling",
+   "ran",
+   "fact",
+   "Orange tested non-standalone 5G at nine Lublin stations for six weeks in September and October 2023. The stations used time-division duplexing (TDD), alternating downlink and uplink transmissions on the same frequency block. Changing how the network allocated those time slots raised average downlink speed from 164 to 313 Mb/s in the trial.\n\nOrange’s separate C-band spectrum award covers 3600–3700 MHz.",
+   [
+    "mob_lub",
+    134
+   ]
+  ],
+  [
+   "mob_warsaw",
+   6,
+   1,
+   "Ochota · 5G trial",
+   "NSA · LTE anchor and NR",
+   "mobile",
+   "fact",
+   "In the 2019 Orange and Ericsson trial in Warsaw’s Ochota district, an Orange Neva Jet phone used a 5 MHz LTE carrier at 2100 MHz as its anchor. A second radio leg used NR at 3400–3480 MHz.\n\nThe phone could keep its LTE control connection beyond the reach of the NR signal. With both radios available, the bearer configuration determines which leg carries each packet.",
+   [
+    "mob_nsa",
+    "mob_mr",
+    "mob_mrg"
+   ],
+   "Orange Neva Jet · Ericsson"
+  ],
+  [
+   "mob_vendors",
+   7,
+   1,
+   "5G core suppliers",
+   "Poland · standalone 5G",
+   "dc",
+   "fact",
+   "In 2022 Orange Polska selected Ericsson for its dedicated 5G core. For its European rollout including Poland, Orange chose Nokia to manage subscriber data and Oracle Communications to handle core signalling and routing.\n\nOrange Polska began standalone trials in 2025. Standalone NR uses a 5G core for registration and data sessions. Orange’s non-standalone service at the time used the LTE packet core.",
+   [
+    "mob_sa",
+    "mob_vendors",
+    36
+   ],
+   "Ericsson · Nokia · Oracle Communications"
+  ],
+  [
+   "mob_hss",
+   0,
+   2,
+   "HSS · subscriber data",
+   "S6a · authentication profiles",
+   "db",
+   "standard",
+   "The Home Subscriber Server (HSS) gives the LTE mobility manager the authentication vectors, access restrictions and permitted access point names (APNs) for a subscriber. These determine which services the handset can request.\n\nIn the single-host Open5GS lab, the HSS stores subscriber data in MongoDB. Its S6a Diameter service listens on 127.0.0.8 port 3868. The handset’s test subscription and APN must match its HSS profile.",
+   [
+    133,
+    "mob_core"
+   ],
+   "Open5GS HSS · MongoDB (lab)"
+  ],
+  [
+   "mob_mme",
+   1,
+   2,
+   "MME · mobility",
+   "S1-MME · attach and paging",
+   "rr",
+   "standard",
+   "The Mobility Management Entity (MME) handles the handset’s non-access stratum (NAS) signalling. It authenticates the subscriber, selects a serving gateway, sets up bearers and manages tracking areas and paging. The LTE master keeps the S1-MME connection when a secondary NR radio joins.\n\nThe Open5GS single-host lab uses 127.0.0.2 for S1AP, S11 and S6a. S1AP uses SCTP port 36412. The radio and core must agree on the network ID and tracking area. A remote lab radio needs reachable addresses for signalling and for the S1-U data tunnel.",
+   [
+    133,
+    "mob_mr",
+    "mob_core"
+   ],
+   "Open5GS MME (lab)"
+  ],
+  [
+   "mob_sgwc",
+   3,
+   2,
+   "S-GW control",
+   "S11 · S5-C · Sxa",
+   "upf",
+   "standard",
+   "In the control and user plane separation design (CUPS), the serving gateway controller handles GTPv2-C session procedures towards the MME and P-GW controller. It programmes a selected S-GW user plane over Sxa using PFCP.\n\nOpen5GS SGWC uses 127.0.0.3 in its local profile, UDP 2123 for GTP-C and UDP 8805 for PFCP. A combined gateway can implement both roles on the same host.",
+   [
+    133,
+    "mob_cups",
+    130,
+    "mob_core"
+   ],
+   "Open5GS SGWC (lab)"
+  ],
+  [
+   "mob_pgwc",
+   5,
+   2,
+   "P-GW control",
+   "S5-C · Gx · Sxb",
+   "upf",
+   "standard",
+   "The packet gateway controller coordinates PDN connection, bearer rules, addressing and charging policy. In a split P-GW, it installs forwarding and usage rules on the P-GW user plane over Sxb.\n\nOpen5GS implements PGW-C in the SMF process at 127.0.0.4. The example uses GTP-C port 2123, PFCP port 8805 and a Diameter interface for Gx. Shared software can implement multiple standard roles without changing the protocols used for an LTE attachment.",
+   [
+    133,
+    "mob_cups",
+    "mob_policy",
+    "mob_core"
+   ],
+   "Open5GS SMF as PGW-C (lab)"
+  ],
+  [
+   "mob_pcrf",
+   6,
+   2,
+   "PCRF · EPS policy",
+   "Diameter · Gx and Rx",
+   "standards",
+   "standard",
+   "The Policy and Charging Rules Function (PCRF) decides how the gateway should handle a service flow. For a voice call, the IMS application can request media policy over Rx. The PCRF sends the rules over Gx to the gateway, which enforces them on the bearer.\n\nIn the Open5GS single-host lab, the PCRF uses Diameter at 127.0.0.9 port 3868. Voice calling also needs an IMS core and a compatible handset profile.",
+   [
+    "mob_policy",
+    "mob_ir",
+    "mob_core"
+   ],
+   "Open5GS PCRF (lab)"
+  ],
+  [
+   "mob_ims",
+   7,
+   2,
+   "IMS · VoLTE",
+   "Registration and call control",
+   "web",
+   "standard",
+   "VoLTE carries call signalling and speech on different LTE bearers. The handset sends SIP signalling on QCI 5 to the IMS proxy (P-CSCF). The interrogating function (I-CSCF) locates the serving function (S-CSCF), which registers the user and coordinates calls. A dedicated QCI 1 bearer carries conversational voice.\n\nOrange offers VoLTE and Wi-Fi Calling. For a separate VoLTE lab, Open5GS provides the packet core and Kamailio 5.3 with MySQL provides IMS on one VM. The test network uses PLMN 001-01, a Casa 4G small cell, a sysmoUSIM-SJS1 and a OnePlus 5. Test LTE attachment, IMS registration, SIP call setup and two-way audio separately.",
+   [
+    "mob_ims",
+    "mob_ir",
+    "mob_voice",
+    "mob_voltelab"
+   ],
+   "Kamailio 5.3 · MySQL · Open5GS (lab)"
+  ],
+  [
+   "mob_lte",
+   0,
+   3,
+   "LTE terminal",
+   "UE · subscriber identity",
+   "mobile",
+   "standard",
+   "A handset, modem or cellular router uses its USIM profile to join the network. The LTE base station terminates radio resource control (RRC). It relays the handset’s NAS mobility messages to the MME.\n\nIn the srsRAN 4G 23.11 Linux lab, srsEPC runs the core and srsENB runs the LTE base station. The software handset srsUE runs in namespace ue1. ZeroMQ carries virtual radio samples at 23.04 MS/s over TCP ports 2000 and 2001. The gateway is 172.16.0.1 and the handset is 172.16.0.2. Radio counters show whether test packets crossed the virtual radio.",
+   [
+    132,
+    133,
+    "mob_lab4",
+    136
+   ],
+   "srsUE · srsRAN 4G 23.11 (lab)"
+  ],
+  [
+   "mob_enb",
+   1,
+   3,
+   "LTE base station",
+   "eNodeB · EN-DC master",
+   "ran",
+   "standard",
+   "The LTE eNodeB (eNB) schedules radio resources and handles RRC. It sends signalling to the MME over S1-MME and subscriber data to the serving gateway over S1-U. In LTE–NR dual connectivity, the eNB remains the master and an en-gNB provides the second radio leg.\n\nThe srsENB lab has LTE-only and dual-carrier profiles. To check that NR carries traffic, compare the srsUE radio counters for each leg during a transfer.",
+   [
+    132,
+    "mob_mr",
+    "mob_lab4",
+    "mob_labn"
+   ],
+   "srsENB · srsRAN 4G (lab)"
+  ],
+  [
+   "mob_sgw",
+   3,
+   3,
+   "S-GW user plane",
+   "S1-U · S5-U / S8-U",
+   "border",
+   "standard",
+   "The serving gateway anchors user traffic across LTE access changes. In this GTP-based design it switches between S1-U and S5-U tunnels using separate tunnel endpoint identifiers (TEIDs). S8 can connect a visited S-GW to a home P-GW in home-routed roaming. Local breakout uses a different path.\n\nOpen5GS SGWU binds GTP-U on 127.0.0.6 UDP 2152 in its one-host example. It receives PFCP over Sxa. Check both uplink and downlink tunnels with the right receiving TEID. Tunnel overhead reduces the available inner MTU.",
+   [
+    133,
+    "mob_cups",
+    131,
+    "mob_core"
+   ],
+   "Open5GS SGWU (lab)"
+  ],
+  [
+   "mob_pgw",
+   5,
+   3,
+   "P-GW user plane",
+   "PDN anchor · SGi",
+   "mobilepe",
+   "standard",
+   "The packet data network gateway (P-GW) anchors the LTE connection to an external network. On uplink it removes the S5 GTP-U tunnel header and routes the inner IP packet over SGi. On downlink it selects the tunnel for the receiving subscriber. Different APNs can select different networks and policies.\n\nOpen5GS runs PGW-U in its UPF process. In the single-host LTE lab, 127.0.0.7 receives GTP-U on UDP 2152 and PFCP on UDP 8805.",
+   [
+    133,
+    "mob_cups",
+    131,
+    "mob_core"
+   ],
+   "Open5GS UPF as PGW-U (lab)"
+  ],
+  [
+   "mob_eps_ip",
+   7,
+   3,
+   "LTE / NSA · IP exit",
+   "SGi · Internet PDN",
+   "pe",
+   "example",
+   "The P-GW sends packets over SGi to the network selected by the APN. For Internet service the gateway may route IPv4, IPv6 or both. Private IPv4 pools can use carrier-grade NAT, which tracks address and port mappings for return traffic.\n\nTo isolate a fault in the lab, test the gateway first, then a routed host, then DNS and an application. A handset can complete attachment and receive an address before a usable return route exists.",
+   [
+    133,
+    338,
+    340,
+    349,
+    "mob_lab4",
+    "mob_core"
+   ]
+  ],
+  [
+   "mob_endc",
+   0,
+   4,
+   "5G NSA terminal",
+   "LTE anchor and NR secondary",
+   "mobile",
+   "standard",
+   "In E-UTRA–NR dual connectivity (EN-DC), LTE anchors control and the evolved packet core serves both radios. A master cell group (MCG) bearer uses LTE, a secondary cell group (SCG) bearer uses NR, and a split bearer can use both. The split point depends on which node terminates PDCP.\n\nThe srsRAN 4G 23.11 lab runs srsEPC for the core, one srsENB process for both cells and srsUE with one NR carrier enabled. The enb.conf, rr.conf and ue.conf profiles use virtual radio port pairs 2000/2001 and 2100/2101 with matching sample rates at both ends.",
+   [
+    "mob_mr",
+    "mob_mrg",
+    "mob_labn"
+   ],
+   "srsUE · srsRAN 4G 23.11 (lab)"
+  ],
+  [
+   "mob_engnb",
+   1,
+   4,
+   "NR base station",
+   "en-gNB · EN-DC secondary",
+   "ran",
+   "standard",
+   "The secondary NR node in EPC-based EN-DC is an en-gNB. The LTE eNB coordinates addition and removal over X2-C. The MME continues to communicate through LTE.\n\nFor a master-terminated split bearer (Option 3), NR traffic reaches the master over X2-U before S1-U. In a direct SCG bearer (3a), the NR node terminates its S1-U tunnel and the LTE node serves separate MCG traffic. With a secondary-terminated split bearer (3x), S1-U reaches the NR node and X2-U carries the LTE leg. Software processing of the split can occur inside one host in the lab.",
+   [
+    "mob_mr",
+    "mob_mrg",
+    "mob_labn"
+   ]
+  ],
+  [
+   "mob_wifi",
+   2,
+   4,
+   "Wi-Fi Calling phone",
+   "Untrusted WLAN access",
+   "home",
+   "standard",
+   "An eligible phone uses Wi-Fi Internet access to establish an IPsec tunnel to the mobile operator’s evolved packet data gateway (ePDG) over SWu. The operator authenticates the subscriber before the phone can reach IMS for calling.\n\nIf web browsing works but calls fail, check the device profile, subscription, tunnel and IMS registration separately.",
+   [
+    "mob_wifi",
+    "mob_voice",
+    "mob_ir"
+   ]
+  ],
+  [
+   "mob_epdg",
+   3,
+   4,
+   "ePDG · secure access",
+   "SWu · GTP-based S2b",
+   "ce",
+   "standard",
+   "The evolved packet data gateway (ePDG) terminates the phone’s IPsec tunnel from an untrusted Wi-Fi network. It authenticates access through the 3GPP AAA server and connects to the P-GW over S2b.\n\nIn the GTP-based design, S2b-C sets up the bearer and S2b-U carries subscriber packets towards IMS. This is one EPC architecture for a service such as Orange Wi-Fi Calling.",
+   [
+    "mob_wifi",
+    "mob_voice"
+   ]
+  ],
+  [
+   "mob_apn",
+   5,
+   4,
+   "Private SGi edge",
+   "Orange APN · VRF handoff",
+   "wan",
+   "example",
+   "Orange Polska offers a dedicated APN to connect authorised mobile devices to company applications. During setup, the APN selects the enterprise service. In this example the SGi gateway places traffic in a customer-specific virtual routing and forwarding (VRF) table.\n\nA lab tenant needs a subscriber profile, an address pool and return routes from the application network. Check that a device on another tenant’s APN cannot reach the private applications.",
+   [
+    "mob_private",
+    133,
+    "mob_core",
+    316
+   ]
+  ],
+  [
+   "mob_dn",
+   6,
+   4,
+   "Enterprise PDN",
+   "Private services · test only",
+   "branch",
+   "example",
+   "An isolated enterprise network can host private applications and DNS. A reference implementation connects the mobile tenant to a separate routing table with explicit return routes towards the address pool. The service owner specifies permitted prefixes, filtering, redundancy and Internet breakout.\n\nA 5G private data network name (DNN) can select a comparable service over N6. This is a separate access design and may use a different gateway or policy.",
+   [
+    "mob_private",
+    128,
+    133,
+    316
+   ]
+  ],
+  [
+   "mob_fwa",
+   7,
+   4,
+   "Fixed 5G receiver",
+   "Wireless access to a LAN",
+   "ont",
+   "example",
+   "A Nokia FastMile 5G14-B receiver acts as the cellular terminal for a fixed site. It connects the premises LAN over Ethernet and reaches the base station over radio. The receiver supports band n78 (3300–3800 MHz), standalone Option 2 and non-standalone Option 3x.\n\nThis design uses a standalone n78 cell. The receiver and cell must agree on channel width and duplex timing, and the subscription must permit the data service.",
+   [
+    "mob_fastmile",
+    126,
+    128,
+    136,
+    137
+   ],
+   "Nokia FastMile 5G14-B · n78"
+  ],
+  [
+   "mob_nr",
+   0,
+   5,
+   "Standalone 5G terminal",
+   "NR · 5G core registration",
+   "mobile",
+   "standard",
+   "A standalone NR terminal registers with the 5G core through a gNB. It requests a PDU session to reach a data network. The session can outlast an application or a particular radio bearer.\n\nThe software-only lab uses Ubuntu 22.04.1 LTS, the srsUE prototype from srsRAN 4G 23.11 or later, the srsRAN Project gNB and Open5GS in Docker. The UE runs in namespace ue1. Both sides must agree on subscription, PLMN, tracking area, slice and DNN.\n\nThis FDD profile uses band n3, DL-ARFCN 368500, 20 MHz bandwidth and 15 kHz spacing. The prototype profile supports neither handover nor C-band TDD.",
+   [
+    126,
+    128,
+    129,
+    "mob_lab5"
+   ],
+   "srsUE · srsRAN 4G 23.11 or later (lab)"
+  ],
+  [
+   "mob_du",
+   1,
+   5,
+   "Distributed unit",
+   "gNB · radio scheduling",
+   "ran",
+   "standard",
+   "The distributed unit (DU) schedules radio transmissions and handles radio link control (RLC), medium access control (MAC) and physical layer processing. F1 connects it to the central unit. A further split can place some physical layer processing in the radio.\n\nIn the virtual lab, srsRAN Project exchanges samples with srsUE over ZeroMQ loopback ports 2000 and 2001 at 23.04 MS/s. A separate hardware lab uses srsCU and srsDU, an Ettus USRP B210 on USB 3.0 with UHD, and a Xiaomi 12 5G on a 20 MHz n78 cell.",
+   [
+    126,
+    127,
+    "mob_lab5",
+    "mob_split"
+   ],
+   "srsDU · Ettus USRP B210 (lab)"
+  ],
+  [
+   "mob_cuu",
+   2,
+   5,
+   "gNB · user plane",
+   "CU-UP · radio bearers and N3",
+   "border",
+   "standard",
+   "The central unit’s user plane (CU-UP) maps QoS flows to radio bearers through SDAP and processes their packets through PDCP. F1-U connects the CU-UP to the DU, while N3 connects it to a user plane function (UPF).\n\nIn the split srsRAN example, srsCU hosts the central functions and uses UDP for F1-U. The lab connects N3 directly to the anchor UPF. Larger networks can insert another UPF between the gNB and anchor.",
+   [
+    126,
+    127,
+    128,
+    131,
+    "mob_split",
+    "mob_lab5"
+   ],
+   "srsCU · srsRAN Project (lab)"
+  ],
+  [
+   "mob_iupf",
+   4,
+   5,
+   "Intermediate UPF",
+   "Optional · N3 and N9",
+   "core",
+   "standard",
+   "An intermediate user plane function (UPF) terminates the N3 tunnel from the base station and forwards packets over N9 to the session anchor. When a subscriber moves, the network can replace the intermediate UPF and keep the anchor.\n\nEach tunnel has its own forwarding state. In home-routed roaming the visited UPF handles N3 and the home UPF anchors the session. The single-UPF Open5GS lab connects N3 directly to the anchor.",
+   [
+    128,
+    129,
+    130,
+    131,
+    "mob_lab5"
+   ]
+  ],
+  [
+   "mob_psa",
+   5,
+   5,
+   "UPF · session anchor",
+   "N3 or N9 · N6 to data network",
+   "mobilepe",
+   "standard",
+   "The PDU session anchor is the UPF that terminates the connection to the data network. It can classify packets, forward, enforce QoS and report usage via SMF-controlled rules. The example uses an IP PDU session. Other PDU session types include Ethernet and unstructured service.\n\nOpen5GS UPF uses 127.0.0.7 in the local profile, UDP 2152 for GTP-U and UDP 8805 for N4 PFCP. The ogstun interface connects IP traffic to the Linux routing stack. In a separate Docker deployment, use reachable container-side N3 addresses and explicit return routes for the UE pool.",
+   [
+    128,
+    129,
+    130,
+    131,
+    "mob_core",
+    "mob_lab5"
+   ],
+   "Open5GS UPF (lab)"
+  ],
+  [
+   "mob_sa_ip",
+   7,
+   5,
+   "5G SA · IP exit",
+   "N6 · Internet data network",
+   "pe",
+   "example",
+   "The anchor UPF sends IP packets over N6 to the data network selected by the data network name (DNN) and subscription. An Internet DNN may offer native IPv6, dual stack or translation. A private DNN can route traffic to an enterprise instead.\n\nFor replies to reach the handset, the external network needs a route back to the UE address pool or a corresponding translation mapping at the edge.",
+   [
+    128,
+    129,
+    349,
+    36,
+    "mob_sa"
+   ]
+  ],
+  [
+   "mob_ru",
+   0,
+   6,
+   "Outdoor radio unit",
+   "Ethernet fronthaul · 7.2a",
+   "ran",
+   "example",
+   "The outdoor Benetel RAN650 and indoor RAN550 connect to a distributed unit over time-synchronised Ethernet. In the srsRAN Open Fronthaul lab, Intel E810 network cards and PTP timing support the 7.2a split between the DU and the radio.\n\nThe example uses 9-bit block floating-point compression and a DDDDDDDSUU TDD pattern. Both ends must agree on eAxC identifiers, MAC addresses, VLANs, symbol timing windows and compression.",
+   [
+    "mob_benetel",
+    "mob_ofh"
+   ],
+   "Benetel RAN650"
+  ],
+  [
+   "mob_cuc",
+   1,
+   6,
+   "gNB · control plane",
+   "CU-CP · radio signalling",
+   "rr",
+   "standard",
+   "The central control function terminates RRC and handles control-plane PDCP. F1-C controls the DU and E1 coordinates CU-UP bearer contexts. N2 connects the gNB to the AMF. UE NAS signalling on logical N1 passes through the radio and N2 without making the gNB the NAS endpoint.\n\nsrsRAN’s split example binds F1-C at 127.0.10.1 SCTP port 38472 using matching F1AP settings in srsCU and srsDU. For separate hosts, choose mutually reachable addresses. A successful F1 setup verifies control connectivity only.",
+   [
+    126,
+    127,
+    128,
+    "mob_split"
+   ],
+   "srsCU · srsRAN Project (lab)"
+  ],
+  [
+   "mob_amf",
+   2,
+   6,
+   "AMF · registration",
+   "N1 and N2 · access control",
+   "upf",
+   "standard",
+   "The access and mobility management function handles registration, access authorisation and mobility. N1 represents UE–AMF NAS messages. N2 carries NGAP messages via SCTP port 38412. The AMF coordinates authentication with AUSF, obtains subscription context from UDM and selects an SMF for session management.\n\nOpen5GS AMF uses 127.0.0.5 in the single-host defaults. In the separate srsRAN Docker lab the AMF is 10.53.1.2 and the gNB interface is 10.53.1.1. Confirm NG setup and successful registration before checking PDU session establishment.",
+   [
+    128,
+    129,
+    "mob_core",
+    "mob_lab5"
+   ],
+   "Open5GS AMF (lab)"
+  ],
+  [
+   "mob_nssf",
+   3,
+   6,
+   "NSSF · slice choice",
+   "N22 · S-NSSAI",
+   "standards",
+   "standard",
+   "The Network Slice Selection Function (NSSF) helps determine which slices a subscriber may use and which AMF can serve them. Each S-NSSAI identifies a slice using a service type and an optional differentiator.\n\nThe Open5GS single-host profile runs the NSSF at 127.0.0.14. A slice request must match the gNB, AMF, subscription and SMF configuration. Radio scheduling and policy determine the throughput available to each user.",
+   [
+    128,
+    129,
+    "mob_core"
+   ],
+   "Open5GS NSSF (lab)"
+  ],
+  [
+   "mob_smf",
+   4,
+   6,
+   "SMF · sessions",
+   "N11 · N4 · UPF control",
+   "upf",
+   "standard",
+   "The Session Management Function coordinates PDU sessions, UPF selection, address allocation and forwarding policy. Over N4 it installs packet detection rules (PDR), forwarding action rules (FAR), QoS enforcement rules (QER) and usage reporting rules (URR) as needed.\n\nOpen5GS SMF uses 127.0.0.4 UDP port 8805 for PFCP and port 7777 for service APIs in its local profile. Verify the UPF association, selected DNN and pool, and matching PDU session state. A registered handset can still lack a data session.",
+   [
+    128,
+    129,
+    130,
+    "mob_core"
+   ],
+   "Open5GS SMF (lab)"
+  ],
+  [
+   "mob_pcf",
+   5,
+   6,
+   "PCF · policy",
+   "N7 · policy decisions",
+   "standards",
+   "standard",
+   "The Policy Control Function supplies session policy to the SMF and can provide access and mobility policy to the AMF. The SMF translates decisions into applicable session and user-plane rules. The PCF does not forward the resulting packets.\n\nThe Open5GS local example binds its PCF service at 127.0.0.13 port 7777. Service discovery, subscription and session policies have to agree even if all functions share a host.",
+   [
+    128,
+    129,
+    "mob_core"
+   ],
+   "Open5GS PCF (lab)"
+  ],
+  [
+   "mob_chf",
+   6,
+   6,
+   "CHF · charging",
+   "Nchf · usage and quota",
+   "bill",
+   "standard",
+   "The Charging Function (CHF) authorises usage, updates quotas and closes charging sessions. The UPF counts traffic against rules installed by the SMF. The SMF sends usage reports and requests more quota over Nchf.\n\nThe bill also depends on the subscriber’s plan, bundle allowances, roaming charges, discounts and taxes.",
+   [
+    128,
+    129,
+    130
+   ]
+  ],
+  [
+   "mob_test",
+   7,
+   6,
+   "Traffic test server",
+   "Lab · throughput and loss",
+   "web",
+   "example",
+   "In the standalone srsRAN lab, iPerf3 listens on 10.53.1.1 port 5201. The Linux host routes 10.45.0.0/16 through the Open5GS container at 10.53.1.2. In namespace ue1, the tun_srsue interface uses client 10.45.1.2 and gateway 10.45.1.1.\n\nA 60-second UDP transfer at 10 Mb/s exercises the local data path. Compare the client and server results with radio counters, N3 GTP-U traffic and N6 IP packets to locate any loss.",
+   [
+    "mob_lab5"
+   ],
+   "iPerf3 · 10.53.1.1 port 5201"
+  ],
+  [
+   "mob_udr",
+   0,
+   7,
+   "UDR · repository",
+   "Nudr · subscriber data",
+   "db",
+   "standard",
+   "The Unified Data Repository (UDR) stores subscriber and policy data and exposes it to authorised services such as the UDM and PCF. These functions use the Nudr service interface.\n\nIn the Open5GS single-host lab, MongoDB stores subscriber records. The UDR exposes its service at 127.0.0.20 port 7777.",
+   [
+    128,
+    129,
+    "mob_core"
+   ],
+   "Open5GS UDR · MongoDB (lab)"
+  ],
+  [
+   "mob_udm",
+   1,
+   7,
+   "UDM · subscriptions",
+   "N8 · N10 · N13",
+   "storage",
+   "standard",
+   "Unified Data Management (UDM) supplies subscriber profiles to the AMF, authentication data to the AUSF and session entitlements to the SMF. It also tracks which functions serve the subscriber.\n\nOrange selected Nokia for subscriber data management in its European 5G core programme. The separate Open5GS lab runs its UDM service at 127.0.0.12 port 7777.",
+   [
+    128,
+    129,
+    "mob_core",
+    "mob_vendors"
+   ],
+   "Open5GS UDM (lab)"
+  ],
+  [
+   "mob_ausf",
+   2,
+   7,
+   "AUSF · authentication",
+   "N12 · N13",
+   "ca",
+   "standard",
+   "The Authentication Server Function supports UE authentication through interactions with the serving AMF and the home UDM. These operations belong to the registration and security context procedures. User packets bypass the authentication service.\n\nOpen5GS AUSF uses 127.0.0.11 port 7777 in its local example. Check the test subscriber and home network selection when registration reaches the core but authentication fails.",
+   [
+    128,
+    129,
+    "mob_core"
+   ],
+   "Open5GS AUSF (lab)"
+  ],
+  [
+   "mob_nrf",
+   3,
+   7,
+   "NRF · discovery",
+   "Nnrf · NF profiles",
+   "resolver",
+   "standard",
+   "The Network Repository Function supports registration of network function profiles and discovery of suitable service instances. A client can discover a producer directly or delegate discovery through a proxy under the chosen communication model. This registry handles 5GC services, separate from the public DNS root.\n\nOpen5GS NRF defaults to 127.0.0.10 port 7777. Confirm that the services needed by AMF and SMF have registered their intended reachable endpoints.",
+   [
+    128,
+    129,
+    "mob_core"
+   ],
+   "Open5GS NRF (lab)"
+  ],
+  [
+   "mob_scp",
+   4,
+   7,
+   "SCP · API routing",
+   "Optional indirect SBI",
+   "rr",
+   "standard",
+   "A Service Communication Proxy (SCP) routes API requests between 5G core functions. For example, an AMF can reach an SMF through the proxy while N11 still describes their logical relationship. The proxy can ask the NRF to locate a suitable service.\n\nOrange selected Oracle Communications for 5G signalling and routing in Europe. The separate Open5GS lab runs its SCP at 127.0.0.200 port 7777.",
+   [
+    128,
+    "mob_core",
+    "mob_vendors"
+   ],
+   "Open5GS SCP (lab)"
+  ],
+  [
+   "mob_vsepp",
+   5,
+   7,
+   "Visited security proxy",
+   "SEPP · roaming signalling",
+   "ce",
+   "standard",
+   "The visited Security Edge Protection Proxy (SEPP) handles 5G control messages crossing into the subscriber’s home network. When a phone registers abroad, the visited network may need home authentication and subscription services.\n\nA roaming lab needs two network identities, service discovery and compatible policies for trust and interconnection. Subscriber packets can exit locally or return home over a separate path.",
+   [
+    128,
+    129,
+    "mob_core"
+   ]
+  ],
+  [
+   "mob_hsepp",
+   6,
+   7,
+   "Home security proxy",
+   "SEPP · home signalling",
+   "ce",
+   "standard",
+   "The home Security Edge Protection Proxy (SEPP) receives protected N32 signalling from the visited network and routes authorised requests to the home services. In home-routed roaming, subscriber traffic travels over N9 between the two user plane functions.\n\nThe Open5GS single-host profile uses 127.0.0.250 for its SEPP service and separate endpoints for N32.",
+   [
+    128,
+    129,
+    "mob_core"
+   ],
+   "Open5GS SEPP (lab)"
+  ],
+  [
+   "mob_homeupf",
+   7,
+   7,
+   "Home traffic anchor",
+   "UPF · N9 to N6",
+   "mobilepe",
+   "standard",
+   "The home UPF anchors a roaming session in the subscriber’s home network. It removes the N9 tunnel header from packets arriving from the visited UPF and hands the inner packets to the selected home data network over N6.\n\nThe visited and home SMFs coordinate the tunnel endpoints. With local breakout the visited network supplies its own anchor and sends packets directly to a local data network.",
+   [
+    128,
+    129,
+    131
+   ]
+  ]
+ ],
+ "edges": [
+  [
+   "mob_perm",
+   "mob_vogla",
+   "admin",
+   "fact",
+   "permit",
+   "Station 14313 at Vogla 62 has permits for LTE 1800 and NR 3600 under MNET/15/14313/3/26.",
+   [
+    "mob_lteperm",
+    "mob_nrperm",
+    "mob_uke"
+   ]
+  ],
+  [
+   "mob_perm",
+   "mob_pge",
+   "admin",
+   "fact",
+   "permit",
+   "Orange station IDs 3344 and 13879 cover LTE 1800 and NR 3600 at PGE Narodowy under MNET/15/80394/17/26 and MNET/15/80484/14/26. One station can serve many antennas.",
+   [
+    "mob_lteperm",
+    "mob_nrperm",
+    "mob_uke"
+   ]
+  ],
+  [
+   "mob_perm",
+   "mob_lazy",
+   "admin",
+   "fact",
+   "permit",
+   "LTE 1800 permits cover stations 16019 and 3815 at Aleja Krakowska 180, under MNET/14/14156/4/26 and MNET/15/80340/14/26 respectively.",
+   [
+    "mob_lteperm",
+    "mob_uke"
+   ]
+  ],
+  [
+   "mob_perm",
+   "mob_krakow",
+   "admin",
+   "fact",
+   "permit",
+   "Orange station 1875 at Rynek Główny 15, 412 has permits for LTE 1800 and NR 3600 under MNET/15/28198/17/26.",
+   [
+    "mob_lteperm",
+    "mob_nrperm",
+    "mob_uke"
+   ]
+  ],
+  [
+   "mob_perm",
+   "mob_campus",
+   "admin",
+   "fact",
+   "permit",
+   "Station 14409 has permits for LTE 1800 and NR 3600 at Aleje Jerozolimskie 160 under MNET/15/80881/17/26.",
+   [
+    "mob_lteperm",
+    "mob_nrperm",
+    "mob_uke"
+   ]
+  ],
+  [
+   "mob_opl",
+   "mob_nw",
+   "admin",
+   "fact",
+   "RAN sharing",
+   "NetWorks! plans and maintains the radio access infrastructure shared by Orange and T-Mobile Polska.",
+   [
+    135
+   ]
+  ],
+  [
+   "mob_opl",
+   "mob_warsaw",
+   "admin",
+   "fact",
+   "2019 trial",
+   "In Ochota, Orange and Ericsson paired a 2100 MHz LTE anchor with an NR carrier in the 3400–3480 MHz band.",
+   [
+    "mob_nsa"
+   ]
+  ],
+  [
+   "mob_opl",
+   "mob_lublin",
+   "admin",
+   "fact",
+   "2023 trial",
+   "Orange varied the uplink and downlink timing at nine Lublin stations to test its effect on 5G download speeds.",
+   [
+    "mob_lub"
+   ]
+  ],
+  [
+   "mob_opl",
+   "mob_vendors",
+   "admin",
+   "fact",
+   "selection",
+   "Orange chose Ericsson to supply the dedicated packet core for standalone 5G in Poland.",
+   [
+    "mob_sa",
+    "mob_vendors"
+   ]
+  ],
+  [
+   "mob_vogla",
+   "mob_panel",
+   "admin",
+   "fact",
+   "equipment",
+   "At Vogla 62, Huawei ATR4518R13v06 panels at a height of 11 m cover three antenna sectors.",
+   [
+    "mob_vogla"
+   ]
+  ],
+  [
+   "mob_panel",
+   "mob_rru",
+   "physical",
+   "example",
+   "RF jumper",
+   "In a conventional Orange installation, short jumper cables carry radio-frequency signals between a passive antenna and a nearby radio unit.",
+   [
+    68,
+    "mob_vogla"
+   ]
+  ],
+  [
+   "mob_rru",
+   "mob_bbu",
+   "physical",
+   "fact",
+   "fibre",
+   "Fibre links the radio module to baseband equipment for digital signal processing. The radio and the baseband unit must use compatible fronthaul protocols.",
+   [
+    68
+   ]
+  ],
+  [
+   "mob_bbu",
+   "mob_fiber",
+   "physical",
+   "example",
+   "backhaul",
+   "A fibre uplink can aggregate traffic and signalling from the sectors served by the baseband unit and carry them towards the packet core.",
+   [
+    68,
+    134
+   ]
+  ],
+  [
+   "mob_bbu",
+   "mob_microwave",
+   "physical",
+   "example",
+   "E-band",
+   "A microwave link can carry aggregated base station traffic where a fibre run is impractical. The Lublin trial used a 2.6 km span at 80 GHz.",
+   [
+    68,
+    134
+   ]
+  ],
+  [
+   "mob_mme",
+   "mob_hss",
+   "control",
+   "standard",
+   "S6a",
+   "Diameter requests and answers exchange authentication information and subscription data.",
+   [
+    133,
+    "mob_core"
+   ]
+  ],
+  [
+   "mob_enb",
+   "mob_mme",
+   "control",
+   "standard",
+   "S1-MME",
+   "S1AP over SCTP carries UE and registration signalling between eNB and MME, including NAS transport in both directions.",
+   [
+    132,
+    133,
+    "mob_core"
+   ]
+  ],
+  [
+   "mob_mme",
+   "mob_sgwc",
+   "control",
+   "standard",
+   "S11",
+   "GTPv2-C exchanges establish and modify EPS bearer state in the illustrated broadband attach procedure.",
+   [
+    133,
+    "mob_cups"
+   ]
+  ],
+  [
+   "mob_sgwc",
+   "mob_pgwc",
+   "control",
+   "standard",
+   "S5-C",
+   "The GTP-based gateway pair exchanges session control. Home-routed roaming may use S8-C instead.",
+   [
+    133,
+    "mob_cups"
+   ]
+  ],
+  [
+   "mob_sgwc",
+   "mob_sgw",
+   "control",
+   "standard",
+   "Sxa",
+   "The S-GW controller programmes user-plane handling and receives reports through PFCP.",
+   [
+    130,
+    "mob_cups"
+   ]
+  ],
+  [
+   "mob_pgwc",
+   "mob_pgw",
+   "control",
+   "standard",
+   "Sxb",
+   "PFCP installs gateway rules and returns usage reports to PGW-C.",
+   [
+    130,
+    "mob_cups"
+   ]
+  ],
+  [
+   "mob_pcrf",
+   "mob_pgwc",
+   "control",
+   "standard",
+   "Gx",
+   "The PCRF supplies policy and charging rules for enforcement in the split gateway. Diameter requests and answers flow both ways.",
+   [
+    "mob_policy",
+    "mob_cups"
+   ]
+  ],
+  [
+   "mob_ims",
+   "mob_pcrf",
+   "control",
+   "standard",
+   "Rx",
+   "The IMS application function can request bearer policy through the P-CSCF using Rx. This line represents signalling.",
+   [
+    "mob_ims",
+    "mob_policy"
+   ]
+  ],
+  [
+   "mob_lte",
+   "mob_enb",
+   "data",
+   "standard",
+   "LTE-Uu",
+   "An EPS data radio bearer carries subscriber traffic between UE and eNB. Radio signalling also uses this air interface.",
+   [
+    132,
+    133
+   ]
+  ],
+  [
+   "mob_enb",
+   "mob_sgw",
+   "data",
+   "standard",
+   "S1-U",
+   "GTP-U carries LTE traffic and master-terminated EN-DC bearers to the serving gateway.",
+   [
+    133,
+    "mob_mr",
+    131
+   ]
+  ],
+  [
+   "mob_sgw",
+   "mob_pgw",
+   "data",
+   "standard",
+   "S5-U",
+   "The selected EPS bearer uses a GTP-U tunnel from S-GW to P-GW and a separate reverse direction.",
+   [
+    133,
+    131
+   ]
+  ],
+  [
+   "mob_pgw",
+   "mob_eps_ip",
+   "data",
+   "example",
+   "SGi",
+   "The P-GW removes the GTP-U header and forwards the subscriber’s IP packet over SGi to the network selected by the APN.",
+   [
+    133,
+    "mob_core"
+   ]
+  ],
+  [
+   "mob_endc",
+   "mob_enb",
+   "data",
+   "standard",
+   "LTE MCG",
+   "The LTE master cell group can carry a complete bearer or the LTE leg of a split bearer. In Option 3x, the LTE node relays that leg over X2-U to the NR node, which terminates PDCP.",
+   [
+    "mob_mr",
+    "mob_mrg"
+   ]
+  ],
+  [
+   "mob_endc",
+   "mob_engnb",
+   "data",
+   "standard",
+   "NR SCG",
+   "The secondary cell group carries NR traffic. It can handle a complete bearer or one leg of a split bearer. The split point determines which node sends the packets towards the serving gateway.",
+   [
+    "mob_mr",
+    "mob_mrg"
+   ]
+  ],
+  [
+   "mob_engnb",
+   "mob_enb",
+   "data",
+   "standard",
+   "X2-U",
+   "For Option 3 a split bearer can use X2-U to reach the LTE master. For 3x the LTE leg uses X2-U to reach the secondary node. X2-C separately coordinates both nodes, including in Option 3a.",
+   [
+    "mob_mr",
+    "mob_mrg"
+   ]
+  ],
+  [
+   "mob_engnb",
+   "mob_sgw",
+   "data",
+   "standard",
+   "S1-U",
+   "A secondary-terminated SCG or split bearer can reach the serving gateway directly through S1-U in Options 3a and 3x.",
+   [
+    "mob_mr",
+    "mob_mrg",
+    131
+   ]
+  ],
+  [
+   "mob_wifi",
+   "mob_epdg",
+   "private",
+   "standard",
+   "SWu",
+   "The UE uses an IPsec tunnel over an underlying Wi-Fi and IP network.",
+   [
+    "mob_wifi"
+   ]
+  ],
+  [
+   "mob_epdg",
+   "mob_pgw",
+   "private",
+   "standard",
+   "S2b-U",
+   "The GTP-based variant carries the user plane to the P-GW. Control exchanges with the P-GW controller occur separately.",
+   [
+    "mob_wifi",
+    "mob_cups"
+   ]
+  ],
+  [
+   "mob_pgw",
+   "mob_apn",
+   "private",
+   "example",
+   "SGi",
+   "The APN selects an enterprise service. The P-GW then forwards the subscriber packets over SGi to a tenant routing edge.",
+   [
+    "mob_private",
+    133
+   ]
+  ],
+  [
+   "mob_apn",
+   "mob_dn",
+   "private",
+   "example",
+   "private IP",
+   "The SGi edge forwards traffic in the enterprise VRF towards customer applications, subject to the selected routing policy.",
+   [
+    "mob_private",
+    316
+   ]
+  ],
+  [
+   "mob_fwa",
+   "mob_du",
+   "data",
+   "example",
+   "NR-Uu · FWA",
+   "A compatible fixed cellular UE uses NR radio access to the gNB in this n78 standalone example. The path continues via CU-UP and UPF to the selected data network.",
+   [
+    "mob_fastmile",
+    126,
+    128
+   ]
+  ],
+  [
+   "mob_nr",
+   "mob_du",
+   "data",
+   "standard",
+   "NR-Uu",
+   "An NR data radio bearer connects the UE to the radio and DU functions. The alternative hardware split is identified separately.",
+   [
+    126,
+    127
+   ]
+  ],
+  [
+   "mob_du",
+   "mob_cuu",
+   "data",
+   "standard",
+   "F1-U",
+   "GTP-U carries user-plane information between DU and CU-UP.",
+   [
+    127,
+    131
+   ]
+  ],
+  [
+   "mob_cuu",
+   "mob_iupf",
+   "data",
+   "standard",
+   "N3",
+   "One valid N3 termination is an intermediate UPF programmed for this session.",
+   [
+    128,
+    131
+   ]
+  ],
+  [
+   "mob_iupf",
+   "mob_psa",
+   "data",
+   "standard",
+   "N9",
+   "A separate GTP-U tunnel continues to the anchor in this two-UPF case.",
+   [
+    128,
+    131
+   ]
+  ],
+  [
+   "mob_cuu",
+   "mob_psa",
+   "data",
+   "standard",
+   "N3 direct",
+   "The single-UPF case terminates the gNB tunnel at the anchor. It bypasses the intermediate function.",
+   [
+    128,
+    131,
+    "mob_lab5"
+   ]
+  ],
+  [
+   "mob_psa",
+   "mob_sa_ip",
+   "data",
+   "example",
+   "N6",
+   "The anchor UPF routes the inner IP packet over N6 to the selected data network. That network can provide public Internet access or private services.",
+   [
+    128,
+    129
+   ]
+  ],
+  [
+   "mob_psa",
+   "mob_test",
+   "private",
+   "example",
+   "N6 lab",
+   "In the srsRAN lab, the Open5GS UPF forwards packets from the UE range 10.45.0.0/16 to iPerf3 on the Linux host at 10.53.1.1.",
+   [
+    "mob_lab5",
+    "mob_core"
+   ]
+  ],
+  [
+   "mob_psa",
+   "mob_dn",
+   "private",
+   "example",
+   "N6 private",
+   "In this example, the DNN selects an enterprise network. Tenant routing and filters on the N6 side restrict access to private applications.",
+   [
+    128,
+    129
+   ]
+  ],
+  [
+   "mob_ru",
+   "mob_du",
+   "physical",
+   "example",
+   "7.2a",
+   "Alternative Ethernet fronthaul for the split lower physical layer. This connection replaces the bundled radio path in the hardware variant.",
+   [
+    "mob_ofh",
+    "mob_benetel"
+   ]
+  ],
+  [
+   "mob_cuc",
+   "mob_du",
+   "control",
+   "standard",
+   "F1-C",
+   "F1AP exchanges configure the DU and coordinate UE contexts in both directions.",
+   [
+    127,
+    "mob_split"
+   ]
+  ],
+  [
+   "mob_cuc",
+   "mob_cuu",
+   "control",
+   "standard",
+   "E1",
+   "The CU-CP and CU-UP exchange E1AP bearer context messages.",
+   [
+    127
+   ]
+  ],
+  [
+   "mob_cuc",
+   "mob_amf",
+   "control",
+   "standard",
+   "N2",
+   "NGAP carries signalling to and from the AMF, including UE NAS messages.",
+   [
+    127,
+    128
+   ]
+  ],
+  [
+   "mob_amf",
+   "mob_nssf",
+   "control",
+   "standard",
+   "N22",
+   "The AMF can request network slice selection assistance.",
+   [
+    128,
+    129
+   ]
+  ],
+  [
+   "mob_amf",
+   "mob_smf",
+   "control",
+   "standard",
+   "N11",
+   "The AMF invokes SMF services for session creation and updates, with response signalling in return.",
+   [
+    128,
+    129
+   ]
+  ],
+  [
+   "mob_amf",
+   "mob_ausf",
+   "control",
+   "standard",
+   "N12",
+   "The AMF initiates subscriber authentication through AUSF services.",
+   [
+    128,
+    129
+   ]
+  ],
+  [
+   "mob_ausf",
+   "mob_udm",
+   "control",
+   "standard",
+   "N13",
+   "AUSF obtains authentication information from UDM and returns the procedure result.",
+   [
+    128,
+    129
+   ]
+  ],
+  [
+   "mob_amf",
+   "mob_udm",
+   "control",
+   "standard",
+   "N8",
+   "The AMF registers its serving role and requests subscriber information.",
+   [
+    128,
+    129
+   ]
+  ],
+  [
+   "mob_udm",
+   "mob_udr",
+   "control",
+   "standard",
+   "N35",
+   "The UDM can read and write subscription data through repository services.",
+   [
+    128,
+    129
+   ]
+  ],
+  [
+   "mob_smf",
+   "mob_pcf",
+   "control",
+   "standard",
+   "N7",
+   "The SMF requests session policy and receives policy decisions and updates.",
+   [
+    128,
+    129
+   ]
+  ],
+  [
+   "mob_smf",
+   "mob_chf",
+   "control",
+   "standard",
+   "Nchf",
+   "The SMF can report usage and request quota for a chargeable session.",
+   [
+    128,
+    129
+   ]
+  ],
+  [
+   "mob_smf",
+   "mob_iupf",
+   "control",
+   "standard",
+   "N4",
+   "The SMF can install tunnel rules for an intermediate user-plane function using PFCP.",
+   [
+    128,
+    130
+   ]
+  ],
+  [
+   "mob_smf",
+   "mob_psa",
+   "control",
+   "standard",
+   "N4",
+   "The SMF establishes the anchor’s PFCP session and can receive usage reports.",
+   [
+    128,
+    130
+   ]
+  ],
+  [
+   "mob_smf",
+   "mob_scp",
+   "control",
+   "standard",
+   "SBI",
+   "Indirect communication option for selected API requests to other network functions.",
+   [
+    128,
+    "mob_core"
+   ]
+  ],
+  [
+   "mob_scp",
+   "mob_nrf",
+   "control",
+   "standard",
+   "Nnrf",
+   "The proxy can perform delegated discovery through NRF services.",
+   [
+    128,
+    "mob_core"
+   ]
+  ],
+  [
+   "mob_vsepp",
+   "mob_hsepp",
+   "control",
+   "standard",
+   "N32",
+   "The two security edge proxies exchange inter-operator control messages in both directions.",
+   [
+    128,
+    129
+   ]
+  ],
+  [
+   "mob_iupf",
+   "mob_homeupf",
+   "data",
+   "standard",
+   "N9 roaming",
+   "The visited UPF carries traffic over an N9 GTP-U tunnel to the home UPF. The home anchor removes the tunnel header and forwards the packet over N6. The visited and home SMFs coordinate the session over N16.",
+   [
+    128,
+    129,
+    131
+   ]
+  ],
+  [
+   "mob_pgw",
+   "mob_ims",
+   "data",
+   "standard",
+   "IMS PDN",
+   "The IMS PDN provides IP reachability to a P-CSCF for SIP requests and responses. RTP voice media follows its negotiated path and need not cross a CSCF.",
+   [
+    133,
+    "mob_ims",
+    "mob_ir"
+   ]
+  ],
+  [
+   "mob_nr",
+   "mob_amf",
+   "control",
+   "standard",
+   "N1 · NAS",
+   "The handset and AMF exchange NAS messages over logical interface N1. The gNB relays them using RRC over the air and NGAP on the N2 connection to the AMF.",
+   [
+    128,
+    129,
+    126
+   ]
+  ],
+  [
+   "mob_smf",
+   "mob_udm",
+   "control",
+   "standard",
+   "N10",
+   "The SMF registers its serving role with UDM and retrieves session management subscription data using UDM services. This logical control interface carries requests and responses.",
+   [
+    128,
+    129
+   ]
+  ]
+ ],
+ "boxes": [
+  [
+   0,
+   0,
+   8,
+   1,
+   "Orange Polska  ·  base stations, spectrum and shared radio access",
+   "group"
+  ],
+  [
+   0,
+   1,
+   5,
+   1,
+   "Antennas, baseband processing and site backhaul",
+   "group"
+  ],
+  [
+   5,
+   1,
+   3,
+   1,
+   "5G trials and core suppliers",
+   "group"
+  ],
+  [
+   0,
+   2,
+   6,
+   3,
+   "LTE & 5G NSA  ·  E-UTRAN and evolved packet core",
+   "group"
+  ],
+  [
+   6,
+   2,
+   2,
+   3,
+   "Voice, private APNs & fixed wireless",
+   "group"
+  ],
+  [
+   0,
+   5,
+   4,
+   2,
+   "5G SA  ·  NG-RAN and access control",
+   "group"
+  ],
+  [
+   4,
+   5,
+   4,
+   2,
+   "5G core  ·  session control, forwarding and charging",
+   "group"
+  ],
+  [
+   0,
+   7,
+   5,
+   1,
+   "5GC  ·  authentication & discovery",
+   "group"
+  ],
+  [
+   5,
+   7,
+   3,
+   1,
+   "Inter-PLMN signalling",
+   "group"
+  ]
+ ],
+ "routes": [
+  [
+   "4G LTE · ordinary IP service",
+   "mob_lte mob_enb mob_sgw mob_pgw mob_eps_ip",
+   "An LTE data radio bearer reaches the eNB. Separate S1-U and S5-U tunnels carry the packet through the EPC, then SGi hands it to the Internet PDN. MME and PCRF are off the payload path."
+  ],
+  [
+   "EN-DC 3 · NR via LTE master",
+   "mob_endc mob_engnb mob_enb mob_sgw mob_pgw mob_eps_ip",
+   "NR uplink leg of a master-terminated split bearer. X2-U carries data to the LTE master and S1-U continues to the S-GW. The UE retains its LTE link throughout."
+  ],
+  [
+   "EN-DC 3a · direct NR bearer",
+   "mob_endc mob_engnb mob_sgw mob_pgw mob_eps_ip",
+   "One SCG bearer terminates at the en-gNB with its own S1-U tunnel. An LTE MCG bearer can exist in parallel. X2-C coordinates the nodes without X2-U splitting this bearer."
+  ],
+  [
+   "EN-DC 3x · LTE leg via NR",
+   "mob_endc mob_enb mob_engnb mob_sgw mob_pgw mob_eps_ip",
+   "LTE uplink leg of a secondary-terminated split bearer. X2-U forwards this leg to the NR node, which reaches the EPC via S1-U. The other radio leg can terminate directly at the NR node."
+  ],
+  [
+   "Enterprise mobile data",
+   "mob_lte mob_enb mob_sgw mob_pgw mob_apn mob_dn",
+   "A dedicated APN selects a tenant service. The example shows SGi traffic delivered to private applications. Its public Internet access, if any, depends on tenant policy."
+  ],
+  [
+   "5G SA · single UPF",
+   "mob_nr mob_du mob_cuu mob_psa mob_sa_ip",
+   "Option 2 with split gNB. F1-U carries the data towards CU-UP, then N3 goes directly to the anchor. N6 reaches the external data network. There is no LTE master."
+  ],
+  [
+   "5G SA · laboratory IP test",
+   "mob_nr mob_du mob_cuu mob_psa mob_test",
+   "In this lab, srsUE and the srsRAN Project base station exchange virtual radio samples. An Open5GS UPF forwards packets from the UE to iPerf3. The DU and CU can run in one gNB process."
+  ],
+  [
+   "5G SA · home-routed roaming",
+   "mob_nr mob_du mob_cuu mob_iupf mob_homeupf",
+   "The visited gNB sends the packet to the visited UPF over N3. An N9 tunnel carries it into the home network, where the home UPF sends it over N6 to the selected data network. The SEPPs carry inter-operator signalling over N32."
+  ],
+  [
+   "VoLTE · reaching the SIP proxy",
+   "mob_lte mob_enb mob_sgw mob_pgw mob_ims",
+   "IMS SIP packets use the LTE packet path and an IMS PDN to reach the P-CSCF. A separate policy interaction supports the voice bearer. The highlighted control server does not relay the call audio."
+  ],
+  [
+   "Wi-Fi Calling · reaching IMS",
+   "mob_wifi mob_epdg mob_pgw mob_ims",
+   "The phone reaches the ePDG through its encrypted SWu tunnel. The ePDG sends IMS packets through a GTP-based S2b bearer to the P-GW, which routes them to the SIP proxy."
+  ],
+  [
+   "Fixed wireless · standalone NR",
+   "mob_fwa mob_du mob_cuu mob_psa mob_sa_ip",
+   "A fixed Nokia receiver replaces the handset in this possible access design. The gNB and anchor UPF carry subscriber traffic before the N6 handoff. This example assumes a compatible n78 cell and a provisioned subscription."
+  ]
+ ]
+}

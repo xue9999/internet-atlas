@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.playwright-cli/
+.DS_Store
+
+# Keep only reviewed reports and exports alongside the source.
+/output/*
+!/output/assessment-2026-12-20/
+!/output/verification-2026-12-20/
+
+# The portable archive is published on the private GitHub Release.
+/Internet-Atlas-20??-??-??.zip
